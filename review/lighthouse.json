@@ -1,0 +1,30 @@
+{
+  "categories": [
+    {
+      "category": "Performance",
+      "score": 0.96
+    },
+    {
+      "category": "Accessibility",
+      "score": 1
+    },
+    {
+      "category": "Best Practices",
+      "score": 1
+    },
+    {
+      "category": "SEO",
+      "score": 1
+    }
+  ],
+  "metrics": {
+    "speed-index": "2.7 s",
+    "largest-contentful-paint": "2.1 s",
+    "first-contentful-paint": "2.0 s",
+    "total-blocking-time": "70 ms",
+    "cumulative-layout-shift": "0"
+  },
+  "mode": "mobile",
+  "version": "13.9.1",
+  "throttling": "simulate"
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="SafeWell-360 abstract orthographic concept study">
+  <defs>
+    <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#222" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="major" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect width="96" height="96" fill="url(#minor)"/>
+      <path d="M96 0H0V96" fill="none" stroke="#333" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="600" fill="#101010"/>
+  <rect width="960" height="600" fill="url(#major)"/>
+
+  <!-- Orthographic crosshairs & registration ticks -->
+  <g stroke="#555" stroke-width="1" stroke-dasharray="4 6">
+    <line x1="0" y1="300" x2="960" y2="300"/>
+    <line x1="480" y1="0" x2="480" y2="600"/>
+    <circle cx="480" cy="300" r="210" fill="none"/>
+  </g>
+
+  <!-- Corner frame registration -->
+  <g stroke="#888" stroke-width="1.2" fill="none">
+    <path d="M28 52V28h24M932 52V28h-24M28 548v24h24M932 548v24h-24"/>
+  </g>
+
+  <!-- Exploded isometric shell rings (abstract concept study — no invented dimensions/specs) -->
+  <g class="schematic-stack" fill="none" transform="translate(480 300)">
+    <!-- Lower housing -->
+    <g transform="translate(0 118)">
+      <ellipse rx="188" ry="52" stroke="#d9d8d3" stroke-width="1.6"/>
+      <ellipse cy="10" rx="188" ry="52" stroke="#8a8a86" stroke-width="1"/>
+      <ellipse cy="24" rx="188" ry="52" stroke="#666" stroke-width="1"/>
+      <ellipse rx="112" ry="30" stroke="#777" stroke-width="1" stroke-dasharray="3 5"/>
+      <path d="M-188 0v24M188 0v24" stroke="#999" stroke-width="1"/>
+    </g>
+
+    <!-- Primary crimson focus ring -->
+    <g transform="translate(0 -4)">
+      <ellipse rx="212" ry="60" stroke="#d71932" stroke-width="2.4"/>
+      <ellipse cy="8" rx="212" ry="60" stroke="#d71932" stroke-width="1" stroke-opacity="0.7"/>
+      <ellipse cy="18" rx="212" ry="60" stroke="#d71932" stroke-width="0.9" stroke-opacity="0.45"/>
+      <ellipse rx="134" ry="36" stroke="#f5f4f0" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <path d="M-212 0v18M212 0v18" stroke="#d71932" stroke-width="1.4"/>
+      <circle cx="-212" cy="0" r="3.5" fill="#d71932"/>
+      <circle cx="212" cy="0" r="3.5" fill="#d71932"/>
+    </g>
+
+    <!-- Upper cap study -->
+    <g transform="translate(0 -122)">
+      <ellipse rx="160" ry="44" stroke="#f5f4f0" stroke-width="1.8"/>
+      <ellipse cy="9" rx="160" ry="44" stroke="#9a9994" stroke-width="1"/>
+      <ellipse rx="78" ry="21" stroke="#f5f4f0" stroke-width="1.1"/>
+      <path d="M-160 0v9M160 0v9" stroke="#ccc" stroke-width="1"/>
+    </g>
+
+    <!-- Vertical datum lines connecting layers -->
+    <g stroke="#777" stroke-width="0.9" stroke-dasharray="3 6">
+      <line x1="-160" y1="-122" x2="-188" y2="118"/>
+      <line x1="160" y1="-122" x2="188" y2="118"/>
+      <line x1="0" y1="-195" x2="0" y2="205"/>
+    </g>
+    <circle r="4" fill="#d71932"/>
+  </g>
+
+  <!-- Minimal honest editorial annotations -->
+  <g fill="#b8b7b3" font-family="Courier New, monospace" font-size="11" letter-spacing="1.8">
+    <text x="44" y="54">FORM STUDY / UNVERIFIED CONCEPT</text>
+    <text x="44" y="564">NO SPECIFICATION PUBLISHED</text>
+    <text x="916" y="564" text-anchor="end">SW-360 · AXON</text>
+  </g>
+</svg>

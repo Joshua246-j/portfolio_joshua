@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="JJ seal">
+  <rect x="6" y="6" width="88" height="88" fill="#d71932" rx="4"/>
+  <rect x="13" y="13" width="74" height="74" fill="none" stroke="#f5f4f0" stroke-width="2.5" rx="2"/>
+  <path d="M41 24v35c0 11-7 16-16 14M66 24v35c0 11-7 16-16 14M32 24h18M57 24h18" fill="none" stroke="#f5f4f0" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

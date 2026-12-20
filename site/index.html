@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Joshua Jomon — BCA student and full-stack AI developer from Kerala. Explore FabricVision AI, StockAI Terminal, interactive skills, and 17 verified certificates."
+    />
+    <meta name="theme-color" content="#f5f4f0" />
+    <title>Joshua Jomon — Crimson Ink · Full-stack &amp; AI</title>
+    <link rel="icon" type="image/svg+xml" href="art/mark.svg" />
+    <link rel="preload" href="art/anton.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="art/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="art/word-joshua.webp" as="image" />
+    <link rel="preload" href="art/word-jomon.webp" as="image" />
+    <link rel="preload" href="art/crimson-sun.webp" as="image" />
+    <link rel="preload" href="art/torii-3d.webp" as="image" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/landscape.css" />
+    <link rel="stylesheet" href="css/exhibition.css" />
+    <link rel="stylesheet" href="css/chapters.css" />
+    <link rel="stylesheet" href="css/vfx.css" />
+    <script defer src="vendor/gsap.min.js"></script>
+    <script defer src="vendor/ScrollTrigger.min.js"></script>
+    <script defer src="vendor/DrawSVGPlugin.min.js"></script>
+    <script defer src="js/sound.js"></script>
+    <script defer src="js/atmosphere.js"></script>
+    <script defer src="js/controls.js"></script>
+    <script defer src="js/motion.js"></script>
+    <script defer src="js/chapters.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#projects">Skip to projects</a>
+
+    <!-- Scroll-linked cinematic reading thread -->
+    <div class="scroll-progress" aria-hidden="true"><i id="progress-fill"></i></div>
+
+    <header class="site-header" id="site-header">
+      <a class="logo" href="#top" aria-label="JJ. Joshua Jomon home">JJ<span>.</span></a>
+      <nav id="links" aria-label="Primary navigation">
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#about" data-nav="about">About &amp; Skills</a>
+        <a href="#certifications" data-nav="certifications">Certificates</a>
+      </nav>
+      <a class="contact-link" href="#contact" data-nav="contact">Contact</a>
+      <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle subtle Japanese sound effects">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sound-label">Sound</span>
+      </button>
+      <a class="resume" href="Joshua-Jomon.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    </header>
+
+    <main>
+      <!-- 00 — PROLOGUE / 序章 -->
+      <section class="opening" id="prologue" aria-label="Prologue — Joshua Jomon">
+        <div class="scene">
+          <div class="paper-field" aria-hidden="true"></div>
+          <div class="film-frame" aria-hidden="true">
+            <span class="fx-corner tl"></span><span class="fx-corner tr"></span>
+            <span class="fx-corner bl"></span><span class="fx-corner br"></span>
+          </div>
+
+          <div class="cam-rig" data-depth-rig="hero">
+            <div class="range" aria-hidden="true"></div>
+            <div class="sun" aria-hidden="true">
+              <img src="art/crimson-sun.webp" width="700" height="706" alt="" />
+            </div>
+
+            <!-- Real Blender 5.3 rendered 3D lacquered Torii gate (depth plane left) -->
+            <img
+              class="torii-3d"
+              src="art/torii-3d.webp"
+              width="897"
+              height="793"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <!-- Distant sumi-e five-story pagoda & ridge (depth plane right) -->
+            <img
+              class="pagoda"
+              src="art/pagoda.webp"
+              width="642"
+              height="598"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <div class="mist mist-far" aria-hidden="true"></div>
+            <div class="mist mist-near" aria-hidden="true"></div>
+
+            <div class="jp-note hero-jp" aria-hidden="true">
+              <span class="jp-rule"></span>
+              <span class="jp-vert" lang="ja">ジョシュア・ジョモン</span>
+            </div>
+
+            <h1 class="wordmark-stage">
+              <span class="sr-only">Joshua Jomon</span>
+              <span class="word-mask word-joshua" aria-hidden="true">
+                <img
+                  src="art/word-joshua.webp"
+                  width="837"
+                  height="246"
+                  alt=""
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </span>
+              <span class="word-mask word-jomon" aria-hidden="true">
+                <img
+                  src="art/word-jomon.webp"
+                  width="734"
+                  height="233"
+                  alt=""
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </span>
+            </h1>
+
+            <img
+              class="traveller"
+              src="art/traveller1024.webp"
+              srcset="art/traveller640.webp 640w, art/traveller1024.webp 1024w"
+              sizes="(max-width:760px) 92vw, 48vw"
+              width="1024"
+              height="1536"
+              alt=""
+              fetchpriority="high"
+            />
+            <img
+              class="maple"
+              src="art/maple1000.webp"
+              srcset="art/maple640.webp 640w, art/maple1000.webp 1000w"
+              sizes="(max-width:760px) 52vw, 34vw"
+              width="1774"
+              height="887"
+              alt=""
+            />
+
+            <!-- Real Blender 5.3 rendered 3D stone Tōrō lantern with crimson ember -->
+            <img
+              class="toro-3d"
+              src="art/toro-3d.webp"
+              width="760"
+              height="1000"
+              alt=""
+              aria-hidden="true"
+            />
+
+            <button class="seal-btn seal" id="replay-seal" type="button" title="Replay calligraphy stroke" aria-label="Replay Joshua Jomon calligraphy animation">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <rect x="8" y="8" width="84" height="84" rx="4" fill="#d71932" />
+                <rect x="15" y="15" width="70" height="70" rx="2" fill="none" stroke="#f5f4f0" stroke-width="2.5" />
+                <path
+                  d="M41 25v34c0 10-7 15-15 13M66 25v34c0 10-7 15-15 13M32 25h18M57 25h18"
+                  fill="none"
+                  stroke="#f5f4f0"
+                  stroke-width="6"
+                  stroke-linecap="square"
+                />
+              </svg>
+            </button>
+
+            <svg class="thread" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M-30 210C220 55 430 370 760 220S1100 72 1480 145" />
+            </svg>
+          </div>
+
+          <!-- Canvas 2D cinematic momiji wind, drifting ink mist & particles -->
+          <canvas class="atmosphere-canvas" id="hero-atmosphere" aria-hidden="true"></canvas>
+
+          <div class="hero-caption">
+            <div class="intro">
+              <p class="meta">00 · <span lang="ja">序章</span> · Kerala, India</p>
+              <p class="role-main">Full-stack &amp; AI development</p>
+              <p class="role-sub">BCA student · Computer vision &amp; document intelligence</p>
+            </div>
+            <div class="hero-ctas">
+              <a class="view" href="#projects">
+                <span class="view-label">Explore work</span>
+                <span class="view-arrow" aria-hidden="true">↓</span>
+              </a>
+              <span class="scroll-cue" aria-hidden="true">Scroll to enter</span>
+            </div>
+          </div>
+
+          <button class="intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
+          <div class="ink" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 01 — SELECTED WORKS / 作品 -->
+      <section id="projects" class="dark" aria-labelledby="projects-title">
+        <div class="ghost-band" aria-hidden="true">
+          <div class="ghost-track" data-marquee="left">
+            <span>Selected Works</span><span>作品</span><span>FabricVision AI</span><span>StockAI Terminal</span><span>Selected Works</span><span>作品</span>
+          </div>
+        </div>
+        <div class="project-head">
+          <svg class="focus-rule" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M0 9H1200" />
+            <circle cx="120" cy="9" r="3" />
+            <circle cx="1080" cy="9" r="3" />
+          </svg>
+          <div class="head-row">
+            <p class="meta">01 / Selected works · <span lang="ja">作品</span></p>
+            <p class="head-note">Two focused projects · Verified artifacts &amp; honest status</p>
+          </div>
+          <h2 id="projects-title">Projects<span>.</span></h2>
+          <nav aria-label="Project index">
+            <a href="#fabric"><span class="idx">01</span> FabricVision AI</a>
+            <a href="#stock"><span class="idx">02</span> StockAI Terminal</a>
+          </nav>
+        </div>
+
+        <article id="fabric" data-project="01">
+          <figure>
+            <div class="media textile" data-cursor="MOVE">
+              <img
+                src="media/fabric.webp"
+                alt="Close-up of the interwoven threads of pale fabric"
+                width="1300"
+                height="975"
+                decoding="sync"
+              />
+              <i class="scan-beam" aria-hidden="true"></i>
+              <span class="scan-label" aria-hidden="true">Move across weave to sweep beam</span>
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <button
+                class="media-expand"
+                type="button"
+                data-zoom-src="media/fabric.webp"
+                data-zoom-title="FabricVision AI — Illustrative weave study"
+                data-zoom-note="Illustrative CC BY-SA 4.0 textile photograph by Mia Gaitanidis. No model detections or accuracy claims published yet."
+                aria-label="Inspect FabricVision image larger"
+              >Inspect ↗</button>
+            </div>
+            <figcaption>
+              Illustrative scan · No model output yet ·
+              <a href="https://commons.wikimedia.org/wiki/File:Fabric_close_up.jpg">Mia Gaitanidis</a>
+              · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped, monochrome
+            </figcaption>
+          </figure>
+          <div class="copy">
+            <div aria-hidden="true" class="folio">01</div>
+            <p class="meta">01 / 02 · Computer vision · Research</p>
+            <h3>FabricVision AI</h3>
+            <p class="lead">Can a fixed phone camera spot a flaw in fabric as it moves past the lens?</p>
+            <p class="summary-plain">
+              I'm researching a lightweight inspection pipeline that locates weave defects, classifies them, and logs each pass for review.
+            </p>
+            <ul class="tech-tags" aria-label="Focus areas">
+              <li>Python</li>
+              <li>Computer Vision</li>
+              <li>Defect Inspection</li>
+              <li>In Research</li>
+            </ul>
+            <details>
+              <summary>Read research brief</summary>
+              <p>
+                A useful result must point to the exact flaw location even when lighting or yarn tension shifts across a roll.
+              </p>
+              <p>
+                The crimson beam above demonstrates the scanning path only. Real aligned input/output frames and accuracy metrics are pending dataset evaluation.
+              </p>
+            </details>
+          </div>
+        </article>
+
+        <article id="stock" data-project="02">
+          <figure>
+            <div class="market-tabs" role="tablist" aria-label="StockAI demo screens">
+              <button type="button" role="tab" aria-selected="true" data-screen="0">Watchlist charts</button>
+              <button type="button" role="tab" aria-selected="false" data-screen="1">AI dashboard</button>
+            </div>
+            <div class="media market" tabindex="0" role="region" aria-label="StockAI demo screenshots" data-cursor="SWIPE">
+              <img
+                loading="lazy"
+                src="media/chart.webp"
+                width="1440"
+                height="920"
+                alt="StockAI demo watchlist with eight simulated price charts"
+              />
+              <img
+                loading="lazy"
+                src="media/stock.webp"
+                width="1440"
+                height="920"
+                alt="StockAI dashboard with simulated data disclaimer"
+              />
+            </div>
+            <figcaption class="market-bar">
+              <span>Portable demo · Simulated prices &amp; replies</span>
+              <button class="swap" type="button">Next screen →</button>
+            </figcaption>
+            <ol class="flow" aria-label="Full project document RAG workflow">
+              <li><span>01</span> Upload PDF</li>
+              <li><span>02</span> FAISS Search</li>
+              <li><span>03</span> Evidence</li>
+              <li><span>04</span> Ollama Answer</li>
+            </ol>
+          </figure>
+          <div class="copy">
+            <div aria-hidden="true" class="folio">02</div>
+            <p class="meta">02 / 02 · BCA micro project · Demo</p>
+            <h3>StockAI Terminal</h3>
+            <p class="lead">
+              A stock research terminal for Indian and US markets where readers ask questions about uploaded PDFs.
+            </p>
+            <p class="summary-plain">
+              Full stack uses FastAPI, SQLite, FAISS vector search, and local Ollama inference. The public college demo substitutes simulated data so anyone can launch it in Docker.
+            </p>
+            <ul class="tech-tags" aria-label="Technologies">
+              <li>FastAPI</li>
+              <li>SQLite</li>
+              <li>FAISS</li>
+              <li>Ollama</li>
+              <li>Docker</li>
+            </ul>
+            <details>
+              <summary>How it works inside</summary>
+              <p>
+                PDFs are indexed into searchable embeddings with FAISS. When a user asks a question, relevant passages are retrieved as grounded evidence before generating an answer.
+              </p>
+              <a href="media/stock.webp">Open full demo screenshot ↗</a>
+            </details>
+            <a class="ext-link" href="https://github.com/Joshua246-j/MICRO_PROJECT_S5">View demo source ↗</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 02 — ABOUT & SKILLS / 自己紹介 -->
+      <section id="about" aria-labelledby="about-title">
+        <div class="about-grid">
+          <figure class="about-portrait">
+            <img class="portrait-sun" src="art/crimson-sun.webp" width="700" height="706" alt="" aria-hidden="true" />
+            <div class="alias" aria-hidden="true">JJ.</div>
+            <img
+              class="portrait-img"
+              loading="lazy"
+              width="796"
+              height="922"
+              src="media/portrait-cutout.webp"
+              alt="Monochrome portrait of Joshua Jomon"
+            />
+            <div class="portrait-rule" aria-hidden="true"></div>
+            <span class="about-jp jp-vert" lang="ja" aria-hidden="true">自己紹介</span>
+          </figure>
+
+          <div class="about-editorial">
+            <p class="meta">02 / About · <span lang="ja">自己紹介</span></p>
+            <h2 id="about-title">About<span>.</span></h2>
+            <p class="about-lead">
+              I'm Joshua, a BCA student from Kerala building clean web software and practical AI tools.
+            </p>
+            <p class="about-body">
+              I focus on Python backends, modern JavaScript interfaces, and document search systems. In May 2026 I completed a 14-day Python full-stack internship at NeST Cyber Campus in Aluva.
+            </p>
+            <div class="about-meta-grid">
+              <div>
+                <small>Education</small>
+                <p>Amal Jyothi College of Engineering<br />BCA · 2024–2028 · CGPA 8.22</p>
+              </div>
+              <div>
+                <small>Internship &amp; Recognition</small>
+                <p>NeST Cyber Campus Intern (May 2026)<br />SIH 2025 Shortlist · AI Conclave 2026 Lead</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upgraded Interactive Skills Architecture Blueprint inside About -->
+        <div class="pathways" aria-label="Interactive skills and architecture showcase">
+          <div class="ghost-band" aria-hidden="true">
+            <div class="ghost-track" data-marquee="right">
+              <span>Engineering Stack</span><span>技術構成</span><span>Python · FastAPI · React · AI</span><span>Engineering Stack</span><span>技術構成</span>
+            </div>
+          </div>
+          <div class="pathways-head">
+            <div>
+              <p class="meta">Skills &amp; Architecture Flow</p>
+              <p class="pathways-note">Select a discipline below to inspect the live data flow and verified project usage</p>
+            </div>
+          </div>
+
+          <div class="disc-grid" role="tablist" aria-label="Choose engineering discipline">
+            <button class="disc-card" type="button" role="tab" aria-selected="true" data-bp="backend">
+              <small>01 / Discipline</small>
+              <strong>Backend Engineering</strong>
+              <span>Python · FastAPI · Django · REST APIs · SQLite</span>
+            </button>
+            <button class="disc-card" type="button" role="tab" aria-selected="false" data-bp="frontend">
+              <small>02 / Discipline</small>
+              <strong>Frontend Interfaces</strong>
+              <span>HTML · CSS · JavaScript · React · GSAP</span>
+            </button>
+            <button class="disc-card" type="button" role="tab" aria-selected="false" data-bp="ai">
+              <small>03 / Discipline</small>
+              <strong>AI &amp; Document RAG</strong>
+              <span>Ollama · Embeddings · FAISS · RAG · Vision</span>
+            </button>
+            <button class="disc-card" type="button" role="tab" aria-selected="false" data-bp="cloud">
+              <small>04 / Discipline</small>
+              <strong>Data &amp; Cloud</strong>
+              <span>NumPy · Pandas · Docker · AWS · Azure</span>
+            </button>
+          </div>
+
+          <div class="blueprint-panel" id="bp-panel" role="tabpanel" aria-live="polite">
+            <div class="bp-top">
+              <span class="bp-title" id="bp-title">01 / Backend Engineering Pipeline</span>
+              <span class="bp-sub" id="bp-sub">Verified from NeST Internship &amp; StockAI</span>
+            </div>
+            <div class="bp-stage" id="bp-stage">
+              <div class="bp-node lit"><small>01</small><strong>Client Request</strong></div>
+              <div class="bp-arrow" aria-hidden="true"><i class="bp-pulse"></i></div>
+              <div class="bp-node"><small>02</small><strong>FastAPI / Django</strong></div>
+              <div class="bp-arrow" aria-hidden="true"><i class="bp-pulse" style="animation-delay:.4s"></i></div>
+              <div class="bp-node"><small>03</small><strong>Python Logic</strong></div>
+              <div class="bp-arrow" aria-hidden="true"><i class="bp-pulse" style="animation-delay:.8s"></i></div>
+              <div class="bp-node"><small>04</small><strong>SQL / SQLite</strong></div>
+              <div class="bp-arrow" aria-hidden="true"><i class="bp-pulse" style="animation-delay:1.2s"></i></div>
+              <div class="bp-node"><small>05</small><strong>JSON Response</strong></div>
+            </div>
+            <div class="bp-foot">
+              <p class="bp-caption" id="bp-caption">Used to build StockAI Terminal's API layer and practiced during my 14-day Python full-stack internship at NeST Cyber Campus, Aluva (May 2026).</p>
+              <a class="bp-link" id="bp-link" href="#stock">See in StockAI Terminal ↗</a>
+            </div>
+          </div>
+
+          <p class="skill-langs"><span>Additional languages &amp; tools:</span> C · Java · Git · Matplotlib · Android Studio IDE</p>
+        </div>
+      </section>
+
+      <!-- 03 — CERTIFICATIONS / 資格・修了証 (ALL 17 real scans + 1 archival record) -->
+      <section id="certifications" class="dark" aria-labelledby="cert-title">
+        <div class="cert-head">
+          <div>
+            <p class="meta">03 / Verified archive · <span lang="ja">資格・修了証</span></p>
+            <h2 id="cert-title">Certificates<span>.</span></h2>
+            <p class="cert-sub">17 original scans plus 1 résumé record — filter by category, drag or tap any sheet to zoom.</p>
+          </div>
+          <p class="swipe-hint" aria-hidden="true">← Swipe or drag exhibition →</p>
+        </div>
+
+        <div class="cert-filters" role="tablist" aria-label="Filter certificates by category">
+          <button type="button" role="tab" aria-selected="true" data-cert-filter="all">All <span>18</span></button>
+          <button type="button" role="tab" aria-selected="false" data-cert-filter="cloud">Cloud &amp; AWS <span>6</span></button>
+          <button type="button" role="tab" aria-selected="false" data-cert-filter="dev">Dev &amp; Core CS <span>7</span></button>
+          <button type="button" role="tab" aria-selected="false" data-cert-filter="lead">Events &amp; Leadership <span>5</span></button>
+        </div>
+
+        <div class="archive-line" aria-hidden="true"></div>
+
+        <div
+          class="rail"
+          id="cert-rail"
+          role="region"
+          tabindex="0"
+          aria-label="Physical certificate gallery, drag, swipe or use arrow keys"
+          data-cursor="DRAG"
+        >
+          <!-- Generated & kept accessible via static HTML for instant no-JS visibility -->
+          <button class="record" type="button" data-cat="cloud" data-cert-src="media/certs/aws-serverless-cert.webp" data-cert-title="Developing Serverless Applications in AWS" data-cert-issuer="Infosys Springboard" data-cert-date="February 12, 2026" data-cert-note="TechA certification issued by Infosys Springboard.">
+            <span class="sheet"><img loading="lazy" src="media/certs/aws-serverless-cert.webp" width="1091" height="766" alt="Developing Serverless Applications in AWS certificate" /></span>
+            <span class="sheet-meta"><small>Cloud · Feb 2026</small><strong>Developing Serverless Applications in AWS</strong><span class="issuer">Infosys Springboard · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="dev" data-cert-src="media/certs/nest-internship.webp" data-cert-title="Python Full-Stack Internship (14 Days)" data-cert-issuer="NeST Cyber Campus, Aluva" data-cert-date="May 4–19, 2026" data-cert-note="Completed 14-day Python full-stack internship in Aluva.">
+            <span class="sheet"><img loading="lazy" src="media/certs/nest-internship.webp" width="927" height="782" alt="NeST Cyber Campus Python Full-Stack Internship certificate" /></span>
+            <span class="sheet-meta"><small>Internship · May 2026</small><strong>Python Full-Stack Internship</strong><span class="issuer">NeST Cyber Campus, Aluva · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="cloud" data-cert-src="media/certs/aws-academy.webp" data-cert-title="AWS Academy Graduate — Cloud Foundations" data-cert-issuer="AWS Academy (20 hours)" data-cert-date="September 26, 2026" data-cert-note="Training badge certificate, 20 course hours completed.">
+            <span class="sheet"><img loading="lazy" src="media/certs/aws-academy.webp" width="1032" height="918" alt="AWS Academy Cloud Foundations badge certificate" /></span>
+            <span class="sheet-meta"><small>Cloud · Sep 2026</small><strong>AWS Academy: Cloud Foundations</strong><span class="issuer">AWS Academy · 20 hrs · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="cloud" data-cert-src="media/certs/azure-cloud.webp" data-cert-title="Microsoft Azure Fundamentals: Cloud Computing" data-cert-issuer="Infosys Springboard" data-cert-date="January 20, 2026" data-cert-note="Course completion certificate issued by Infosys Springboard (verbatim original).">
+            <span class="sheet"><img loading="lazy" src="media/certs/azure-cloud.webp" width="1091" height="766" alt="Microsoft Azure Fundamentals certificate" /></span>
+            <span class="sheet-meta"><small>Cloud · Jan 2026</small><strong>Microsoft Azure Fundamentals</strong><span class="issuer">Infosys Springboard · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="dev" data-cert-src="media/certs/react-workshop.webp" data-cert-title="React JS 3-Day Workshop" data-cert-issuer="µlearn AJC, Team IMPACT" data-cert-date="March 10–12, 2025" data-cert-note="3-day workshop held at Amal Jyothi College of Engineering.">
+            <span class="sheet"><img loading="lazy" src="media/certs/react-workshop.webp" width="1094" height="773" alt="React JS Workshop certificate" /></span>
+            <span class="sheet-meta"><small>Frontend · Mar 2025</small><strong>React JS Workshop</strong><span class="issuer">µlearn AJC, Team IMPACT · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="lead" data-cert-src="media/certs/sih-shortlist.webp" data-cert-title="Smart India Hackathon 2025 — Shortlisted" data-cert-issuer="MakerHub IEDC &amp; IIC, AJCE" data-cert-date="September 15–16, 2025" data-cert-note="Institute-level shortlist certificate for Smart India Hackathon 2025.">
+            <span class="sheet"><img loading="lazy" src="media/certs/sih-shortlist.webp" width="1094" height="773" alt="Smart India Hackathon 2025 shortlist certificate" /></span>
+            <span class="sheet-meta"><small>Hackathon · Sep 2025</small><strong>SIH 2025 — Shortlisted</strong><span class="issuer">MakerHub IEDC AJCE · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="lead" data-cert-src="media/certs/ai-conclave-lead.webp" data-cert-title="AI Conclave 2026 — Core Organizer" data-cert-issuer="AI Club &amp; AJCE" data-cert-date="2026" data-cert-note="Certificate of recognition for organizing and executing AI Conclave 2026.">
+            <span class="sheet"><img loading="lazy" src="media/certs/ai-conclave-lead.webp" width="1094" height="773" alt="AI Conclave 2026 core organizer certificate" /></span>
+            <span class="sheet-meta"><small>Leadership · 2026</small><strong>AI Conclave 2026 — Organizer</strong><span class="issuer">AI Club, AJCE · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="lead" data-cert-src="media/certs/nasa-volunteer.webp" data-cert-title="NASA Space Apps Challenge 2025 — Volunteer" data-cert-issuer="Amal Jyothi College of Engineering" data-cert-date="October 4–5, 2025" data-cert-note="Volunteer certificate of appreciation for conducting the global hackathon.">
+            <span class="sheet"><img loading="lazy" src="media/certs/nasa-volunteer.webp" width="1094" height="773" alt="NASA Space Apps Challenge 2025 volunteer certificate" /></span>
+            <span class="sheet-meta"><small>Volunteer · Oct 2025</small><strong>NASA Space Apps Challenge 2025</strong><span class="issuer">AJCE, Kanjirappally · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="cloud" data-cert-src="media/certs/aws-serverless-arch.webp" data-cert-title="Serverless Architecture with AWS" data-cert-issuer="Infosys Springboard" data-cert-date="February 11, 2026" data-cert-note="Course completion certificate issued by Infosys Springboard.">
+            <span class="sheet"><img loading="lazy" src="media/certs/aws-serverless-arch.webp" width="1091" height="766" alt="Serverless Architecture with AWS certificate" /></span>
+            <span class="sheet-meta"><small>Cloud · Feb 2026</small><strong>Serverless Architecture with AWS</strong><span class="issuer">Infosys Springboard · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="cloud" data-cert-src="media/certs/aws-serverless-lambda-design.webp" data-cert-title="Design Serverless Architecture with AWS Lambda" data-cert-issuer="Infosys Springboard" data-cert-date="February 11, 2026" data-cert-note="Course completion certificate issued by Infosys Springboard.">
+            <span class="sheet"><img loading="lazy" src="media/certs/aws-serverless-lambda-design.webp" width="1091" height="766" alt="Design Serverless Architecture with AWS Lambda certificate" /></span>
+            <span class="sheet-meta"><small>Cloud · Feb 2026</small><strong>Design Serverless w/ AWS Lambda</strong><span class="issuer">Infosys Springboard · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="cloud" data-cert-src="media/certs/aws-serverless-lambda-hands-on.webp" data-cert-title="Hands-on Serverless Architecture with AWS Lambda" data-cert-issuer="Infosys Springboard" data-cert-date="February 10, 2026" data-cert-note="Course completion certificate issued by Infosys Springboard.">
+            <span class="sheet"><img loading="lazy" src="media/certs/aws-serverless-lambda-hands-on.webp" width="1091" height="766" alt="Hands-on Serverless Architecture with AWS Lambda certificate" /></span>
+            <span class="sheet-meta"><small>Cloud · Feb 2026</small><strong>Hands-on Serverless w/ Lambda</strong><span class="issuer">Infosys Springboard · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="dev" data-cert-src="media/certs/android-studio.webp" data-cert-title="Application using Android Studio IDE" data-cert-issuer="Infosys Springboard" data-cert-date="August 5, 2026" data-cert-note="Course completion certificate issued by Infosys Springboard.">
+            <span class="sheet"><img loading="lazy" src="media/certs/android-studio.webp" width="1091" height="766" alt="Android Studio IDE certificate" /></span>
+            <span class="sheet-meta"><small>Mobile · Aug 2026</small><strong>Android Studio IDE Applications</strong><span class="issuer">Infosys Springboard · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="dev" data-cert-src="media/certs/networking-osi.webp" data-cert-title="OSI Models 101" data-cert-issuer="Infosys Springboard" data-cert-date="March 10, 2026" data-cert-note="Course completion certificate issued by Infosys Springboard.">
+            <span class="sheet"><img loading="lazy" src="media/certs/networking-osi.webp" width="1091" height="766" alt="OSI Models 101 networking certificate" /></span>
+            <span class="sheet-meta"><small>Networking · Mar 2026</small><strong>OSI Models 101</strong><span class="issuer">Infosys Springboard · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="dev" data-cert-src="media/certs/c-programming.webp" data-cert-title="C Programming Basics" data-cert-issuer="Simplilearn SkillUP" data-cert-date="January 5, 2025" data-cert-note="Online course completion certificate.">
+            <span class="sheet"><img loading="lazy" src="media/certs/c-programming.webp" width="1091" height="766" alt="C Programming Basics certificate" /></span>
+            <span class="sheet-meta"><small>Programming · Jan 2025</small><strong>C Programming Basics</strong><span class="issuer">Simplilearn SkillUP · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="dev" data-cert-src="media/certs/uiux-workshop.webp" data-cert-title="UI/UX Workshop" data-cert-issuer="ACM AJCE" data-cert-date="September 23–25, 2025" data-cert-note="3-day UI/UX Workshop conducted by ACM AJCE.">
+            <span class="sheet"><img loading="lazy" src="media/certs/uiux-workshop.webp" width="1120" height="792" alt="ACM AJCE UI/UX Workshop certificate" /></span>
+            <span class="sheet-meta"><small>Design · Sep 2025</small><strong>UI/UX Workshop</strong><span class="issuer">ACM AJCE · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="lead" data-cert-src="media/certs/sih-participation.webp" data-cert-title="Smart India Hackathon 2025 — Participation" data-cert-issuer="MakerHub IEDC &amp; IIC, AJCE" data-cert-date="September 15–16, 2025" data-cert-note="Certificate of appreciation for participating in SIH 2025 institute level.">
+            <span class="sheet"><img loading="lazy" src="media/certs/sih-participation.webp" width="1094" height="773" alt="Smart India Hackathon 2025 participation certificate" /></span>
+            <span class="sheet-meta"><small>Hackathon · Sep 2025</small><strong>SIH 2025 — Participation</strong><span class="issuer">MakerHub IEDC AJCE · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record" type="button" data-cat="lead" data-cert-src="media/certs/patent-clinic.webp" data-cert-title="Patent Clinic — Cadre Volunteer" data-cert-issuer="Startups Valley TBI, AJCE" data-cert-date="Nov 2025 – Mar 2026" data-cert-note="Assisted participants with patent searches and filings across workshop sessions.">
+            <span class="sheet"><img loading="lazy" src="media/certs/patent-clinic.webp" width="1094" height="751" alt="Patent Clinic Cadre certificate" /></span>
+            <span class="sheet-meta"><small>Service · 2025–2026</small><strong>Patent Clinic — Cadre</strong><span class="issuer">Startups Valley TBI, AJCE · <em>Tap to zoom ↗</em></span></span>
+          </button>
+
+          <button class="record typographic-plate" type="button" data-cat="dev" data-cert-src="" data-cert-title="Certified Python Programmer" data-cert-issuer="IPCS Global" data-cert-date="May 2024" data-cert-note="Verified résumé record. Original certificate scan pending upload.">
+            <span class="sheet sheet-type">
+              <span class="plate-index" aria-hidden="true">18</span>
+              <span class="plate-label">Archival record · Scan pending</span>
+              <span class="plate-title">Certified Python Programmer</span>
+              <span class="plate-issuer">IPCS Global · May 2024</span>
+            </span>
+            <span class="sheet-meta"><small>Python · May 2024</small><strong>Certified Python Programmer</strong><span class="issuer">IPCS Global · <em>View record ↗</em></span></span>
+          </button>
+        </div>
+
+        <div class="switch">
+          <button type="button" class="nav-prev" aria-label="Previous certificate">←</button>
+          <output id="cert-output" aria-live="polite">01 / 18</output>
+          <button type="button" class="nav-next" aria-label="Next certificate">→</button>
+        </div>
+
+        <div class="cert-progress" aria-hidden="true"><i id="cert-bar"></i></div>
+
+        <details class="list">
+          <summary>View complete archive as a readable list (18 entries)</summary>
+          <ol></ol>
+          <p class="list-note">Note: 4 additional local PDFs (COA, Git, Infosys AI &amp; ML, Linux) had corrupted/unreadable file headers and are excluded until replaced with valid originals.</p>
+        </details>
+
+        <dialog class="viewer" id="cert-viewer" aria-label="Document viewer">
+          <div class="viewer-bar">
+            <p class="viewer-meta"></p>
+            <div class="viewer-controls">
+              <button type="button" class="zoom-out" aria-label="Zoom out">−</button>
+              <span class="zoom-val">100%</span>
+              <button type="button" class="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="viewer-prev" aria-label="Previous document">←</button>
+              <button type="button" class="viewer-next" aria-label="Next document">→</button>
+              <button type="button" class="close" aria-label="Close viewer">Close ×</button>
+            </div>
+          </div>
+          <div class="viewer-stage">
+            <div class="viewer-canvas"></div>
+          </div>
+          <p class="viewer-note"></p>
+        </dialog>
+      </section>
+    </main>
+
+    <!-- 04 — CONTACT / 連絡先 -->
+    <footer id="contact" aria-label="Contact">
+      <div class="horizon" aria-hidden="true">
+        <img class="setting" src="art/crimson-sun.webp" width="700" height="706" alt="" />
+        <img class="horizon-torii" loading="lazy" src="art/torii-3d.webp" width="897" height="793" alt="" />
+        <img class="horizon-toro" loading="lazy" src="art/toro-3d.webp" width="760" height="1000" alt="" />
+        <img class="horizon-traveller" loading="lazy" src="art/traveller640.webp" width="640" height="960" alt="" />
+        <div class="haze"></div>
+      </div>
+
+      <div class="contact-content">
+        <p class="meta">04 / Contact · <span lang="ja">連絡先</span></p>
+        <h2 class="contact-wordmark">
+          <span class="sr-only">Get in touch</span>
+          <span class="contact-line" aria-hidden="true">
+            <img loading="lazy" src="art/word-getin.webp" width="898" height="263" alt="" />
+          </span>
+          <span class="contact-line" aria-hidden="true">
+            <img loading="lazy" src="art/word-touch.webp" width="934" height="269" alt="" />
+          </span>
+        </h2>
+        <div class="contact-rule" aria-hidden="true"></div>
+        <a class="email" href="mailto:joshuajomon2468@gmail.com">joshuajomon2468@gmail.com <span aria-hidden="true">↗</span></a>
+        <div class="actions">
+          <button class="clipboard" type="button" aria-live="polite">Copy email</button>
+          <a href="mailto:joshuajomon2468@gmail.com">Send email ↗</a>
+          <a href="https://linkedin.com/in/joshua-jomon">LinkedIn ↗</a>
+          <a href="https://github.com/Joshua246-j">GitHub ↗</a>
+          <a href="Joshua-Jomon.pdf" download>Download Résumé ↓</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="cursor-tag" aria-hidden="true"></div>
+  </body>
+</html>

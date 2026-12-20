@@ -1,0 +1,14 @@
+{
+  "name": "crimson-ink-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node tools/server.cjs",
+    "vendor": "node tools/vendor.cjs",
+    "wordmark": "node tools/wordmark.cjs",
+    "test": "node tools/check.cjs",
+    "profile": "node tools/profile.cjs"
+  },
+  "dependencies": { "gsap": "3.15.1" },
+  "devDependencies": { "playwright": "1.62.1" }
+}

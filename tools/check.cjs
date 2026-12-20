@@ -1,0 +1,133 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const origin = 'http://127.0.0.1:4181';
+const sizes = [
+  [320, 700],
+  [360, 800],
+  [390, 844],
+  [430, 932],
+  [768, 1024],
+  [1024, 1366],
+  [1366, 768],
+  [1440, 900],
+  [1920, 1080],
+  [2560, 1440],
+];
+(async () => {
+  const browser = await chromium.launch({ channel: 'chrome' });
+  try {
+    const errors = [];
+    const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } });
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('response', (r) => {
+      if (r.status() >= 400) errors.push(r.url());
+    });
+    await page.goto(origin);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1250);
+    const snap = async (name) => {
+      await page.waitForTimeout(120);
+      await page.screenshot({ path: 'review/' + name + '.jpg', quality: 88 });
+    };
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => scrollTo(0, 0));
+      await snap('home-' + width);
+      const info = await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        ...[...document.querySelectorAll('h1 span')].map((e) =>
+          Math.round(e.getBoundingClientRect().right),
+        ),
+      ]);
+      console.log(width, info);
+      assert.equal(info[0], width);
+      if (width === 390 || width === 1440) {
+        for (const value of [0, 10, 25, 40, 50, 65, 75, 90, 100]) {
+          await page.evaluate(
+            (v) =>
+              scrollTo(
+                0,
+                ((document.querySelector('.opening').offsetHeight -
+                  document.querySelector('.scene').offsetHeight) *
+                  v) /
+                  100,
+              ),
+            value,
+          );
+          await snap('timeline-' + width + '-' + value);
+        }
+        await page.evaluate(() => scrollTo(0, 0));
+        await snap('reverse-' + width);
+        for (const id of [
+          'projects',
+          'fabric',
+          'stock',
+          'game',
+          'safe',
+          'about',
+          'certifications',
+          'contact',
+        ]) {
+          await page.locator('#' + id).evaluate((el) => el.scrollIntoView());
+          await snap(id + '-' + width);
+        }
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('.menu').tap();
+    await page.locator('#links a').last().tap();
+    await page.waitForTimeout(250);
+    const rail = page.locator('.rail');
+    const box = await rail.boundingBox();
+    const client = await page.context().newCDPSession(page);
+    const touch = async (type, x) =>
+      client.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: type === 'touchEnd' ? [] : [{ x, y: box.y + 95 }],
+      });
+    await touch('touchStart', 310);
+    for (let x = 290; x >= 50; x -= 15) {
+      await touch('touchMove', x);
+      await page.waitForTimeout(16);
+    }
+    await touch('touchEnd');
+    await page.waitForTimeout(750);
+    console.log('Swipe', await page.locator('output').innerText());
+    assert(await rail.evaluate((r) => r.scrollLeft > 0));
+    await rail.focus();
+    await page.keyboard.press('Home');
+    await page.waitForTimeout(650);
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(650);
+    assert.equal(await page.locator('output').innerText(), '02 / 04');
+    await page.keyboard.press('Enter');
+    assert(await page.locator('dialog').isVisible());
+    await page.keyboard.press('Escape');
+    assert(!(await page.locator('dialog').isVisible()));
+    const download = page.waitForEvent('download');
+    await page.locator('.resume').click();
+    const file = await download;
+    assert(fs.readFileSync(await file.path()).equals(fs.readFileSync('site/Joshua-Jomon.pdf')));
+    await page.locator('input').focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('input').inputValue(), '51');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForTimeout(120);
+    assert(!(await page.locator('html').evaluate((el) => el.classList.contains('cinematic'))));
+    const plain = await browser.newPage({
+      javaScriptEnabled: false,
+      viewport: { width: 320, height: 700 },
+    });
+    await plain.goto(origin);
+    assert.equal(await plain.locator('article').count(), 4);
+    assert(await plain.locator('#links').isVisible());
+    assert.deepEqual(errors, []);
+    console.log(
+      'Verified navigation, mobile swipe, keyboard, viewer, PDF, comparison, motion preference, JS fallback. Chrome',
+      browser.version(),
+    );
+  } finally {
+    await browser.close();
+  }
+})();

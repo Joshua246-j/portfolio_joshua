@@ -1,0 +1,23 @@
+{
+  "browser": "159.0.8154.108",
+  "viewport": "1440 × 900",
+  "throttling": "None",
+  "runs": {
+    "reduce": {
+      "cls": 0,
+      "lcp": 1248,
+      "frames": 228,
+      "meanFPS": 60,
+      "p95ms": 16.9,
+      "over50ms": 0
+    },
+    "no-preference": {
+      "cls": 0.000363817656089249,
+      "lcp": 344,
+      "frames": 227,
+      "meanFPS": 60,
+      "p95ms": 16.8,
+      "over50ms": 0
+    }
+  }
+}
