@@ -295,21 +295,28 @@
   align-items: center;
   gap: 10px 0;
 }
-.pw-nodes li {
+.pw-nodes li button {
   display: inline-flex;
   align-items: center;
-  padding: 6px 13px;
+  padding: 7px 14px;
+  min-height: 36px;
   background: var(--paper);
-  border: 1px solid rgba(9, 9, 9, 0.18);
+  border: 1px solid rgba(9, 9, 9, 0.2);
   font: 500 13.5px/1.1 var(--sans);
   letter-spacing: -0.01em;
-  margin-right: 18px;
-  transition: border-color 220ms ease, color 220ms ease, transform 220ms ease;
+  color: var(--ink);
+  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease, transform 200ms ease;
 }
-.pw-nodes li:hover {
+.pw-nodes li {
+  margin-right: 16px;
+}
+.pw-nodes li button:hover,
+.pw-nodes li button.is-selected {
   border-color: var(--red);
-  color: var(--red-deep);
+  color: var(--paper);
+  background: var(--ink);
   transform: translateY(-2px);
+  text-decoration: none;
 }
 
 /* 03 — CERTIFICATIONS / 資格・修了証 · Physical Paper Exhibition */

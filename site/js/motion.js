@@ -1,4 +1,4 @@
-// Reversible multi-plane cinematic camera + Blender 3D Torii parallax + first-visit intro
+// Reversible multi-plane cinematic camera + frame-crossfaded ink wipe
 (() => {
   const $ = (s) => document.querySelector(s);
   const html = document.documentElement;
@@ -7,13 +7,20 @@
 
   const hero = $('.opening');
   const scene = $('.scene');
-  const [range, mistFar, mistNear, sun, torii, toro, pagoda, subject, maple, ink, thread, heroCaption, seal, jpNote, skip] = [
+  const inkCanvas = $('#ink-wipe-canvas');
+  const [cloudsFar, peaksFar, topoLines, range, forestMid, fgSusuki, pineLeft, mistFar, mistNear, sun, sunHalo, torii, pagoda, subject, maple, ink, thread, heroCaption, seal, jpNote] = [
+    '.clouds-far',
+    '.peaks-far',
+    '.topo-lines',
     '.range',
+    '.forest-mid',
+    '.fg-susuki',
+    '.pine-left',
     '.mist-far',
     '.mist-near',
     '.sun',
-    '.torii-3d',
-    '.toro-3d',
+    '.sun-halo',
+    '.torii-sumie',
     '.pagoda',
     '.traveller',
     '.maple',
@@ -22,7 +29,6 @@
     '.hero-caption',
     '.seal',
     '.hero-jp',
-    '.intro-skip',
   ].map($);
   const wordJoshua = $('.word-joshua');
   const wordJomon = $('.word-jomon');
@@ -43,132 +49,160 @@
 
   let queued = false;
   let last = -1;
-  let introTimeline = null;
+
   let ptrX = 0,
     ptrY = 0,
     tPtrX = 0,
     tPtrY = 0,
     ptrRaf = 0;
 
-  function finishIntro() {
-    if (introTimeline && introTimeline.progress() < 1) introTimeline.progress(1);
-    html.classList.remove('intro-playing');
+  // --- 12-FRAME ORGANIC SUMI-E INK WIPE CANVAS (smooth dual-frame crossfade) ---
+  const inkSheet = new Image();
+  inkSheet.decoding = 'async';
+  let inkSheetReady = false;
+  let inkCtx = null;
+  let inkW = 0;
+  let inkH = 0;
+  if (inkCanvas) {
+    inkCtx = inkCanvas.getContext('2d');
+    inkSheet.onload = () => {
+      inkSheetReady = true;
+      last = -1;
+      schedule();
+    };
+    inkSheet.src = 'art/ink-wipe-sheet.webp';
+  }
+  function paintInkWipe(fill) {
+    if (!ink || !inkCtx || !inkCanvas) return;
+    if (fill <= 0.004) {
+      ink.style.opacity = '0';
+      return;
+    }
+    const cw = inkCanvas.clientWidth || innerWidth;
+    const ch = inkCanvas.clientHeight || innerHeight;
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const tw = Math.round(cw * dpr);
+    const th = Math.round(ch * dpr);
+    if (inkCanvas.width !== tw || inkCanvas.height !== th) {
+      inkCanvas.width = tw;
+      inkCanvas.height = th;
+      inkW = cw;
+      inkH = ch;
+    }
+    inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    inkCtx.clearRect(0, 0, cw, ch);
+    ink.style.opacity = '1';
+
+    if (!inkSheetReady || fill >= 0.992) {
+      inkCtx.globalAlpha = fill >= 0.992 ? 1 : Math.min(1, fill * 1.15);
+      const grad = inkCtx.createLinearGradient(0, ch * (1 - fill * 1.35), 0, ch);
+      grad.addColorStop(0, 'rgba(9,9,9,0)');
+      grad.addColorStop(0.45, 'rgba(9,9,9,0.75)');
+      grad.addColorStop(1, '#090909');
+      inkCtx.fillStyle = fill >= 0.992 ? '#090909' : grad;
+      inkCtx.fillRect(0, 0, cw, ch);
+      inkCtx.globalAlpha = 1;
+      return;
+    }
+
+    const total = 12;
+    const cols = 4;
+    const fw = inkSheet.naturalWidth / 4;
+    const fh = inkSheet.naturalHeight / 3;
+    const exact = fill * (total - 1);
+    const i0 = Math.floor(exact);
+    const i1 = Math.min(total - 1, i0 + 1);
+    const frac = exact - i0;
+
+    // Crossfade two adjacent sprite frames for silky organic ink-bloom reveal
+    const drawCell = (idx, alpha) => {
+      const c = idx % cols;
+      const r = Math.floor(idx / cols);
+      inkCtx.globalAlpha = alpha;
+      inkCtx.drawImage(inkSheet, c * fw, r * fh, fw, fh, 0, 0, cw, ch);
+    };
+    drawCell(i0, 1 - frac * 0.55);
+    if (i1 !== i0) drawCell(i1, frac);
+    inkCtx.globalAlpha = 1;
   }
 
-  function beginIntro() {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem('crimson-ink-v3-intro') === 'seen';
-    } catch {}
-    if (reduce.matches || seen || (location.hash && location.hash !== '#top') || !window.gsap) return;
-
-    html.classList.add('intro-playing');
-    introTimeline = gsap.timeline({
-      defaults: { ease: 'power3.out' },
-      onComplete: () => {
-        html.classList.remove('intro-playing');
-        gsap.set([wordJoshua, wordJomon], { clearProps: 'clipPath' });
-        gsap.set([range, mistFar, sun, torii, pagoda, subject, maple, seal, jpNote, thread], {
-          clearProps: 'opacity,scale,xPercent,yPercent,rotation,x,y',
-        });
-        try {
-          sessionStorage.setItem('crimson-ink-v3-intro', 'seen');
-        } catch {}
-        last = -1;
-        schedule();
-      },
-    });
-
-    introTimeline
-      .from(range, { opacity: 0.16, scale: 1.06, duration: 1.2 }, 0)
-      .from(mistFar, { opacity: 0.04, yPercent: 6, duration: 1.8 }, 0.15)
-      .from(sun, { opacity: 0, scale: 0.52, duration: 1.3 }, 0.4)
-      .from(torii, { opacity: 0, xPercent: -10, yPercent: 4, duration: 1.35 }, 0.55)
-      .from(pagoda, { opacity: 0, xPercent: 8, yPercent: 5, duration: 1.35 }, 0.65)
-      .fromTo(
-        wordJoshua,
-        { clipPath: 'inset(-8% 102% -8% -4%)', opacity: 0.9 },
-        { clipPath: 'inset(-8% -4% -8% -4%)', opacity: 1, duration: 1.0, ease: 'power2.inOut' },
-        0.55,
-      )
-      .fromTo(
-        wordJomon,
-        { clipPath: 'inset(-8% 102% -8% -4%)', opacity: 0.9 },
-        { clipPath: 'inset(-8% -4% -8% -4%)', opacity: 1, duration: 1.0, ease: 'power2.inOut' },
-        1.05,
-      )
-      .from(jpNote, { opacity: 0, yPercent: -10, duration: 0.9 }, 1.45)
-      .from(subject, { opacity: 0.12, yPercent: 7, scale: 0.95, duration: 1.45 }, 1.1)
-      .from(maple, { opacity: 0, xPercent: 14, yPercent: -6, rotation: -6, duration: 1.45 }, 1.2)
-      .from(thread, { strokeDashoffset: 1, duration: 1.15, ease: 'power2.out' }, 2.2)
-      .from(seal, { opacity: 0, scale: 0.3, rotation: -18, duration: 0.5, ease: 'back.out(1.7)' }, 2.9)
-      .to(skip, { autoAlpha: 0, duration: 0.25 }, 3.85);
-
-    if (skip) skip.addEventListener('click', finishIntro, { once: true });
-  }
-
+  let smoothP = -1;
   function paint() {
     queued = false;
     if (reduce.matches || !hero || !scene) return;
     const vh = innerHeight;
     const mobile = innerWidth <= 760;
-    const p = clamp(
+    const rawP = clamp(
       -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - scene.offsetHeight),
     );
+    // Gentle velocity-damped glide on desktop (native scrollbar untouched)
+    let p = rawP;
+    if (!mobile && smoothP >= 0 && Math.abs(rawP - smoothP) < 0.35 && Math.abs(rawP - smoothP) > 0.0006) {
+      smoothP += (rawP - smoothP) * 0.22;
+      p = smoothP;
+      schedule();
+    } else {
+      smoothP = rawP;
+    }
 
-    const push = ease(p, 0.05, 0.62);
-    const split = ease(p, 0.2, 0.72);
-    const wipe = ease(p, 0.42, 0.85);
+    const push = ease(p, 0.04, 0.62);
+    const split = ease(p, 0.08, 0.56);
+    const wipe = ease(p, 0.44, 0.86);
     const px = mobile ? 0 : ptrX;
     const py = mobile ? 0 : ptrY;
 
     if (last !== p || Math.abs(px) > 0.01 || Math.abs(py) > 0.01) {
       last = p;
-      // Independent multi-plane camera dolly & lateral pan
-      move(range, px * -0.9, -1.6 * p + py * -0.5, 1.02 + 0.1 * push);
-      move(sun, px * -1.9, -15 * push + py * -1.1, 1 + 0.14 * push);
-      move(torii, px * -1.2 - 5 * push, -3 * push + py * -0.7, 1 + 0.24 * push);
-      move(toro, px * 2.2 + 8 * push, 4 * push + py * 1.1, 1 + 0.28 * push);
-      move(pagoda, px * -1.4 + 4 * push, -4 * push + py * -0.8, 1 + 0.18 * push);
-      move(mistFar, -9 * p + px * 1.1, -5 * push, 1 + 0.22 * push);
-      if (mistNear) move(mistNear, 6 * p, -2 * push, 1 + 0.08 * push);
-      move(subject, (mobile ? -3 * push : 0) + px * 1.7, -6 * push + py * 0.8, 1 + push * (mobile ? 0.22 : 0.36));
-      move(maple, 18 * push + px * 2.3, -24 * push + py * 1.0, 1 + 0.44 * push, -6 * p);
+      // Independent multi-plane camera dolly, depth separation & lateral breeze pan
+      move(cloudsFar, -5 * p + px * -0.25, -0.5 * p, 1.0 + 0.03 * push);
+      move(peaksFar, px * -0.45, -0.8 * p + py * -0.25, 1.0 + 0.05 * push);
+      move(topoLines, px * -0.65, -2.2 * p + py * -0.35, 1.0 + 0.08 * push);
+      move(sunHalo, px * -0.95, -11 * push + py * -0.6, 1 + 0.14 * push, 12 * push);
+      move(sun, px * -1.1, -13 * push + py * -0.7, 1 + 0.13 * push);
+      move(range, px * -0.9, -1.8 * p + py * -0.5, 1.02 + 0.1 * push);
+      move(torii, px * -1.35 - 5 * push, -3.2 * push + py * -0.65, 1 + 0.2 * push);
+      move(pagoda, px * -1.25 + 4 * push, -3.8 * push + py * -0.75, 1 + 0.16 * push);
+      move(mistFar, -8 * p + px * 0.9, -4.5 * push, 1 + 0.18 * push);
+      move(forestMid, px * -1.55, -2.5 * push + py * -0.7, 1.01 + 0.16 * push);
+      if (mistNear) move(mistNear, 7 * p + px * 1.4, -2 * push, 1 + 0.1 * push);
+      move(subject, (mobile ? -3 * push : 0) + px * 1.85, -3.5 * push + py * 0.85, 1 + push * (mobile ? 0.18 : 0.28));
+      move(pineLeft, -16 * push + px * 2.1, -18 * push + py * 0.9, 1 + 0.34 * push, 4 * p);
+      move(maple, 18 * push + px * 2.4, -22 * push + py * 1.0, 1 + 0.4 * push, -6 * p);
+      move(fgSusuki, px * 2.8, 10 * push + py * 1.1, 1 + 0.32 * push);
 
       if (wordJoshua) {
         const baseY = mobile ? 0 : -6;
-        move(wordJoshua, -split * (mobile ? 12 : 25) + px * -0.5, baseY - 12 * push, 1 + 0.04 * push);
+        move(wordJoshua, -split * (mobile ? 18 : 34) + px * -0.5, baseY - 18 * push, 1 + 0.04 * push);
+        wordJoshua.style.opacity = String(1 - ease(p, 0.34, 0.62));
       }
       if (wordJomon) {
         const baseX = mobile ? 10 : 0;
         const baseY = mobile ? 0 : 8;
-        move(wordJomon, baseX + split * (mobile ? 12 : 25) + px * -0.5, baseY - 12 * push, 1 + 0.04 * push);
+        move(wordJomon, baseX + split * (mobile ? 18 : 34) + px * -0.5, baseY - 18 * push, 1 + 0.04 * push);
+        wordJomon.style.opacity = String(1 - ease(p, 0.34, 0.62));
       }
       if (seal) {
-        seal.style.opacity = String(1 - ease(p, 0.22, 0.52));
+        seal.style.opacity = String(1 - ease(p, 0.16, 0.42));
         seal.style.transform = `translate3d(${-8 * split}px, ${-18 * push}px, 0) rotate(${-4 - 10 * split}deg)`;
       }
       if (jpNote) {
-        jpNote.style.opacity = String(0.78 * (1 - ease(p, 0.18, 0.48)));
+        jpNote.style.opacity = String(0.78 * (1 - ease(p, 0.14, 0.38)));
         jpNote.style.transform = `translate3d(${-10 * split}px, ${-18 * push}px, 0)`;
       }
       if (ink) {
-        ink.style.transform = `rotate(${(-24 + 18 * wipe).toFixed(2)}deg) scale(${(2.65 * wipe).toFixed(3)})`;
+        // Silky 12-frame crossfaded sumi-e ink horizon flood into #projects
+        const fill = ease(p, 0.44, 0.86);
+        paintInkWipe(fill);
       }
       if (thread) {
         thread.style.transform = `translateY(${(-28 * push).toFixed(2)}%) scaleY(${(1 - wipe).toFixed(3)})`;
       }
       if (heroCaption) {
-        heroCaption.style.opacity = String(1 - ease(p, 0.14, 0.4));
-        heroCaption.style.visibility = p > 0.44 ? 'hidden' : 'visible';
+        // Fade cleanly early before silhouettes rise over the caption text
+        heroCaption.style.opacity = String(1 - ease(p, 0.04, 0.20));
+        heroCaption.style.visibility = p > 0.24 ? 'hidden' : 'visible';
       }
 
-      const arrival = ease(p, 0.5, 0.88);
-      if (projects) {
-        projects.style.setProperty('--entrance', arrival.toFixed(3));
-        projects.style.setProperty('--lift', ((1 - arrival) * 12).toFixed(2) + 'svh');
-        projects.classList.toggle('waiting', arrival < 0.08);
-      }
     }
 
     // Chapter scroll cues (2 focused projects + contact line)
@@ -234,10 +268,17 @@
     if (reduce.matches) {
       projects?.removeAttribute('style');
       [
+        cloudsFar,
+        peaksFar,
+        topoLines,
         range,
+        forestMid,
+        fgSusuki,
+        pineLeft,
         mistFar,
         mistNear,
         sun,
+        sunHalo,
         torii,
         pagoda,
         subject,
@@ -252,8 +293,7 @@
         fabric?.querySelector('.textile'),
         contact,
       ].forEach((el) => el?.removeAttribute('style'));
-      introTimeline?.progress(1);
-      html.classList.remove('intro-playing');
+
     } else {
       schedule();
     }
@@ -265,32 +305,44 @@
   addEventListener('pageshow', schedule);
   new ResizeObserver(schedule).observe(document.body);
   setup();
-  beginIntro();
-  // Click JJ seal to replay the calligraphic brush-painting reveal + whoosh
+  // Click JJ seal to replay the synchronized calligraphic brush-painting reveal + ink flecks
   const replayBtn = $('#replay-seal');
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       if (reduce.matches || !window.gsap) return;
-      window.CrimsonSound?.whoosh(0.55, 0.13);
+      window.CrimsonSound?.brushStroke(0.86, 0.13, 440, 1460);
+      window.CrimsonAtmosphere?.brushBurst(0.14, 0.30, 12, '#0d0d0c');
       gsap.fromTo(
         wordJoshua,
         { clipPath: 'inset(-8% 102% -8% -4%)' },
-        { clipPath: 'inset(-8% -4% -8% -4%)', duration: 0.85, ease: 'power2.inOut', clearProps: 'clipPath' },
+        {
+          clipPath: 'inset(-8% -4% -8% -4%)',
+          duration: 0.85,
+          ease: 'power2.inOut',
+          clearProps: 'clipPath',
+          onComplete: () => window.CrimsonAtmosphere?.brushBurst(0.45, 0.32, 8, '#0d0d0c'),
+        },
       );
       gsap.fromTo(
         wordJomon,
         { clipPath: 'inset(-8% 102% -8% -4%)' },
-        { clipPath: 'inset(-8% -4% -8% -4%)', duration: 0.85, delay: 0.32, ease: 'power2.inOut', clearProps: 'clipPath', onComplete: () => window.CrimsonSound?.clack(0.11) },
+        {
+          clipPath: 'inset(-8% -4% -8% -4%)',
+          duration: 0.85,
+          delay: 0.32,
+          ease: 'power2.inOut',
+          clearProps: 'clipPath',
+          onStart: () => {
+            window.CrimsonSound?.brushStroke(0.82, 0.12, 480, 1520);
+            window.CrimsonAtmosphere?.brushBurst(0.56, 0.34, 12, '#0d0d0c');
+          },
+          onComplete: () => {
+            window.CrimsonSound?.sealStamp(0.12);
+            window.CrimsonAtmosphere?.brushBurst(0.88, 0.34, 9, '#d71932');
+          },
+        },
       );
       gsap.fromTo(replayBtn, { scale: 0.72, rotation: -18 }, { scale: 1, rotation: -4, duration: 0.45, ease: 'back.out(1.8)' });
     });
   }
-
-  addEventListener(
-    'scroll',
-    () => {
-      if (scrollY > 5) finishIntro();
-    },
-    { passive: true, once: true },
-  );
 })();

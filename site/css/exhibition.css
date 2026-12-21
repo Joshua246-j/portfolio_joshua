@@ -21,13 +21,6 @@ footer {
 .cinematic #projects > * {
   pointer-events: auto;
 }
-.cinematic #projects:not(:focus-within) > :is(.project-head, article:first-of-type) {
-  opacity: var(--entrance, 0);
-  transform: translateY(var(--lift, 0px));
-}
-.cinematic #projects.waiting:not(:focus-within) > * {
-  pointer-events: none;
-}
 
 /* Project Exhibition Header */
 .project-head {
@@ -122,6 +115,11 @@ article figure:before {
   object-fit: cover;
   transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.media > img:first-child {
+  object-position: center;
+  backface-visibility: hidden;
+}
+.media:focus-within { outline: 2px solid var(--paper); outline-offset: 3px; }
 .media:hover img {
   transform: scale(1.03);
 }
@@ -487,4 +485,24 @@ details a,
   footer {
     padding-block: 64px;
   }
+}
+
+
+@media (max-width: 600px) {
+  #projects { padding-top: 42px; }
+  .project-head { padding-block: 10px 22px; }
+  .head-note { font-size: 9px; max-width: 23ch; }
+  .project-head nav { grid-template-columns: 1fr; }
+  .project-head nav a { min-height: 40px; }
+  article, article:nth-of-type(even) { padding-block: 34px; gap: 16px; }
+  article figure { padding: 0; }
+  .media, #fabric .media { aspect-ratio: 1.18; }
+  .media img { object-fit: cover; }
+  .media-expand { right: 9px; bottom: 9px; min-height: 40px; }
+  figcaption { line-height: 1.45; }
+  .copy h3 { font-size: clamp(38px, 10vw, 52px); }
+  .copy > p:not(.meta) { font-size: 15px; line-height: 1.55; }
+  .copy .summary-plain, #about .about-body { display: none; }
+  .pathways-note { max-width: 34ch; font-size: 10px; }
+  .tech-evidence { font-size: 13px; padding: 12px; }
 }

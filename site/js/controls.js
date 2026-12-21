@@ -27,11 +27,13 @@
 
   // --- Scroll-linked crimson progress thread + adaptive header contrast ---
   const progressFill = $('#progress-fill');
-  const chapters = ['projects', 'about', 'certifications', 'contact']
+  const chapters = ['projects', 'about', 'experience', 'certifications', 'contact']
     .map((id) => ({ id, el: document.getElementById(id), dark: id === 'projects' || id === 'certifications' }))
     .filter((c) => c.el);
   const navLinks = $$('[data-nav]');
+  let chromeQueued = false;
   function updateChrome() {
+    chromeQueued = false;
     const docMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     if (progressFill) progressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, scrollY / docMax)).toFixed(4)})`;
 
@@ -48,8 +50,14 @@
     header.classList.toggle('on-dark', onDark);
     navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === currentId));
   }
-  addEventListener('scroll', updateChrome, { passive: true });
-  addEventListener('resize', updateChrome);
+  function scheduleChrome() {
+    if (!chromeQueued) {
+      chromeQueued = true;
+      requestAnimationFrame(updateChrome);
+    }
+  }
+  addEventListener('scroll', scheduleChrome, { passive: true });
+  addEventListener('resize', scheduleChrome, { passive: true });
   updateChrome();
 
   // --- Interactive FabricVision beam sweep on hover/touch ---
@@ -97,7 +105,13 @@
     a.addEventListener('click', () => window.CrimsonSound?.pluck(idx, 0.08)),
   );
 
-  // --- Interactive Skills Architecture Blueprint inside About ---
+  // --- Interactive Reference 02 Skills Filter + Evidence Inspector + Synced Blueprint ---
+  const skillFilterBtns = $$('.skill-tabs button');
+  const skillRows = $$('[data-skill-row]');
+  const techButtons = $$('.pw-nodes button[data-tech]');
+  const evName = $('#ev-name');
+  const evText = $('#ev-text');
+
   const bpData = {
     backend: {
       title: '01 / Backend Engineering Pipeline',
@@ -113,7 +127,7 @@
       sub: 'Verified from React Workshop & This Portfolio',
       nodes: ['Semantic HTML', 'Responsive CSS', 'JavaScript / React', 'GSAP Motion', 'Accessible UI'],
       caption:
-        'Focused on crisp responsive layouts, keyboard & touch ergonomics, native scrolling, and custom SVG/Canvas animation — strengthened at the µlearn AJC React JS Workshop.',
+        'Focused on crisp responsive layouts, keyboard & touch ergonomics, native scrolling, and custom SVG/Canvas/WebGL animation — strengthened at the µlearn AJC React JS Workshop.',
       href: '#projects',
       link: 'Explore Selected Works ↗',
     },
@@ -136,7 +150,6 @@
       link: 'Browse Cloud Certificates ↗',
     },
   };
-  const discCards = $$('.disc-card');
   const bpTitle = $('#bp-title'),
     bpSub = $('#bp-sub'),
     bpStage = $('#bp-stage'),
@@ -144,9 +157,8 @@
     bpLink = $('#bp-link');
 
   function renderBlueprint(key) {
-    const d = bpData[key];
-    if (!d || !bpStage) return;
-    discCards.forEach((c) => c.setAttribute('aria-selected', String(c.dataset.bp === key)));
+    const d = bpData[key] || bpData.backend;
+    if (!bpStage) return;
     if (bpTitle) bpTitle.textContent = d.title;
     if (bpSub) bpSub.textContent = d.sub;
     if (bpCaption) bpCaption.textContent = d.caption;
@@ -167,15 +179,52 @@
     if (window.gsap && !reduced.matches) {
       gsap.from(bpStage.querySelectorAll('.bp-node'), {
         opacity: 0,
-        y: 12,
-        stagger: 0.06,
-        duration: 0.35,
+        y: 10,
+        stagger: 0.05,
+        duration: 0.32,
         ease: 'power2.out',
       });
     }
-    window.CrimsonSound?.pluck(Object.keys(bpData).indexOf(key) + 1, 0.1);
   }
-  discCards.forEach((card) => card.addEventListener('click', () => renderBlueprint(card.dataset.bp)));
+
+  function selectSkillFilter(cat) {
+    skillFilterBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.skillFilter === cat)));
+    skillRows.forEach((row) => {
+      const show = cat === 'all' || row.dataset.skillRow === cat;
+      row.classList.toggle('is-hidden', !show);
+      if (show && window.gsap && !reduced.matches) {
+        gsap.fromTo(row, { opacity: 0.2, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: 'power2.out' });
+      }
+    });
+    renderBlueprint(cat === 'all' ? 'backend' : cat);
+    const firstTech = $(
+      cat === 'all'
+        ? '.pw-nodes button[data-tech]'
+        : `[data-skill-row="${cat}"] .pw-nodes button[data-tech]`,
+    );
+    if (firstTech) showTechEvidence(firstTech);
+    window.CrimsonSound?.pluck(Object.keys(bpData).indexOf(cat) + 1, 0.09);
+  }
+
+  function showTechEvidence(btn) {
+    techButtons.forEach((b) => b.classList.toggle('is-selected', b === btn));
+    if (evName) evName.textContent = btn.dataset.tech || '';
+    if (evText) evText.textContent = btn.dataset.evidence || '';
+  }
+
+  skillFilterBtns.forEach((btn) =>
+    btn.addEventListener('click', () => selectSkillFilter(btn.dataset.skillFilter)),
+  );
+  techButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showTechEvidence(btn);
+      const row = btn.closest('[data-skill-row]');
+      if (row) renderBlueprint(row.dataset.skillRow);
+      window.CrimsonSound?.clack(0.08);
+    });
+    btn.addEventListener('mouseenter', () => showTechEvidence(btn));
+  });
+  if (techButtons[0]) showTechEvidence(techButtons[0]);
 
   // --- Filterable Physical Certificate Gallery + Full Lightbox Viewer ---
   const rail = $('#cert-rail');
@@ -472,9 +521,19 @@
     };
   }
 
-  // --- Optional desktop fine-pointer context cursor tag ---
+  // --- Desktop cursor detail and contextual labels ---
+  const cursorDot = $('.cursor-dot');
   const cursorTag = $('.cursor-tag');
-  if (cursorTag && finePointer.matches && !reduced.matches) {
+  if (finePointer.matches && cursorDot) {
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cursorDot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+      cursorDot.classList.add('visible');
+      cursorDot.classList.toggle('is-interactive', Boolean(e.target.closest('a, button, [role="button"], input, summary')));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cursorDot.classList.remove('visible'));
+  }
+  if (cursorTag && finePointer.matches) {
     let tx = -120,
       ty = -120,
       cx = -120,
@@ -484,7 +543,7 @@
     const tick = () => {
       cx += (tx - cx) * 0.2;
       cy += (ty - cy) * 0.2;
-      cursorTag.style.transform = `translate3d(${cx + 16}px, ${cy + 16}px, 0)`;
+      cursorTag.style.transform = `translate3d(${cx + 18}px, ${cy + 18}px, 0)`;
       if (active || Math.hypot(tx - cx, ty - cy) > 0.5) raf = requestAnimationFrame(tick);
       else raf = 0;
     };

@@ -45,6 +45,18 @@ html {
   scroll-padding-top: var(--bar);
   background: var(--paper);
   color: var(--ink);
+  scrollbar-color: rgba(9, 9, 9, 0.34) var(--paper);
+  scrollbar-width: thin;
+}
+html { scrollbar-color: #8b1a28 #e5e2da; scrollbar-width: thin; }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+::selection {
+  background: var(--red);
+  color: var(--paper);
 }
 body,
 figure,
@@ -61,7 +73,28 @@ body {
   color: var(--ink);
   background: var(--paper);
   overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+p {
+  text-wrap: pretty;
+}
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #e5e2da;
+  border-left: 1px solid rgba(9, 9, 9, 0.08);
+}
+::-webkit-scrollbar-thumb {
+  background: #8b1a28;
+  border: 3px solid #e5e2da;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
 }
 .sr-only {
   position: absolute;
@@ -106,6 +139,7 @@ h3 {
   font: 400 10vw/0.98 var(--display);
   letter-spacing: -0.028em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 h2 span,
 .logo span {
@@ -114,10 +148,12 @@ h2 span,
 .meta,
 small,
 figcaption,
-output {
+output,
+time {
   font: 500 11.5px/1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
 }
 .meta {
   display: inline-flex;
@@ -168,22 +204,30 @@ output {
   z-index: 40;
   display: flex;
   align-items: center;
-  gap: 2.6vw;
+  gap: 2.2vw;
   height: var(--bar);
   padding: 0 var(--pad);
   font: 500 14px/1 var(--sans);
   letter-spacing: 0.01em;
   color: var(--ink);
-  background: rgba(245, 244, 240, 0.84);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(9, 9, 9, 0.1);
+  background: rgba(245, 244, 240, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(9, 9, 9, 0.09);
   transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
 }
 .site-header.on-dark {
   color: var(--paper);
-  background: rgba(9, 9, 9, 0.78);
+  background: rgba(9, 9, 9, 0.86);
   border-bottom-color: rgba(245, 244, 240, 0.14);
+}
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
 }
 .site-header a,
 .actions a,
@@ -277,11 +321,24 @@ html.ready .clipboard {
   transform: translate3d(-100px, -100px, 0) scale(0.8);
   transition: opacity 180ms ease;
 }
+.cursor-dot {
+  position: fixed; z-index: 79; left: 0; top: 0; width: 12px; height: 12px;
+  border: 1.5px solid var(--paper); border-radius: 50%; background: var(--red);
+  box-shadow: 0 0 0 1px rgba(9, 9, 9, 0.42), 0 2px 8px rgba(9, 9, 9, 0.24);
+  opacity: 0; pointer-events: none; transform: translate3d(-50%, -50%, 0) scale(.72);
+  transition: opacity 140ms ease, width 160ms ease, height 160ms ease, background-color 160ms ease;
+}
+.cursor-dot.visible { opacity: 1; }
+.cursor-dot.is-interactive { width: 22px; height: 22px; background: var(--ink); }
+@media (hover: none), (pointer: coarse) { .cursor-dot { display: none !important; } }
+@media (hover: hover) and (pointer: fine) {
+  body, body a, body button, body summary { cursor: none; }
+}
 .cursor-tag.visible {
   opacity: 1;
 }
 @media (hover: none), (pointer: coarse) {
-  .cursor-tag {
+  .cursor-tag, .cursor-dot {
     display: none !important;
   }
 }
@@ -313,12 +370,26 @@ html.ready .clipboard {
   #links {
     position: absolute;
     inset: 100% 0 auto;
-    padding: 4px var(--pad);
-    justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px var(--pad) 12px;
     background: inherit;
     border-bottom: 1px solid currentColor;
     border-bottom-color: rgba(128, 128, 128, 0.25);
-    gap: 12px;
+    gap: 0;
+  }
+  #links a {
+    min-height: 48px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+  }
+  #links a:last-child { border-bottom: 0; }
+  .menu {
+    min-width: 52px;
+    min-height: 44px;
+    justify-content: center;
+    border: 1px solid rgba(9, 9, 9, 0.2);
+    padding-inline: 10px;
   }
   .ready .menu {
     display: inline-flex;

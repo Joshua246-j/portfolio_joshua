@@ -26,6 +26,8 @@ const sizes = [
     await page.goto(origin);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1250);
+    assert.equal(await page.locator('#intro-video').count(), 0);
+    assert.equal(await page.locator('.cursor-dot').count(), 1);
     const snap = async (name) => {
       await page.waitForTimeout(120);
       await page.screenshot({ path: 'review/' + name + '.jpg', quality: 88 });
@@ -33,6 +35,16 @@ const sizes = [
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
       await page.evaluate(() => scrollTo(0, 0));
+      if (width === 390 || width === 1440) {
+        assert.equal(
+          await page.locator('#about .about-body').evaluate((el) => getComputedStyle(el).display === 'none'),
+          width === 390,
+        );
+        assert.equal(
+          await page.locator('#fabric .summary-plain').evaluate((el) => getComputedStyle(el).display === 'none'),
+          width === 390,
+        );
+      }
       await snap('home-' + width);
       const info = await page.evaluate(() => [
         document.documentElement.scrollWidth,
@@ -63,22 +75,32 @@ const sizes = [
           'projects',
           'fabric',
           'stock',
-          'game',
-          'safe',
+          'experience',
           'about',
           'certifications',
           'contact',
         ]) {
           await page.locator('#' + id).evaluate((el) => el.scrollIntoView());
           await snap(id + '-' + width);
+        if (id === 'fabric') {
+          await page.waitForFunction(() => {
+            const image = document.querySelector('#fabric .media img');
+            return image?.complete && image.naturalWidth > 0;
+          });
+          assert.equal(
+            await page.locator('#fabric .media img').evaluate((image) => getComputedStyle(image).visibility),
+            'visible',
+          );
+        }
         }
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.locator('.menu').tap();
     await page.locator('#links a').last().tap();
-    await page.waitForTimeout(250);
     const rail = page.locator('.rail');
+    await rail.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(250);
     const box = await rail.boundingBox();
     const client = await page.context().newCDPSession(page);
     const touch = async (type, x) =>
@@ -100,7 +122,7 @@ const sizes = [
     await page.waitForTimeout(650);
     await page.keyboard.press('ArrowRight');
     await page.waitForTimeout(650);
-    assert.equal(await page.locator('output').innerText(), '02 / 04');
+    assert.equal(await page.locator('output').innerText(), '02 / 18');
     await page.keyboard.press('Enter');
     assert(await page.locator('dialog').isVisible());
     await page.keyboard.press('Escape');
@@ -109,9 +131,10 @@ const sizes = [
     await page.locator('.resume').click();
     const file = await download;
     assert(fs.readFileSync(await file.path()).equals(fs.readFileSync('site/Joshua-Jomon.pdf')));
-    await page.locator('input').focus();
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await page.locator('input').inputValue(), '51');
+    await page.locator('#stock').scrollIntoViewIfNeeded();
+    await page.locator('.market-tabs button[data-screen="1"]').click();
+    await page.waitForFunction(() => document.querySelector('.market-tabs button[data-screen="1"]').getAttribute('aria-selected') === 'true');
+    assert.equal(await page.locator('.market-tabs button[data-screen="1"]').getAttribute('aria-selected'), 'true');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.waitForTimeout(120);
     assert(!(await page.locator('html').evaluate((el) => el.classList.contains('cinematic'))));
@@ -120,7 +143,7 @@ const sizes = [
       viewport: { width: 320, height: 700 },
     });
     await plain.goto(origin);
-    assert.equal(await plain.locator('article').count(), 4);
+    assert.equal(await plain.locator('#projects article').count(), 2);
     assert(await plain.locator('#links').isVisible());
     assert.deepEqual(errors, []);
     console.log(

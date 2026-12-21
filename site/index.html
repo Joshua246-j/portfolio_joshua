@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       name="description"
-      content="Joshua Jomon — BCA student and full-stack AI developer from Kerala. Explore FabricVision AI, StockAI Terminal, interactive skills, and 17 verified certificates."
+      content="Joshua Jomon — BCA student and full-stack AI developer from Kerala. Explore FabricVision AI, StockAI Terminal, interactive skills, and 18 certificates."
     />
     <meta name="theme-color" content="#f5f4f0" />
     <title>Joshua Jomon — Crimson Ink · Full-stack &amp; AI</title>
@@ -15,7 +15,10 @@
     <link rel="preload" href="art/word-joshua.webp" as="image" />
     <link rel="preload" href="art/word-jomon.webp" as="image" />
     <link rel="preload" href="art/crimson-sun.webp" as="image" />
-    <link rel="preload" href="art/torii-3d.webp" as="image" />
+    <link rel="preload" href="art/torii-sumie.webp" as="image" />
+    <link rel="preload" href="art/traveller-body.webp" as="image" />
+    <link rel="preload" href="art/traveller-scarf.webp" as="image" />
+    <link rel="preload" href="art/ink.webp" as="image" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/landscape.css" />
     <link rel="stylesheet" href="css/exhibition.css" />
@@ -26,12 +29,16 @@
     <script defer src="vendor/DrawSVGPlugin.min.js"></script>
     <script defer src="js/sound.js"></script>
     <script defer src="js/atmosphere.js"></script>
+    <script defer src="js/scarf.js"></script>
     <script defer src="js/controls.js"></script>
     <script defer src="js/motion.js"></script>
     <script defer src="js/chapters.js"></script>
   </head>
   <body id="top">
     <a class="skip" href="#projects">Skip to projects</a>
+
+    <!-- Subtle ambient ink & crimson dust continuing gently across sections -->
+    <canvas class="ambient-canvas" id="ambient-atmosphere" aria-hidden="true"></canvas>
 
     <!-- Scroll-linked cinematic reading thread -->
     <div class="scroll-progress" aria-hidden="true"><i id="progress-fill"></i></div>
@@ -41,6 +48,7 @@
       <nav id="links" aria-label="Primary navigation">
         <a href="#projects" data-nav="projects">Projects</a>
         <a href="#about" data-nav="about">About &amp; Skills</a>
+        <a href="#experience" data-nav="experience">Experience</a>
         <a href="#certifications" data-nav="certifications">Certificates</a>
       </nav>
       <a class="contact-link" href="#contact" data-nav="contact">Contact</a>
@@ -63,22 +71,39 @@
           </div>
 
           <div class="cam-rig" data-depth-rig="hero">
-            <div class="range" aria-hidden="true"></div>
+            <!-- Plane 0: Seamless drifting upper-sky sumi-e cloud wisps -->
+            <div class="clouds-far" aria-hidden="true"></div>
+
+            <!-- Plane 1: Ultra-distant silver-grey sumi-e mountain silhouettes -->
+            <div class="peaks-far" aria-hidden="true"></div>
+
+            <!-- Restrained Japanese topographic elevation contour lines echoing the ridge -->
+            <svg class="topo-lines" viewBox="0 0 1600 680" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-40 420 Q180 310 380 375 T840 340 T1280 285 T1640 360" />
+              <path d="M-40 458 Q210 345 420 408 T880 378 T1310 322 T1640 392" />
+              <path class="topo-crimson" d="M-40 492 Q250 388 470 442 T930 416 T1350 366 T1640 428" />
+            </svg>
+
+            <!-- Plane 2: Hand-painted crimson ensō sun + soft atmospheric watercolor halo -->
             <div class="sun" aria-hidden="true">
-              <img src="art/crimson-sun.webp" width="700" height="706" alt="" />
+              <img class="sun-halo" src="art/sun-halo.webp" width="768" height="768" alt="" />
+              <img class="sun-disc" src="art/crimson-sun.webp" width="700" height="706" alt="" />
             </div>
 
-            <!-- Real Blender 5.3 rendered 3D lacquered Torii gate (depth plane left) -->
+            <!-- Plane 3: Primary majestic sumi-e mountain range -->
+            <div class="range" aria-hidden="true"></div>
+
+            <!-- Plane 4: Hand-painted sumi-e vermilion Torii gate (left valley) -->
             <img
-              class="torii-3d"
-              src="art/torii-3d.webp"
-              width="897"
-              height="793"
+              class="torii-sumie"
+              src="art/torii-sumie.webp"
+              width="564"
+              height="578"
               alt=""
               aria-hidden="true"
             />
 
-            <!-- Distant sumi-e five-story pagoda & ridge (depth plane right) -->
+            <!-- Plane 4: Distant sumi-e five-story pagoda (right ridge, unobstructed) -->
             <img
               class="pagoda"
               src="art/pagoda.webp"
@@ -88,8 +113,11 @@
               aria-hidden="true"
             />
 
+            <!-- Plane 5: Procedural FBM drifting volumetric valley mist -->
             <div class="mist mist-far" aria-hidden="true"></div>
-            <div class="mist mist-near" aria-hidden="true"></div>
+
+            <!-- Plane 6: Mid-ground misty Japanese cedar & pine forest valley -->
+            <div class="forest-mid" aria-hidden="true"></div>
 
             <div class="jp-note hero-jp" aria-hidden="true">
               <span class="jp-rule"></span>
@@ -120,16 +148,51 @@
               </span>
             </h1>
 
+            <!-- Plane 8: Composite animated wandering figure + seam-free tucked WebGL crimson scarf -->
+            <div class="traveller" aria-hidden="true">
+              <div class="scarf-rig">
+                <img
+                  id="scarf-fallback"
+                  class="scarf-fallback"
+                  src="art/traveller-scarf.webp"
+                  width="689"
+                  height="361"
+                  alt=""
+                />
+                <canvas
+                  id="scarf-canvas"
+                  class="scarf-canvas"
+                  data-src="art/traveller-scarf.webp"
+                  data-pin-u="0.0813"
+                  data-pin-v="0.4114"
+                  width="689"
+                  height="361"
+                ></canvas>
+              </div>
+              <img
+                class="traveller-body"
+                src="art/traveller-body.webp"
+                width="1024"
+                height="1536"
+                alt=""
+                fetchpriority="high"
+              />
+            </div>
+
+            <!-- Plane 9: Near drifting volumetric fog veil -->
+            <div class="mist mist-near" aria-hidden="true"></div>
+
+            <!-- Plane 10: Delicate left ink pine branch framing -->
             <img
-              class="traveller"
-              src="art/traveller1024.webp"
-              srcset="art/traveller640.webp 640w, art/traveller1024.webp 1024w"
-              sizes="(max-width:760px) 92vw, 48vw"
-              width="1024"
-              height="1536"
+              class="pine-left"
+              src="art/pine-branch-left.webp"
+              width="515"
+              height="306"
               alt=""
-              fetchpriority="high"
+              aria-hidden="true"
             />
+
+            <!-- Plane 11: Vibrant right crimson maple branch framing -->
             <img
               class="maple"
               src="art/maple1000.webp"
@@ -140,15 +203,8 @@
               alt=""
             />
 
-            <!-- Real Blender 5.3 rendered 3D stone Tōrō lantern with crimson ember -->
-            <img
-              class="toro-3d"
-              src="art/toro-3d.webp"
-              width="760"
-              height="1000"
-              alt=""
-              aria-hidden="true"
-            />
+            <!-- Plane 12: Foreground susuki pampas grass & dark ink cliff framing -->
+            <div class="fg-susuki" aria-hidden="true"></div>
 
             <button class="seal-btn seal" id="replay-seal" type="button" title="Replay calligraphy stroke" aria-label="Replay Joshua Jomon calligraphy animation">
               <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -183,12 +239,12 @@
                 <span class="view-label">Explore work</span>
                 <span class="view-arrow" aria-hidden="true">↓</span>
               </a>
-              <span class="scroll-cue" aria-hidden="true">Scroll to enter</span>
             </div>
           </div>
 
-          <button class="intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button>
-          <div class="ink" aria-hidden="true"></div>
+          <div class="ink" aria-hidden="true">
+            <canvas class="ink-wipe-canvas" id="ink-wipe-canvas" aria-hidden="true"></canvas>
+          </div>
         </div>
       </section>
 
@@ -337,6 +393,9 @@
       <section id="about" aria-labelledby="about-title">
         <div class="about-grid">
           <figure class="about-portrait">
+            <svg class="portrait-ring" viewBox="0 0 240 240" aria-hidden="true">
+              <circle cx="120" cy="120" r="112" />
+            </svg>
             <img class="portrait-sun" src="art/crimson-sun.webp" width="700" height="706" alt="" aria-hidden="true" />
             <div class="alias" aria-hidden="true">JJ.</div>
             <img
@@ -373,8 +432,8 @@
           </div>
         </div>
 
-        <!-- Upgraded Interactive Skills Architecture Blueprint inside About -->
-        <div class="pathways" aria-label="Interactive skills and architecture showcase">
+        <!-- Upgraded Editorial Skills & Architecture Flow (Reference 02 + Live Pipeline Blueprint) -->
+        <div class="pathways" id="skills" aria-label="Interactive skills and architecture showcase">
           <div class="ghost-band" aria-hidden="true">
             <div class="ghost-track" data-marquee="right">
               <span>Engineering Stack</span><span>技術構成</span><span>Python · FastAPI · React · AI</span><span>Engineering Stack</span><span>技術構成</span>
@@ -383,33 +442,111 @@
           <div class="pathways-head">
             <div>
               <p class="meta">Skills &amp; Architecture Flow</p>
-              <p class="pathways-note">Select a discipline below to inspect the live data flow and verified project usage</p>
+              <p class="pathways-note">Verified from résumé, internship &amp; project source — filter by discipline or click any technology</p>
+            </div>
+            <div class="skill-tabs" role="tablist" aria-label="Filter technical architecture rows">
+              <button type="button" role="tab" aria-selected="true" data-skill-filter="all">All</button>
+              <button type="button" role="tab" aria-selected="false" data-skill-filter="backend">Backend</button>
+              <button type="button" role="tab" aria-selected="false" data-skill-filter="frontend">Frontend</button>
+              <button type="button" role="tab" aria-selected="false" data-skill-filter="ai">AI &amp; RAG</button>
+              <button type="button" role="tab" aria-selected="false" data-skill-filter="cloud">Data &amp; Cloud</button>
             </div>
           </div>
 
-          <div class="disc-grid" role="tablist" aria-label="Choose engineering discipline">
-            <button class="disc-card" type="button" role="tab" aria-selected="true" data-bp="backend">
-              <small>01 / Discipline</small>
-              <strong>Backend Engineering</strong>
-              <span>Python · FastAPI · Django · REST APIs · SQLite</span>
-            </button>
-            <button class="disc-card" type="button" role="tab" aria-selected="false" data-bp="frontend">
-              <small>02 / Discipline</small>
-              <strong>Frontend Interfaces</strong>
-              <span>HTML · CSS · JavaScript · React · GSAP</span>
-            </button>
-            <button class="disc-card" type="button" role="tab" aria-selected="false" data-bp="ai">
-              <small>03 / Discipline</small>
-              <strong>AI &amp; Document RAG</strong>
-              <span>Ollama · Embeddings · FAISS · RAG · Vision</span>
-            </button>
-            <button class="disc-card" type="button" role="tab" aria-selected="false" data-bp="cloud">
-              <small>04 / Discipline</small>
-              <strong>Data &amp; Cloud</strong>
-              <span>NumPy · Pandas · Docker · AWS · Azure</span>
-            </button>
+          <div class="pathway-list" id="pathway-list">
+            <div class="pathway-row" data-skill-row="backend">
+              <div class="pw-head">
+                <span class="pw-num">01</span>
+                <span class="pw-label">Backend</span>
+              </div>
+              <div class="pw-track">
+                <svg class="pw-line" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M0 8H1000" />
+                </svg>
+                <i class="pw-packet" aria-hidden="true"></i>
+                <ul class="pw-nodes" aria-label="Backend technologies">
+                  <li><button type="button" data-tech="Python" data-evidence="Primary language across StockAI Terminal, FabricVision research &amp; 14-day NeST Cyber Campus internship (May 2026).">Python</button></li>
+                  <li><button type="button" data-tech="FastAPI" data-evidence="Powers StockAI Terminal REST API endpoints and local PDF ingestion/query orchestration.">FastAPI</button></li>
+                  <li><button type="button" data-tech="Django" data-evidence="Listed on résumé; practiced during Python full-stack coursework &amp; NeST Cyber Campus internship.">Django</button></li>
+                  <li><button type="button" data-tech="REST APIs" data-evidence="JSON API design connecting frontend dashboards, document search pipelines, and SQLite storage.">REST APIs</button></li>
+                  <li><button type="button" data-tech="SQL" data-evidence="Relational querying and schema fundamentals verified from BCA coursework and résumé.">SQL</button></li>
+                  <li><button type="button" data-tech="SQLite" data-evidence="Embedded relational store used in StockAI Terminal for lightweight portable deployment.">SQLite</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pathway-row" data-skill-row="frontend">
+              <div class="pw-head">
+                <span class="pw-num">02</span>
+                <span class="pw-label">Frontend</span>
+              </div>
+              <div class="pw-track">
+                <svg class="pw-line" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M0 8H1000" />
+                </svg>
+                <i class="pw-packet" style="animation-delay:.5s" aria-hidden="true"></i>
+                <ul class="pw-nodes" aria-label="Frontend technologies">
+                  <li><button type="button" data-tech="HTML" data-evidence="Semantic, accessible HTML5 markup with native disclosure, dialog, and keyboard support across this portfolio.">HTML</button></li>
+                  <li><button type="button" data-tech="CSS" data-evidence="Responsive editorial grids, clip-path transitions, custom properties, and mobile-first art direction.">CSS</button></li>
+                  <li><button type="button" data-tech="JavaScript" data-evidence="Interactive scroll choreography, WebGL shader cloth animation, Canvas 2D VFX, and Web Audio synthesis.">JavaScript</button></li>
+                  <li><button type="button" data-tech="React" data-evidence="Strengthened at the 3-day React JS Workshop hosted by µlearn AJC, Team IMPACT (March 2025).">React</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pathway-row" data-skill-row="ai">
+              <div class="pw-head">
+                <span class="pw-num">03</span>
+                <span class="pw-label">AI &amp; RAG</span>
+              </div>
+              <div class="pw-track">
+                <svg class="pw-line" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M0 8H1000" />
+                </svg>
+                <i class="pw-packet" style="animation-delay:1s" aria-hidden="true"></i>
+                <ul class="pw-nodes" aria-label="AI and RAG technologies">
+                  <li><button type="button" data-tech="Ollama" data-evidence="Local LLM runtime powering grounded answers inside the full edition of StockAI Terminal.">Ollama</button></li>
+                  <li><button type="button" data-tech="Embeddings" data-evidence="Dense vector representations generated for uploaded PDF passages to enable semantic retrieval.">Embeddings</button></li>
+                  <li><button type="button" data-tech="FAISS" data-evidence="Vector similarity search index used in StockAI Terminal to retrieve relevant document chunks.">FAISS</button></li>
+                  <li><button type="button" data-tech="RAG" data-evidence="Retrieval-Augmented Generation workflow: Upload PDF → FAISS Search → Evidence → Ollama Answer.">RAG</button></li>
+                  <li><button type="button" data-tech="Document Search" data-evidence="Grounded PDF Q&amp;A interface allowing readers to inspect cited passages from research filings.">Document Search</button></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pathway-row" data-skill-row="cloud">
+              <div class="pw-head">
+                <span class="pw-num">04</span>
+                <span class="pw-label">Data &amp; Cloud</span>
+              </div>
+              <div class="pw-track">
+                <svg class="pw-line" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true">
+                  <path pathLength="1" d="M0 8H1000" />
+                </svg>
+                <i class="pw-packet" style="animation-delay:1.5s" aria-hidden="true"></i>
+                <ul class="pw-nodes" aria-label="Data and Cloud technologies">
+                  <li><button type="button" data-tech="NumPy" data-evidence="Numerical array processing verified on résumé and used in asset/image pipelines.">NumPy</button></li>
+                  <li><button type="button" data-tech="Pandas" data-evidence="Tabular data analysis and cleaning listed on résumé for Python data workflows.">Pandas</button></li>
+                  <li><button type="button" data-tech="Matplotlib" data-evidence="Data visualization library listed on résumé for exploratory charts and academic work.">Matplotlib</button></li>
+                  <li><button type="button" data-tech="Git" data-evidence="Version control for StockAI Terminal, portfolio history, and collaborative college projects.">Git</button></li>
+                  <li><button type="button" data-tech="Docker" data-evidence="Packages the portable StockAI Terminal demo so reviewers can run it reproducibly in a container.">Docker</button></li>
+                  <li><button type="button" data-tech="AWS" data-evidence="Backed by AWS Academy Cloud Foundations (20 hrs) and 4 Infosys Springboard Serverless AWS certificates.">AWS</button></li>
+                  <li><button type="button" data-tech="Azure" data-evidence="Backed by Microsoft Azure Fundamentals: Cloud Computing certificate via Infosys Springboard (Jan 2026).">Azure</button></li>
+                </ul>
+              </div>
+            </div>
           </div>
 
+          <!-- Interactive verified evidence readout when clicking/hovering any technology -->
+          <div class="tech-evidence" id="tech-evidence" role="status" aria-live="polite">
+            <span class="ev-tag">Evidence</span>
+            <strong id="ev-name">Python</strong>
+            <span id="ev-text">Primary language across StockAI Terminal, FabricVision research &amp; 14-day NeST Cyber Campus internship (May 2026).</span>
+          </div>
+
+          <p class="skill-langs"><span>Additional languages:</span> C · Java · Basic Android Studio IDE</p>
+
+          <!-- Live Interactive Architecture Pipeline Blueprint synced with filters -->
           <div class="blueprint-panel" id="bp-panel" role="tabpanel" aria-live="polite">
             <div class="bp-top">
               <span class="bp-title" id="bp-title">01 / Backend Engineering Pipeline</span>
@@ -431,9 +568,75 @@
               <a class="bp-link" id="bp-link" href="#stock">See in StockAI Terminal ↗</a>
             </div>
           </div>
-
-          <p class="skill-langs"><span>Additional languages &amp; tools:</span> C · Java · Git · Matplotlib · Android Studio IDE</p>
         </div>
+      </section>
+
+      <!-- 02B — EXPERIENCE & LEADERSHIP / 経歴 -->
+      <section id="experience" aria-labelledby="exp-title">
+        <div class="exp-head">
+          <div>
+            <p class="meta">02B / Experience &amp; Leadership · <span lang="ja">経歴</span></p>
+            <h2 id="exp-title">Experience<span>.</span></h2>
+          </div>
+          <p class="exp-note">Verified milestones from résumé &amp; signed institutional certificates</p>
+        </div>
+
+        <ol class="exp-list">
+          <li class="exp-item">
+            <time datetime="2026-05">May 2026</time>
+            <div class="exp-body">
+              <span class="exp-kind">Internship</span>
+              <h3>Python Full Stack Intern</h3>
+              <p class="exp-org">NeST Cyber Campus, Aluva</p>
+              <p>Completed a 14-day hands-on internship (4–19 May 2026) focused on Python full-stack web development.</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <time datetime="2026">2026</time>
+            <div class="exp-body">
+              <span class="exp-kind">Leadership</span>
+              <h3>Core Organizer · Event &amp; Venue Lead</h3>
+              <p class="exp-org">AI Club &amp; Amal Jyothi College of Engineering</p>
+              <p>Led event coordination and venue operations for AI Conclave 2026.</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <time datetime="2025-11">Nov 2025 – Mar 2026</time>
+            <div class="exp-body">
+              <span class="exp-kind">Service</span>
+              <h3>Patent Clinic · Cadre Volunteer</h3>
+              <p class="exp-org">Startups Valley TBI, AJCE</p>
+              <p>Assisted workshop participants with prior-art patent searches and filing paperwork across multiple sessions.</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <time datetime="2025-10">Oct 2025</time>
+            <div class="exp-body">
+              <span class="exp-kind">Volunteering</span>
+              <h3>NASA Space Apps Challenge 2025</h3>
+              <p class="exp-org">Amal Jyothi College of Engineering, Kanjirappally</p>
+              <p>Supported logistics and participant execution for the global hackathon (4–5 Oct 2025).</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <time datetime="2025-09">Sep 2025</time>
+            <div class="exp-body">
+              <span class="exp-kind">Hackathon</span>
+              <h3>Smart India Hackathon 2025 · Shortlisted</h3>
+              <p class="exp-org">MakerHub IEDC &amp; IIC, AJCE</p>
+              <p>Shortlisted at the institute level during Smart India Hackathon 2025 (15–16 Sep 2025).</p>
+            </div>
+          </li>
+          <li class="exp-item">
+            <time datetime="2024">2024 – 2028</time>
+            <div class="exp-body">
+              <span class="exp-kind">Education</span>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p class="exp-org">Amal Jyothi College of Engineering</p>
+              <p>CGPA 8.22 (ongoing). Focus areas: Python backends, web engineering, databases, and applied AI.</p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <!-- 03 — CERTIFICATIONS / 資格・修了証 (ALL 17 real scans + 1 archival record) -->
@@ -599,9 +802,10 @@
     <footer id="contact" aria-label="Contact">
       <div class="horizon" aria-hidden="true">
         <img class="setting" src="art/crimson-sun.webp" width="700" height="706" alt="" />
-        <img class="horizon-torii" loading="lazy" src="art/torii-3d.webp" width="897" height="793" alt="" />
-        <img class="horizon-toro" loading="lazy" src="art/toro-3d.webp" width="760" height="1000" alt="" />
+        <img class="horizon-forest" loading="lazy" src="art/forest-mid.webp" width="1344" height="756" alt="" />
+        <img class="horizon-torii" loading="lazy" src="art/torii-sumie.webp" width="564" height="578" alt="" />
         <img class="horizon-traveller" loading="lazy" src="art/traveller640.webp" width="640" height="960" alt="" />
+        <div class="horizon-fog"></div>
         <div class="haze"></div>
       </div>
 
@@ -629,6 +833,7 @@
       </div>
     </footer>
 
+    <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-tag" aria-hidden="true"></div>
   </body>
 </html>

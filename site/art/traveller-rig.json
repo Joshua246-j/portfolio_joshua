@@ -1,0 +1,18 @@
+{
+  "fullWidth": 1024,
+  "fullHeight": 1536,
+  "scarfBox": {
+    "x": 335,
+    "y": 147,
+    "w": 689,
+    "h": 361,
+    "leftPct": 32.715,
+    "topPct": 9.57,
+    "widthPct": 67.285,
+    "heightPct": 23.503
+  },
+  "pinAnchorNorm": {
+    "u": 0.0813,
+    "v": 0.4114
+  }
+}

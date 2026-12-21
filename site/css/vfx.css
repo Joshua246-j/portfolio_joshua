@@ -10,6 +10,36 @@
   background: radial-gradient(ellipse 88% 80% at 50% 48%, transparent 56%, rgba(9, 9, 9, 0.08) 100%);
 }
 
+/* Header and hero captions stay available during the opening scene. */
+.hero-caption {
+  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes heroSettle {
+  from { transform: scale(1.035); }
+  to { transform: scale(1); }
+}
+html.hero-settled .cam-rig {
+  animation: heroSettle 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Connected subtle circular editorial ring around About portrait crimson sun */
+.portrait-ring {
+  position: absolute;
+  width: 68%;
+  aspect-ratio: 1;
+  top: 4%;
+  right: 4%;
+  pointer-events: none;
+  opacity: 0.36;
+  animation: haloSpin 68s linear infinite;
+}
+.portrait-ring circle {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1;
+  stroke-dasharray: 4 8;
+}
+
 /* Header Sound Toggle (opt-in Web Audio API) */
 .sound-btn {
   display: inline-flex;
@@ -345,16 +375,11 @@
 
 @media (max-width: 760px) {
   .sound-btn {
-    padding: 0 8px;
-    gap: 5px;
-    order: 2;
-  }
-  .sound-btn .sound-label {
     display: none;
   }
   .seal-btn {
-    top: calc(12% + 28vw);
-    left: 5vw;
+    top: calc(13% + 49vw);
+    left: 5.5vw;
     width: 38px;
   }
   .toro-3d {
@@ -376,8 +401,171 @@
     transform: rotate(90deg);
   }
 }
+@media (max-aspect-ratio: 1/1) and (min-width: 761px) {
+  .seal-btn {
+    top: calc(12% + 48vw);
+    left: 5vw;
+    width: 48px;
+  }
+}
+/* Contact closing horizon sumi-e layers */
+.horizon-forest {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.horizon-fog {
+  position: absolute;
+  inset: 52% -10% 0;
+  background: url(../art/fog-veil.webp) repeat-x 0 50% / 960px 100%;
+  opacity: 0.65;
+  pointer-events: none;
+  animation: mistDriftFar 50s linear infinite;
+}
+
+/* Interactive Technology Evidence Strip (Reference 02 upgrade) */
+.tech-evidence {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.62);
+  border-left: 3px solid var(--red);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #242422;
+}
+.tech-evidence .ev-tag {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+}
+.tech-evidence strong {
+  font: 700 14.5px/1.2 var(--sans);
+  color: var(--ink);
+}
+
+/* Animated packet pulse on Reference 02 horizontal tracks */
+.pw-packet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(215, 25, 50, 0.65);
+  z-index: 0;
+  pointer-events: none;
+  animation: trackPulse 4.6s linear infinite;
+}
+@keyframes trackPulse {
+  0% { left: 0%; opacity: 0; }
+  8% { opacity: 0.9; }
+  92% { opacity: 0.9; }
+  100% { left: 99%; opacity: 0; }
+}
+
+/* Experience & Leadership Editorial Timeline */
+#experience {
+  background: var(--paper-warm);
+  border-top: 1px solid rgba(9, 9, 9, 0.14);
+  padding: 6.5vw var(--pad);
+}
+.exp-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 3.5vw;
+}
+#experience h2 {
+  font-size: clamp(48px, 9.5vw, 138px);
+  margin: 10px 0 0;
+}
+.exp-note {
+  font: 400 11.5px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #52514c;
+}
+.exp-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid rgba(9, 9, 9, 0.22);
+}
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px 4vw;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(9, 9, 9, 0.15);
+  align-items: start;
+  transition: background-color 220ms ease;
+}
+.exp-item:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+.exp-item time {
+  font: 500 12.5px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red-deep);
+  padding-top: 6px;
+}
+.exp-kind {
+  display: inline-block;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 4px 8px;
+  margin-bottom: 10px;
+}
+.exp-body h3 {
+  font: 700 clamp(20px, 2vw, 30px)/1.18 var(--sans);
+  letter-spacing: -0.02em;
+  text-transform: none;
+  margin: 0 0 4px;
+}
+.exp-org {
+  font: 500 13.5px/1.4 var(--mono);
+  color: #464540;
+  margin-bottom: 8px;
+}
+.exp-body > p:last-child {
+  font-size: 15.5px;
+  color: #2f2e2b;
+  max-width: 58ch;
+  line-height: 1.58;
+}
+
+@media (max-width: 760px) {
+  .exp-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 22px 0;
+  }
+  .pw-packet {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bp-pulse,
+  .pw-packet,
+  .horizon-fog,
+  .portrait-ring,
   .sound-btn.sound-on .sound-bars i {
     animation: none !important;
   }

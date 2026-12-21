@@ -108,14 +108,14 @@
         );
       });
 
-      // Pop-in discipline cards inside About Skills showcase
-      gsap.from('.disc-card', {
+      // Staggered editorial Experience & Leadership rows
+      gsap.from('.exp-item', {
         opacity: 0,
-        y: 22,
-        stagger: 0.08,
-        duration: 0.55,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.disc-grid', start: 'top 90%', toggleActions: 'play none none reverse' },
+        y: 20,
+        stagger: 0.06,
+        duration: 0.5,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.exp-list', start: 'top 88%', toggleActions: 'play none none reverse' },
       });
 
       // Certificates 3D gallery fan-out entrance
@@ -124,11 +124,11 @@
         .from('.archive-line', { scaleX: 0.05, transformOrigin: 'left' }, 0)
         .from('.rail', { rotationX: 16, transformPerspective: 1300, yPercent: 10 }, 0);
 
-      // Contact closing scene (with Blender 3D Torii parallax!)
+      // Contact closing scene (sumi-e forest, Torii & drifting fog parallax)
       track('#contact', 'top bottom', 'bottom bottom')
         .from('.setting', { yPercent: 55, scale: 0.86 }, 0)
+        .from('.horizon-forest', { yPercent: 18, scale: 1.04 }, 0)
         .from('.horizon-torii', { xPercent: -10, yPercent: 12 }, 0)
-        .from('.horizon-toro', { xPercent: 8, yPercent: 16 }, 0)
         .from('.horizon-traveller', { xPercent: 12, yPercent: 10, scale: 1.08 }, 0)
         .fromTo('.horizon', { backgroundPosition: '50% 0%' }, { backgroundPosition: '50% 100%' }, 0);
 
@@ -145,7 +145,7 @@
       });
 
       const resize = new ResizeObserver(() => ScrollTrigger.refresh());
-      ['#projects', '#about', '#certifications'].forEach((sel) => {
+      ['#projects', '#about', '#experience', '#certifications'].forEach((sel) => {
         const el = document.querySelector(sel);
         if (el) resize.observe(el);
       });
