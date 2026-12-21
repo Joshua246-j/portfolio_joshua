@@ -19,7 +19,7 @@
       const track = (trigger, start = 'top 95%', end = 'top 22%') =>
         gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger, start, end, scrub: 0.55, invalidateOnRefresh: true },
+          scrollTrigger: { trigger, start, end, scrub: desktop ? 0.4 : true, invalidateOnRefresh: true },
         });
 
       // Selected Works (2 focused projects)

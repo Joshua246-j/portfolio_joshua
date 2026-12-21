@@ -570,3 +570,22 @@ html.hero-settled .cam-rig {
     animation: none !important;
   }
 }
+
+@media (max-width: 760px) {
+  #links { max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; }
+  #about .about-body, #projects article .summary-plain {
+    display: block;
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 48ch;
+    margin-block: 12px;
+  }
+  .viewer-controls { flex-wrap: wrap; gap: 4px; }
+  .viewer-controls button, .market-tabs button, .switch button { min-height: 44px; min-width: 44px; }
+  .viewer-controls button { padding-inline: 6px; }
+  .viewer-stage { min-height: 0; padding: 10px; overscroll-behavior: contain; }
+  .viewer-stage img { max-width: 100%; }
+  .viewer-bar { gap: 8px; }
+  .viewer-note { padding: 10px 12px; }
+}
+.viewer-stage { place-items: safe center; }

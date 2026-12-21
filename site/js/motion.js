@@ -121,8 +121,15 @@
       inkCtx.globalAlpha = alpha;
       inkCtx.drawImage(inkSheet, c * fw, r * fh, fw, fh, 0, 0, cw, ch);
     };
-    drawCell(i0, 1 - frac * 0.55);
+    inkCtx.globalCompositeOperation = 'lighter';
+    drawCell(i0, 1 - frac);
     if (i1 !== i0) drawCell(i1, frac);
+    inkCtx.globalCompositeOperation = 'source-over';
+    if (fill > 0.88) {
+      inkCtx.globalAlpha = ease(fill, 0.88, 0.992);
+      inkCtx.fillStyle = '#090909';
+      inkCtx.fillRect(0, 0, cw, ch);
+    }
     inkCtx.globalAlpha = 1;
   }
 
@@ -147,7 +154,7 @@
 
     const push = ease(p, 0.04, 0.62);
     const split = ease(p, 0.08, 0.56);
-    const wipe = ease(p, 0.44, 0.86);
+    const wipe = ease(p, 0.40, 0.99);
     const px = mobile ? 0 : ptrX;
     const py = mobile ? 0 : ptrY;
 
@@ -191,7 +198,7 @@
       }
       if (ink) {
         // Silky 12-frame crossfaded sumi-e ink horizon flood into #projects
-        const fill = ease(p, 0.44, 0.86);
+        const fill = ease(p, 0.40, 0.99);
         paintInkWipe(fill);
       }
       if (thread) {
@@ -264,7 +271,7 @@
 
   function setup() {
     html.classList.toggle('cinematic', !reduce.matches);
-    last = -1;
+    last = smoothP = -1;
     if (reduce.matches) {
       projects?.removeAttribute('style');
       [
@@ -301,7 +308,10 @@
 
   reduce.addEventListener('change', setup);
   addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
+  addEventListener('resize', () => {
+    last = -1;
+    schedule();
+  });
   addEventListener('pageshow', schedule);
   new ResizeObserver(schedule).observe(document.body);
   setup();

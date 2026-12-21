@@ -38,11 +38,11 @@ const sizes = [
       if (width === 390 || width === 1440) {
         assert.equal(
           await page.locator('#about .about-body').evaluate((el) => getComputedStyle(el).display === 'none'),
-          width === 390,
+          false,
         );
         assert.equal(
           await page.locator('#fabric .summary-plain').evaluate((el) => getComputedStyle(el).display === 'none'),
-          width === 390,
+          false,
         );
       }
       await snap('home-' + width);
@@ -125,6 +125,24 @@ const sizes = [
     assert.equal(await page.locator('output').innerText(), '02 / 18');
     await page.keyboard.press('Enter');
     assert(await page.locator('dialog').isVisible());
+    const stage = await page.locator('.viewer-stage').boundingBox();
+    const swipe = async (dx, dy) => {
+      const x = stage.x + stage.width / 2;
+      const y = stage.y + stage.height / 2;
+      for (let i = 0; i <= 8; i++) {
+        await client.send('Input.dispatchTouchEvent', {
+          type: i ? 'touchMove' : 'touchStart',
+          touchPoints: [{ x: x + dx * i / 8, y: y + dy * i / 8 }],
+        });
+      }
+      await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    await swipe(-100, 3);
+    await page.waitForFunction(() => document.querySelector('.viewer-meta').textContent.startsWith('03 /'));
+    await swipe(6, -75);
+    await page.locator('.zoom-in').click();
+    await swipe(100, 2);
+    assert.match(await page.locator('.viewer-meta').innerText(), /^03 /);
     await page.keyboard.press('Escape');
     assert(!(await page.locator('dialog').isVisible()));
     const download = page.waitForEvent('download');

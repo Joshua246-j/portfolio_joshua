@@ -9,10 +9,15 @@
     nav = $('#links'),
     header = $('#site-header');
   const setMenu = (open) => {
+    if (nav.classList.contains('open') === open) return;
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
     menu.textContent = open ? 'Close' : 'Menu';
   };
+  matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
+  header.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
   menu.onclick = () => setMenu(!nav.classList.contains('open'));
   document.addEventListener('click', (e) => {
     if (!menu.contains(e.target) && !nav.contains(e.target)) setMenu(false);
@@ -251,7 +256,11 @@
 
   function setZoom(z) {
     viewerZoom = Math.max(1, Math.min(2.6, Math.round(z * 10) / 10));
-    if (viewerCanvas) viewerCanvas.style.transform = `scale(${viewerZoom})`;
+    if (viewerCanvas) {
+      viewerCanvas.style.zoom = String(viewerZoom);
+      viewerCanvas.style.width = viewerZoom > 1 ? 'max-content' : '';
+      viewerCanvas.style.maxWidth = viewerZoom > 1 ? 'none' : '';
+    }
     if (zoomVal) zoomVal.textContent = Math.round(viewerZoom * 100) + '%';
   }
 
@@ -472,32 +481,34 @@
     viewer.querySelector('.close').onclick = () => viewer.close();
     viewer.querySelector('.zoom-in').onclick = () => setZoom(viewerZoom + 0.4);
     viewer.querySelector('.zoom-out').onclick = () => setZoom(viewerZoom - 0.4);
-    viewer.querySelector('.viewer-prev').onclick = () => {
-      if (viewerIndex >= 0 && visibleCards.length) {
-        const next = (viewerIndex - 1 + visibleCards.length) % visibleCards.length;
-        show(next, true);
-        openCertViewer(next, visibleCards[next]);
-      }
-    };
-    viewer.querySelector('.viewer-next').onclick = () => {
-      if (viewerIndex >= 0 && visibleCards.length) {
-        const next = (viewerIndex + 1) % visibleCards.length;
-        show(next, true);
-        openCertViewer(next, visibleCards[next]);
-      }
-    };
+    function stepDocument(delta) {
+      const count = visibleCards.length;
+      if (viewerIndex < 0 || count < 2) return;
+      const next = (viewerIndex + delta + count) % count;
+      show(next, true);
+      openCertViewer(next, visibleCards[next]);
+    }
+    viewer.querySelector('.viewer-prev').onclick = () => stepDocument(-1);
+    viewer.querySelector('.viewer-next').onclick = () => stepDocument(1);
     viewer.addEventListener('keydown', (e) => {
-      if (viewerIndex < 0 || !visibleCards.length) return;
-      if (e.key === 'ArrowRight') {
-        const next = (viewerIndex + 1) % visibleCards.length;
-        show(next, true);
-        openCertViewer(next, visibleCards[next]);
-      } else if (e.key === 'ArrowLeft') {
-        const next = (viewerIndex - 1 + visibleCards.length) % visibleCards.length;
-        show(next, true);
-        openCertViewer(next, visibleCards[next]);
-      }
+      if (viewerIndex < 0 || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      stepDocument(e.key === 'ArrowRight' ? 1 : -1);
     });
+    const stage = viewer.querySelector('.viewer-stage');
+    let start;
+    stage.addEventListener('touchstart', (e) => {
+      start = e.touches.length === 1 && viewerZoom === 1 ? e.touches[0] : null;
+    }, { passive: true });
+    stage.addEventListener('touchcancel', () => { start = null; });
+    stage.addEventListener('touchend', (e) => {
+      const origin = start;
+      start = null;
+      if (!origin || e.touches.length || viewerZoom !== 1 || window.visualViewport?.scale > 1) return;
+      const dx = e.changedTouches[0].clientX - origin.clientX;
+      const dy = e.changedTouches[0].clientY - origin.clientY;
+      if (Math.abs(dx) > Math.max(42, 1.6 * Math.abs(dy))) stepDocument(dx < 0 ? 1 : -1);
+    }, { passive: true });
     viewer.addEventListener('click', (e) => {
       if (e.target === viewer) viewer.close();
     });
