@@ -30,9 +30,10 @@
   });
   $$('#links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-  // --- Scroll-linked crimson progress thread + adaptive header contrast ---
+  // --- Scroll-linked crimson progress thread + adaptive header & mobile dock contrast ---
   const progressFill = $('#progress-fill');
-  const chapters = ['projects', 'about', 'experience', 'certifications', 'contact']
+  const mobileDock = $('#mobile-dock');
+  const chapters = ['about', 'projects', 'experience', 'certifications', 'intro-film', 'contact']
     .map((id) => ({ id, el: document.getElementById(id), dark: id === 'projects' || id === 'certifications' }))
     .filter((c) => c.el);
   const navLinks = $$('[data-nav]');
@@ -42,17 +43,27 @@
     const docMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     if (progressFill) progressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, scrollY / docMax)).toFixed(4)})`;
 
-    const probeY = Math.min(header.offsetHeight + 20, innerHeight * 0.25);
+    const probeY = Math.min(header.offsetHeight + 24, innerHeight * 0.25);
+    const dockProbeY = innerHeight - 40;
     let currentId = '';
     let onDark = false;
+    let dockDark = false;
     for (const c of chapters) {
       const r = c.el.getBoundingClientRect();
       if (r.top <= probeY && r.bottom >= probeY) {
         currentId = c.id;
         onDark = c.dark;
       }
+      if (r.top <= dockProbeY && r.bottom >= dockProbeY) {
+        dockDark = c.dark;
+      }
+    }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 40) {
+      currentId = 'contact';
+      dockDark = false;
     }
     header.classList.toggle('on-dark', onDark);
+    if (mobileDock) mobileDock.classList.toggle('on-dark', dockDark);
     navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === currentId));
   }
   function scheduleChrome() {

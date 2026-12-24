@@ -22,65 +22,122 @@
           scrollTrigger: { trigger, start, end, scrub: desktop ? 0.4 : true, invalidateOnRefresh: true },
         });
 
-      // Selected Works (2 focused projects)
+      // Selected Works (fast, crisp brush-sweep reveal so titles are never stuck clipped)
       document.querySelectorAll('article').forEach((article, index) => {
         const side = index % 2 ? 1 : -1;
         const fig = article.querySelector('figure');
         track(article, 'top bottom', 'bottom top')
           .fromTo(fig, { '--read': '0%' }, { '--read': '100%' }, 0)
-          .fromTo(article.querySelector('.folio'), { yPercent: 22 }, { yPercent: -28 }, 0);
-        track(article, 'top 94%', 'top 36%').from(
+          .fromTo(article.querySelector('.folio'), { yPercent: 14 }, { yPercent: -16 }, 0);
+        track(article, 'top 98%', 'top 74%').from(
           article.querySelector('h3'),
-          { clipPath: side === 1 ? 'inset(0 0 0 55%)' : 'inset(0 55% 0 0)', xPercent: side * 4 },
+          { clipPath: side === 1 ? 'inset(0 0 0 18%)' : 'inset(0 18% 0 0)', xPercent: side * 2 },
           0,
         );
       });
 
-      track('#stock').from('.market', {
-        clipPath: 'polygon(14% 0,100% 0,86% 100%,0 100%)',
-        scale: 0.94,
-        rotation: desktop ? -1.5 : 0,
+      track('#stock', 'top 98%', 'top 68%').from('.market', {
+        clipPath: 'polygon(6% 0,100% 0,94% 100%,0 100%)',
+        scale: 0.97,
+        rotation: desktop ? -0.8 : 0,
       });
 
-      // About portrait & editorial spread reveal
-      const about = track('#about', 'top 96%', desktop ? 'top 12%' : 'top 26%');
+      // Sumi-e Ink Brush section transition dividers (paint vermilion thread on scroll!)
+      document.querySelectorAll('.ink-bridge .bridge-thread').forEach((path) => {
+        gsap.fromTo(
+          path,
+          { strokeDasharray: 1, strokeDashoffset: 1 },
+          {
+            strokeDashoffset: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: path.closest('.ink-bridge'),
+              start: 'top 98%',
+              end: 'top 38%',
+              scrub: desktop ? 0.35 : true,
+            },
+          },
+        );
+      });
+
+      // Calligraphic brush-stroke heading wipes + vermilion underlines (crisp, permanent!)
+      document.querySelectorAll('.brush-heading').forEach((heading) => {
+        gsap.fromTo(
+          heading,
+          { clipPath: 'inset(-8% 100% -8% -2%)', x: -10 },
+          {
+            clipPath: 'inset(-8% -2% -8% -2%)',
+            x: 0,
+            duration: 0.44,
+            ease: 'power3.out',
+            clearProps: 'clipPath,transform',
+            scrollTrigger: { trigger: heading, start: 'top 96%', toggleActions: 'play none none none', once: true },
+          },
+        );
+      });
+      document.querySelectorAll('.brush-underline path').forEach((path) => {
+        gsap.fromTo(
+          path,
+          { strokeDasharray: 1, strokeDashoffset: 1 },
+          {
+            strokeDashoffset: 0,
+            duration: 0.5,
+            delay: 0.14,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: path, start: 'top 96%', toggleActions: 'play none none none', once: true },
+          },
+        );
+      });
+
+      // About portrait & editorial spread reveal (fast entry right after hero!)
+      const about = track('#about', 'top 98%', desktop ? 'top 64%' : 'top 72%');
       about
         .fromTo(
           '.about-portrait',
-          { clipPath: 'polygon(0 0,12% 0,0 28%,0 100%)' },
-          { clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)', duration: 0.85 },
+          { clipPath: 'inset(0 16% 0 0)' },
+          { clipPath: 'inset(0 0% 0 0)', duration: 0.55 },
           0,
         )
-        .from('.portrait-sun', { yPercent: 40, scale: 0.7, duration: 0.9 }, 0)
-        .from('.portrait-img', { scale: 1.16, yPercent: 6, duration: 1 }, 0)
-        .from('.alias', { xPercent: -34, duration: 1 }, 0)
-        .from('.portrait-rule', { scaleX: 0, transformOrigin: 'left', duration: 0.65 }, 0.25)
-        .from('#about h2', { xPercent: desktop ? -12 : 4, duration: 0.7 }, 0.16);
+        .from('.portrait-sun', { yPercent: 18, scale: 0.88, duration: 0.6 }, 0)
+        .from('.portrait-img', { scale: 1.07, yPercent: 3, duration: 0.65 }, 0)
+        .from('.alias', { xPercent: -14, duration: 0.65 }, 0)
+        .from('.portrait-rule', { scaleX: 0, transformOrigin: 'left', duration: 0.4 }, 0.1);
 
-      // Animated Skills & Architecture pathways
-      document.querySelectorAll('.pathway-row').forEach((row, i) => {
+      // Quick-Facts recruiter cards crisp stagger
+      gsap.from('.qf-card', {
+        opacity: 0,
+        y: 12,
+        stagger: 0.04,
+        duration: 0.3,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: '.quick-facts', start: 'top 96%', toggleActions: 'play none none none', once: true },
+      });
+
+      // Animated Skills & Architecture pathways (snappy, permanent once revealed!)
+      document.querySelectorAll('.pathway-row').forEach((row) => {
         const line = row.querySelector('.pw-line path');
         const nodes = row.querySelectorAll('.pw-nodes li');
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: row,
-            start: 'top 90%',
-            end: 'top 58%',
-            toggleActions: 'play none none reverse',
+            start: 'top 97%',
+            toggleActions: 'play none none none',
+            once: true,
           },
         });
         if (line) {
           tl.fromTo(
             line,
             { strokeDasharray: 1, strokeDashoffset: 1 },
-            { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' },
-            i * 0.05,
+            { strokeDashoffset: 0, duration: 0.36, ease: 'power2.out' },
+            0,
           );
         }
         tl.from(
           nodes,
-          { opacity: 0, y: 12, stagger: 0.05, duration: 0.38, ease: 'power2.out' },
-          i * 0.05 + 0.06,
+          { opacity: 0, y: 8, stagger: 0.018, duration: 0.24, ease: 'power2.out', clearProps: 'opacity,transform' },
+          0.02,
         );
       });
 
@@ -101,46 +158,48 @@
           { strokeDasharray: 1, strokeDashoffset: 1 },
           {
             strokeDashoffset: 0,
-            duration: 0.9,
+            duration: 0.72,
             ease: 'power2.out',
-            scrollTrigger: { trigger: p, start: 'top 92%', toggleActions: 'play none none reverse' },
+            scrollTrigger: { trigger: p, start: 'top 94%', toggleActions: 'play none none none', once: true },
           },
         );
       });
 
-      // Staggered editorial Experience & Leadership rows
+      // Staggered editorial Experience & Leadership rows (stay permanently visible)
       gsap.from('.exp-item', {
         opacity: 0,
-        y: 20,
-        stagger: 0.06,
-        duration: 0.5,
+        y: 12,
+        stagger: 0.03,
+        duration: 0.3,
         ease: 'power2.out',
-        scrollTrigger: { trigger: '.exp-list', start: 'top 88%', toggleActions: 'play none none reverse' },
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: '.exp-list', start: 'top 96%', toggleActions: 'play none none none', once: true },
       });
 
-      // Certificates 3D gallery fan-out entrance
-      track('#certifications', 'top bottom', 'top 18%')
-        .from('#certifications h2', { xPercent: desktop ? 10 : 3 }, 0)
-        .from('.archive-line', { scaleX: 0.05, transformOrigin: 'left' }, 0)
-        .from('.rail', { rotationX: 16, transformPerspective: 1300, yPercent: 10 }, 0);
+      // Certificates 3D gallery fan-out entrance (completes fast for sharp browsing)
+      track('#certifications', 'top 98%', 'top 66%')
+        .from('.archive-line', { scaleX: 0.25, transformOrigin: 'left' }, 0)
+        .from('.rail', { rotationX: 8, transformPerspective: 1300, yPercent: 4 }, 0);
 
       // Contact closing scene (sumi-e forest, Torii & drifting fog parallax)
       track('#contact', 'top bottom', 'bottom bottom')
-        .from('.setting', { yPercent: 55, scale: 0.86 }, 0)
-        .from('.horizon-forest', { yPercent: 18, scale: 1.04 }, 0)
-        .from('.horizon-torii', { xPercent: -10, yPercent: 12 }, 0)
-        .from('.horizon-traveller', { xPercent: 12, yPercent: 10, scale: 1.08 }, 0)
+        .from('.setting', { yPercent: 40, scale: 0.9 }, 0)
+        .from('.horizon-forest', { yPercent: 12, scale: 1.03 }, 0)
+        .from('.horizon-torii', { xPercent: -6, yPercent: 8 }, 0)
+        .from('.horizon-traveller', { xPercent: 8, yPercent: 6, scale: 1.05 }, 0)
         .fromTo('.horizon', { backgroundPosition: '50% 0%' }, { backgroundPosition: '50% 100%' }, 0);
 
       gsap.from('.contact-line', {
         clipPath: 'inset(-8% 100% -8% -2%)',
-        stagger: 0.09,
-        duration: 0.45,
+        stagger: 0.07,
+        duration: 0.38,
         ease: 'power2.out',
+        clearProps: 'clipPath',
         scrollTrigger: {
           trigger: '#contact',
-          start: 'top 92%',
-          toggleActions: 'play none none reverse',
+          start: 'top 96%',
+          toggleActions: 'play none none none',
+          once: true,
         },
       });
 

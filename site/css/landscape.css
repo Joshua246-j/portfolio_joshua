@@ -4,7 +4,7 @@
   min-height: 600px;
 }
 .cinematic .opening {
-  height: 205svh;
+  height: 158svh;
 }
 .scene {
   height: 100svh;
@@ -241,10 +241,10 @@
   position: absolute;
   z-index: 1;
   /* Exact tucked-root coordinates from tools/split_traveller_scarf.py -> traveller-rig.json */
-  left: 32.715%;
-  top: 9.57%;
-  width: 67.285%;
-  height: 23.503%;
+  left: 31.934%;
+  top: 11.263%;
+  width: 68.066%;
+  height: 21.81%;
   pointer-events: none;
 }
 .scarf-fallback,

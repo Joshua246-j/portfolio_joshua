@@ -12,13 +12,10 @@ footer {
   padding-bottom: 0;
 }
 
-/* Smooth tight ink overlap — NO dead empty black screen */
+/* Clean dark chapter transition below the warm-paper Intro Film section */
 .cinematic #projects {
-  margin-top: -78svh;
-  background: linear-gradient(transparent 42svh, rgba(9, 9, 9, 0.92) 64svh, var(--ink) 74svh);
-  pointer-events: none;
-}
-.cinematic #projects > * {
+  margin-top: 0;
+  background: var(--ink);
   pointer-events: auto;
 }
 
@@ -501,8 +498,7 @@ details a,
   .media-expand { right: 9px; bottom: 9px; min-height: 40px; }
   figcaption { line-height: 1.45; }
   .copy h3 { font-size: clamp(38px, 10vw, 52px); }
-  .copy > p:not(.meta) { font-size: 15px; line-height: 1.55; }
-  .copy .summary-plain, #about .about-body { display: none; }
-  .pathways-note { max-width: 34ch; font-size: 10px; }
-  .tech-evidence { font-size: 13px; padding: 12px; }
+  .copy > p:not(.meta) { font-size: 14.5px; line-height: 1.5; }
+  .pathways-note { max-width: 36ch; font-size: 10.5px; }
+  .tech-evidence { font-size: 13px; padding: 11px 13px; }
 }

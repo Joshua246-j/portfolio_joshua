@@ -238,12 +238,26 @@ time {
   min-height: 44px;
   text-decoration: none;
   position: relative;
+  white-space: nowrap;
 }
 #links {
   display: flex;
   align-items: center;
   gap: 2.4vw;
   margin-left: auto;
+}
+@media (max-width: 1060px) and (min-width: 761px) {
+  .site-header {
+    gap: 14px;
+    padding-inline: 3vw;
+    font-size: 13px;
+  }
+  #links {
+    gap: 14px;
+  }
+  .sound-label {
+    display: none;
+  }
 }
 .site-header nav a::after,
 .site-header .contact-link::after {

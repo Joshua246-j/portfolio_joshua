@@ -1,0 +1,912 @@
+/* ============================================================================
+   Dedicated Mobile Editorial Art Direction (<= 760px)
+   Minimal text · Thumb-friendly navigation · Crisp recruiter scannability
+   Native smooth scrolling · Transform/opacity-only animations
+   ============================================================================ */
+
+/* Desktop defaults: hide mobile-only dock & helper elements */
+.mobile-dock {
+  display: none;
+}
+.mobile-cta-resume {
+  display: none;
+}
+
+/* Sumi-e brush-painted section transition divider (all screens) */
+.ink-bridge {
+  position: relative;
+  width: 100%;
+  height: clamp(22px, 3.2vw, 44px);
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.ink-bridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ink-bridge.to-dark {
+  background: var(--paper);
+}
+.ink-bridge.to-dark .bridge-fill {
+  fill: var(--ink);
+}
+.ink-bridge.to-warm {
+  background: var(--ink);
+}
+.ink-bridge.to-warm .bridge-fill {
+  fill: var(--paper-warm);
+}
+.ink-bridge.from-warm-to-dark {
+  background: var(--paper-warm);
+}
+.ink-bridge.from-warm-to-dark .bridge-fill {
+  fill: var(--ink);
+}
+.ink-bridge.to-paper {
+  background: var(--ink);
+}
+.ink-bridge.to-paper .bridge-fill {
+  fill: var(--paper);
+}
+.ink-bridge .bridge-thread {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Recruiter Quick-Facts Strip (clean on desktop & mobile) */
+.quick-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 26px;
+}
+.qf-card {
+  position: relative;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(9, 9, 9, 0.14);
+  border-top: 2.5px solid var(--red);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease;
+}
+.qf-card:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  border-color: var(--ink);
+  border-top-color: var(--red);
+}
+.qf-val {
+  display: block;
+  font: 400 clamp(26px, 2.4vw, 34px)/1 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.qf-label {
+  display: block;
+  margin-top: 5px;
+  font: 500 10.5px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4a4944;
+}
+
+/* Brush calligraphy stroke-reveal utility */
+.brush-reveal {
+  position: relative;
+}
+.brush-heading-line {
+  display: inline-block;
+  position: relative;
+}
+.brush-underline {
+  display: block;
+  width: clamp(56px, 8vw, 118px);
+  height: 6px;
+  margin-top: 8px;
+  overflow: visible;
+}
+.brush-underline path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+/* Smooth wet-ink hero dissolve into warm-paper About section */
+.ink-horizon-wash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 55%;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 244, 240, 0) 0%,
+    rgba(245, 244, 240, 0.42) 38%,
+    rgba(245, 244, 240, 0.88) 72%,
+    var(--paper) 100%
+  );
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Subtle hero scroll indicator pill on mobile */
+.mobile-scroll-cue {
+  display: none;
+}
+
+@media (max-width: 1060px) and (min-width: 761px) {
+  .site-header {
+    gap: 12px;
+    padding-inline: 3vw;
+    font-size: 13px;
+  }
+  #links {
+    gap: 16px;
+  }
+  .sound-label {
+    display: none;
+  }
+  .quick-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  /* Bottom dock room so footer & sections never hide behind it */
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  /* Crisp, airy mobile top header: JJ. | Résumé ↓ | Menu */
+  .site-header {
+    height: 56px;
+    padding: 0 4.5vw;
+    gap: 8px;
+    background: rgba(245, 244, 240, 0.94);
+  }
+  .site-header.on-dark {
+    background: rgba(9, 9, 9, 0.92);
+  }
+  :root {
+    --bar: 56px;
+    --pad: 5vw;
+  }
+  .site-header .contact-link {
+    display: none;
+  }
+  .site-header .logo {
+    font-size: 27px;
+  }
+  .site-header .resume {
+    margin-left: auto;
+    margin-right: 4px;
+    font-size: 13px;
+    min-height: 40px;
+    padding-inline: 6px;
+  }
+  .site-header .menu {
+    min-height: 38px;
+    min-width: 56px;
+    font-size: 12px;
+    font-family: var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    border-color: rgba(128, 128, 128, 0.35);
+    padding: 0 11px;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+  .site-header .menu[aria-expanded='true'] {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--paper);
+  }
+  #links {
+    padding: 6px 5vw 14px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+  }
+  #links a {
+    font-size: 15px;
+    font-weight: 500;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #links a::before {
+    content: '→';
+    order: 2;
+    color: var(--red);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  /* ---- Bespoke Thumb-Friendly Sticky Bottom Navigation Dock ---- */
+  html.ready .mobile-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    z-index: 48;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    height: 56px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(245, 244, 240, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(9, 9, 9, 0.14);
+    box-shadow: 0 10px 30px rgba(9, 9, 9, 0.16), 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+    transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease;
+  }
+  html.ready .mobile-dock.on-dark {
+    background: rgba(16, 16, 15, 0.92);
+    border-color: rgba(245, 244, 240, 0.16);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  }
+  .mobile-dock a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 46px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #464540;
+    font: 500 9.5px/1 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 200ms ease, background-color 200ms ease, transform 160ms ease;
+  }
+  .mobile-dock.on-dark a {
+    color: #b8b7b3;
+  }
+  .mobile-dock a svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mobile-dock a.active {
+    color: var(--ink);
+    background: rgba(215, 25, 50, 0.11);
+  }
+  .mobile-dock.on-dark a.active {
+    color: var(--paper);
+    background: rgba(215, 25, 50, 0.24);
+  }
+  .mobile-dock a.active svg {
+    stroke: var(--red);
+    transform: translateY(-1px);
+  }
+  .mobile-dock a:active {
+    transform: scale(0.93);
+  }
+  .mobile-dock a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--red);
+  }
+
+  /* ---- Mobile-Special Hero Framing (Dramatic, Crisp, Minimal Text) ---- */
+  .cinematic .opening {
+    height: 132svh;
+  }
+  .opening,
+  .scene {
+    min-height: 540px;
+  }
+  .film-frame .fx-corner {
+    width: 11px;
+    height: 11px;
+    opacity: 0.55;
+  }
+  .topo-lines {
+    opacity: 0.55;
+  }
+  .wordmark-stage {
+    top: calc(var(--bar) + 6svh);
+    left: 5vw;
+    width: 90vw;
+    gap: 0.6svh;
+  }
+  .word-mask {
+    width: 80%;
+    max-width: 340px;
+  }
+  .word-jomon {
+    transform: translateX(13%);
+  }
+  .sun {
+    width: 48vw;
+    left: 44%;
+    top: 21%;
+  }
+  .seal-btn {
+    top: calc(var(--bar) + 28svh);
+    left: 5.5vw;
+    width: 36px;
+  }
+  .maple {
+    width: 42vw;
+    right: -8vw;
+    top: calc(var(--bar) - 8px);
+  }
+  .traveller {
+    width: 92vw;
+    left: 16%;
+    top: 40%;
+  }
+  .torii-sumie {
+    width: 26vw;
+    left: 1.5%;
+    bottom: 24%;
+  }
+  .pagoda {
+    width: 24vw;
+    right: -1%;
+    bottom: 26%;
+  }
+  .hero-caption {
+    padding: 30px 5vw calc(74px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 244, 240, 0) 0%,
+      rgba(245, 244, 240, 0.90) 32%,
+      var(--paper) 74%
+    );
+  }
+  .intro .meta {
+    margin-bottom: 4px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .role-main {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.18;
+  }
+  .role-sub {
+    display: none;
+  }
+  .hero-ctas {
+    width: 100%;
+    align-items: stretch;
+  }
+  .hero-ctas-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .hero-ctas .view-film {
+    display: none;
+  }
+  .hero-ctas .mobile-cta-resume {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 8px 12px;
+    background: rgba(245, 244, 240, 0.95);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    font: 500 11.5px/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .hero-ctas .view {
+    justify-content: center;
+    min-height: 46px;
+    padding: 8px 12px;
+    gap: 8px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+  }
+  .mobile-scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 500 9.5px/1 var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #55544f;
+    margin-top: 2px;
+  }
+
+  /* ---- 01 ABOUT: Clean, Minimal Text, Recruiter Quick Facts ---- */
+  #about {
+    padding: 36px 5vw 42px;
+  }
+  .about-grid {
+    gap: 20px;
+  }
+  .about-portrait {
+    aspect-ratio: 1.05;
+    max-height: 310px;
+    width: 100%;
+  }
+  .portrait-img {
+    width: 82%;
+    left: 11%;
+    bottom: -6%;
+  }
+  .portrait-sun {
+    width: 66%;
+    left: 26%;
+    top: 6%;
+  }
+  .alias {
+    font-size: 40vw;
+    bottom: 2%;
+  }
+  .about-jp {
+    top: 12px;
+    right: 12px;
+    font-size: 11px;
+  }
+  #about h2 {
+    font-size: clamp(46px, 13.5vw, 68px);
+    margin: 8px 0 10px;
+  }
+  .about-lead {
+    font-size: 17.5px;
+    line-height: 1.32;
+    max-width: 100%;
+  }
+  #about .about-body {
+    font-size: 14px;
+    line-height: 1.48;
+    margin-top: 8px;
+    margin-bottom: 0;
+    color: #3f3e3a;
+  }
+  .about-meta-grid {
+    display: none;
+  }
+  .quick-facts {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .qf-card {
+    padding: 11px 12px;
+    border-radius: 2px;
+  }
+  .qf-val {
+    font-size: 25px;
+  }
+  .qf-label {
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---- Mobile Skills: Single-Row Swipeable Filter Tabs + Compact Chips ---- */
+  .pathways {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+  .ghost-band {
+    display: none;
+  }
+  .pathways-head {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .pathways-note {
+    display: none;
+  }
+  .skill-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: calc(100% + 10vw);
+    margin-inline: -5vw;
+    padding: 2px 5vw 4px;
+    gap: 7px;
+  }
+  .skill-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .skill-tabs button {
+    flex: none;
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 10.5px;
+    border-radius: 2px;
+  }
+  .pathway-row {
+    padding: 12px 0;
+    gap: 8px;
+  }
+  .pw-nodes {
+    gap: 7px 6px;
+  }
+  .pw-nodes li {
+    margin-right: 0;
+  }
+  .pw-nodes li button {
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    border-radius: 2px;
+  }
+  .tech-evidence {
+    margin-top: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    gap: 4px 10px;
+  }
+  .skill-langs {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+
+  /* Compact Horizontal Scrollable Pipeline Blueprint on Mobile */
+  .blueprint-panel {
+    margin-top: 16px;
+    padding: 16px 14px;
+  }
+  .bp-top {
+    margin-bottom: 12px;
+    gap: 4px;
+  }
+  .bp-title {
+    font-size: 10.5px;
+  }
+  .bp-sub {
+    display: none;
+  }
+  .bp-stage {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 8px 0 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .bp-node {
+    flex: 0 0 118px;
+    padding: 10px 10px;
+    scroll-snap-align: start;
+  }
+  .bp-node strong {
+    font-size: 12.5px;
+  }
+  .bp-arrow {
+    width: 18px !important;
+    height: 12px !important;
+    flex: 0 0 18px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .bp-foot {
+    padding-top: 10px;
+    gap: 8px;
+  }
+  .bp-caption {
+    display: none;
+  }
+
+  /* ---- 02 PROJECTS: Crisp Cards, Minimal Text, Details Collapsed ---- */
+  #projects {
+    padding: 36px 5vw 10px;
+  }
+  .focus-rule {
+    margin-bottom: 14px;
+  }
+  .project-head {
+    padding: 6px 0 18px;
+  }
+  .head-note {
+    display: none;
+  }
+  #projects h2 {
+    font-size: clamp(44px, 13vw, 66px);
+    margin: 8px 0 12px;
+  }
+  .project-head nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .project-head nav a {
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid #2e2e2b;
+    font-size: 12.5px;
+    justify-content: center;
+  }
+  article,
+  article:nth-of-type(even) {
+    padding-block: 28px;
+    gap: 14px;
+  }
+  .media,
+  #fabric .media {
+    aspect-ratio: 1.38;
+  }
+  .scan-label {
+    display: none;
+  }
+  .media-expand {
+    min-height: 36px;
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+  figcaption {
+    font-size: 9.5px;
+    margin-top: 8px;
+  }
+  .folio {
+    font-size: 19vw;
+    top: -6px;
+    opacity: 0.45;
+  }
+  .copy h3 {
+    font-size: clamp(32px, 9.5vw, 44px);
+    margin: 8px 0 8px;
+  }
+  .copy .lead {
+    font-size: 16.5px;
+    line-height: 1.32;
+  }
+  #projects article .summary-plain {
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin-block: 8px;
+    color: #c4c2bb;
+  }
+  .tech-tags {
+    gap: 6px 12px;
+    margin: 12px 0;
+    font-size: 10px;
+  }
+  .flow {
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 9.5px;
+  }
+  .flow li {
+    padding-top: 6px;
+  }
+  details {
+    margin: 12px 0;
+  }
+  summary {
+    padding: 10px 0;
+    font-size: 13.5px;
+  }
+  details p {
+    font-size: 13.5px;
+  }
+  .ext-link {
+    min-height: 42px;
+    font-size: 11.5px;
+  }
+
+  /* ---- 03 EXPERIENCE: Sleek Vermilion-Rail Compact Timeline ---- */
+  #experience {
+    padding: 40px 5vw;
+  }
+  .exp-head {
+    margin-bottom: 18px;
+    gap: 6px;
+  }
+  #experience h2 {
+    font-size: clamp(40px, 12vw, 60px);
+  }
+  .exp-note {
+    display: none;
+  }
+  .exp-list {
+    border-top: 0;
+    border-left: 2px solid rgba(215, 25, 50, 0.35);
+    padding-left: 16px;
+  }
+  .exp-item {
+    position: relative;
+    padding: 14px 0;
+    gap: 4px;
+    border-bottom: 1px solid rgba(9, 9, 9, 0.12);
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -21px;
+    top: 20px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 3px var(--paper-warm);
+  }
+  .exp-item time {
+    font-size: 10.5px;
+    padding-top: 0;
+  }
+  .exp-kind {
+    font-size: 9px;
+    padding: 3px 6px;
+    margin-bottom: 4px;
+  }
+  .exp-body h3 {
+    font-size: 17px;
+    margin-bottom: 2px;
+  }
+  .exp-org {
+    font-size: 11.5px;
+    margin-bottom: 4px;
+  }
+  .exp-body > p:last-child {
+    font-size: 13px;
+    line-height: 1.42;
+    color: #3d3c38;
+  }
+
+  /* ---- 04 CERTIFICATES: Clean Single-Row Filters + Smooth Snap Rail ---- */
+  #certifications {
+    padding: 40px 5vw 36px;
+  }
+  #certifications h2 {
+    font-size: clamp(40px, 12vw, 60px);
+    margin: 8px 0 8px;
+  }
+  .cert-sub,
+  .swipe-hint {
+    display: none;
+  }
+  .cert-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: calc(100% + 10vw);
+    margin-inline: -5vw;
+    padding: 2px 5vw 14px;
+    margin-bottom: 6px;
+    gap: 7px;
+  }
+  .cert-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .cert-filters button {
+    flex: none;
+    min-height: 40px;
+    padding: 7px 12px;
+    font-size: 10.5px;
+  }
+  .rail {
+    --card: min(84vw, 350px);
+    padding: 22px calc((100vw - var(--card)) / 2) 26px;
+    gap: 16px;
+  }
+  .record {
+    gap: 10px;
+  }
+  .record .sheet {
+    padding: 6px;
+  }
+  .sheet-meta strong {
+    font-size: 15.5px;
+  }
+  .sheet-meta .issuer {
+    font-size: 11.5px;
+  }
+  .ready .switch {
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .cert-progress {
+    margin-bottom: 14px;
+  }
+
+  /* ---- 05 INTRO FILM: Compact Mobile Theater ---- */
+  .film-theater {
+    padding: 36px 5vw;
+  }
+  .film-lead {
+    display: none;
+  }
+
+  /* ---- 06 CONTACT: Focused & Clean ---- */
+  #contact {
+    padding: 48px 5vw 56px;
+    min-height: 78svh;
+    justify-content: center;
+  }
+  .contact-wordmark {
+    margin: 12px 0 12px;
+    gap: 4px;
+  }
+  .contact-line {
+    width: 78%;
+  }
+  .contact-rule {
+    margin-bottom: 16px;
+    height: 3px;
+  }
+  footer .email {
+    font-size: clamp(16.5px, 4.9vw, 24px);
+  }
+  .actions {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .actions a,
+  .actions button {
+    min-height: 44px;
+    padding: 0 10px;
+    justify-content: center;
+    border: 1px solid rgba(9, 9, 9, 0.22);
+    background: rgba(245, 244, 240, 0.85);
+    font-size: 11px;
+  }
+}
+
+/* Extra narrow phones (320px - 360px) */
+@media (max-width: 360px) {
+  .site-header .logo {
+    font-size: 24px;
+  }
+  .site-header .resume {
+    font-size: 12px;
+  }
+  .hero-ctas-row {
+    gap: 6px;
+  }
+  .hero-ctas .view,
+  .hero-ctas .mobile-cta-resume {
+    font-size: 10.5px;
+    padding: 8px 8px;
+  }
+  .mobile-dock {
+    left: 6px;
+    right: 6px;
+  }
+  .mobile-dock a {
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
+  }
+  .quick-facts {
+    gap: 6px;
+  }
+  .qf-val {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-bridge .bridge-thread,
+  .brush-underline path {
+    stroke-dashoffset: 0 !important;
+  }
+}

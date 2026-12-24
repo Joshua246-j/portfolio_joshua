@@ -7,6 +7,7 @@
 
   const hero = $('.opening');
   const scene = $('.scene');
+  const heroWash = $('#hero-wash');
   const inkCanvas = $('#ink-wipe-canvas');
   const [cloudsFar, peaksFar, topoLines, range, forestMid, fgSusuki, pineLeft, mistFar, mistNear, sun, sunHalo, torii, pagoda, subject, maple, ink, thread, heroCaption, seal, jpNote] = [
     '.clouds-far',
@@ -197,17 +198,21 @@
         jpNote.style.transform = `translate3d(${-10 * split}px, ${-18 * push}px, 0)`;
       }
       if (ink) {
-        // Silky 12-frame crossfaded sumi-e ink horizon flood into #projects
-        const fill = ease(p, 0.40, 0.99);
-        paintInkWipe(fill);
+        // Hide noisy streaked overlay; use silky warm-paper horizon mist dissolve into #about
+        ink.style.opacity = '0';
+      }
+      if (heroWash) {
+        const dissolve = ease(p, 0.42, 0.96);
+        heroWash.style.opacity = dissolve.toFixed(3);
+        heroWash.style.transform = `translate3d(0, ${((1 - dissolve) * 18).toFixed(2)}%, 0)`;
       }
       if (thread) {
-        thread.style.transform = `translateY(${(-28 * push).toFixed(2)}%) scaleY(${(1 - wipe).toFixed(3)})`;
+        thread.style.transform = `translateY(${(-22 * push).toFixed(2)}%) scaleY(${(1 - ease(p, 0.45, 0.95)).toFixed(3)})`;
       }
       if (heroCaption) {
         // Fade cleanly early before silhouettes rise over the caption text
-        heroCaption.style.opacity = String(1 - ease(p, 0.04, 0.20));
-        heroCaption.style.visibility = p > 0.24 ? 'hidden' : 'visible';
+        heroCaption.style.opacity = String(1 - ease(p, 0.03, 0.18));
+        heroCaption.style.visibility = p > 0.22 ? 'hidden' : 'visible';
       }
 
     }
@@ -217,9 +222,9 @@
       const r = fabric.getBoundingClientRect();
       if (r.top < vh + 80 && r.bottom > -80) {
         const prog = clamp((vh - r.top) / (vh + r.height));
-        const rev = ease(prog, 0, 0.34);
+        const rev = ease(prog, 0, 0.14);
         const tex = fabric.querySelector('.textile');
-        if (tex) tex.style.clipPath = `inset(0 ${((1 - rev) * 44).toFixed(2)}% 0 0)`;
+        if (tex) tex.style.clipPath = `inset(0 ${((1 - rev) * 20).toFixed(2)}% 0 0)`;
       }
     }
     if (stock) {
@@ -315,6 +320,36 @@
   addEventListener('pageshow', schedule);
   new ResizeObserver(schedule).observe(document.body);
   setup();
+  function runBrushIntro() {
+    if (reduce.matches || !window.gsap || scrollY > 40) return;
+    if (wordJoshua && wordJomon) {
+      gsap.fromTo(
+        wordJoshua,
+        { clipPath: 'inset(-8% 102% -8% -4%)' },
+        { clipPath: 'inset(-8% -4% -8% -4%)', duration: 0.56, ease: 'power3.out', clearProps: 'clipPath' },
+      );
+      gsap.fromTo(
+        wordJomon,
+        { clipPath: 'inset(-8% 102% -8% -4%)' },
+        {
+          clipPath: 'inset(-8% -4% -8% -4%)',
+          duration: 0.56,
+          delay: 0.18,
+          ease: 'power3.out',
+          clearProps: 'clipPath',
+          onComplete: () => window.CrimsonAtmosphere?.brushBurst(0.84, 0.34, 7, '#d71932'),
+        },
+      );
+    }
+    if (seal) {
+      gsap.fromTo(
+        seal,
+        { scale: 1.38, rotation: -16, opacity: 0 },
+        { scale: 1, rotation: -4, opacity: 0.96, duration: 0.42, delay: 0.46, ease: 'back.out(1.7)', clearProps: 'opacity,transform' },
+      );
+    }
+  }
+
   // Click JJ seal to replay the synchronized calligraphic brush-painting reveal + ink flecks
   const replayBtn = $('#replay-seal');
   if (replayBtn) {
@@ -327,7 +362,7 @@
         { clipPath: 'inset(-8% 102% -8% -4%)' },
         {
           clipPath: 'inset(-8% -4% -8% -4%)',
-          duration: 0.85,
+          duration: 0.62,
           ease: 'power2.inOut',
           clearProps: 'clipPath',
           onComplete: () => window.CrimsonAtmosphere?.brushBurst(0.45, 0.32, 8, '#0d0d0c'),
@@ -338,8 +373,8 @@
         { clipPath: 'inset(-8% 102% -8% -4%)' },
         {
           clipPath: 'inset(-8% -4% -8% -4%)',
-          duration: 0.85,
-          delay: 0.32,
+          duration: 0.62,
+          delay: 0.22,
           ease: 'power2.inOut',
           clearProps: 'clipPath',
           onStart: () => {
@@ -352,7 +387,8 @@
           },
         },
       );
-      gsap.fromTo(replayBtn, { scale: 0.72, rotation: -18 }, { scale: 1, rotation: -4, duration: 0.45, ease: 'back.out(1.8)' });
+      gsap.fromTo(replayBtn, { scale: 0.72, rotation: -18 }, { scale: 1, rotation: -4, duration: 0.42, ease: 'back.out(1.8)' });
     });
   }
+  runBrushIntro();
 })();

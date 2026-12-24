@@ -34,7 +34,7 @@ const sizes = [
     };
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
-      await page.evaluate(() => scrollTo(0, 0));
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
       if (width === 390 || width === 1440) {
         assert.equal(
           await page.locator('#about .about-body').evaluate((el) => getComputedStyle(el).display === 'none'),
@@ -43,6 +43,16 @@ const sizes = [
         assert.equal(
           await page.locator('#fabric .summary-plain').evaluate((el) => getComputedStyle(el).display === 'none'),
           false,
+        );
+        // Verify About is directly after Hero
+        assert.equal(
+          await page.evaluate(() => document.querySelector('#prologue').nextElementSibling.id),
+          'about',
+        );
+        // Verify mobile dock visibility
+        assert.equal(
+          await page.locator('#mobile-dock').isVisible(),
+          width === 390,
         );
       }
       await snap('home-' + width);
@@ -58,29 +68,31 @@ const sizes = [
         for (const value of [0, 10, 25, 40, 50, 65, 75, 90, 100]) {
           await page.evaluate(
             (v) =>
-              scrollTo(
-                0,
-                ((document.querySelector('.opening').offsetHeight -
+              scrollTo({
+                top: ((document.querySelector('.opening').offsetHeight -
                   document.querySelector('.scene').offsetHeight) *
                   v) /
                   100,
-              ),
+                behavior: 'instant',
+              }),
             value,
           );
           await snap('timeline-' + width + '-' + value);
         }
-        await page.evaluate(() => scrollTo(0, 0));
+        await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
         await snap('reverse-' + width);
         for (const id of [
+          'about',
           'projects',
           'fabric',
           'stock',
           'experience',
-          'about',
           'certifications',
+          'intro-film',
           'contact',
         ]) {
-          await page.locator('#' + id).evaluate((el) => el.scrollIntoView());
+          await page.locator('#' + id).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+          await page.waitForTimeout(480);
           await snap(id + '-' + width);
         if (id === 'fabric') {
           await page.waitForFunction(() => {
