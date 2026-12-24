@@ -45,10 +45,9 @@ html {
   scroll-padding-top: var(--bar);
   background: var(--paper);
   color: var(--ink);
-  scrollbar-color: rgba(9, 9, 9, 0.34) var(--paper);
+  scrollbar-color: #8b1a28 #e5e2da;
   scrollbar-width: thin;
 }
-html { scrollbar-color: #8b1a28 #e5e2da; scrollbar-width: thin; }
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -287,6 +286,7 @@ time {
 .logo {
   font: 400 32px/1 var(--display);
   letter-spacing: -0.04em;
+  min-width: 44px;
 }
 .resume {
   border-bottom: 2px solid var(--red);

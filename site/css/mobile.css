@@ -105,9 +105,10 @@
 .brush-underline {
   display: block;
   width: clamp(56px, 8vw, 118px);
+  max-width: 100%;
   height: 6px;
   margin-top: 8px;
-  overflow: visible;
+  overflow: hidden;
 }
 .brush-underline path {
   fill: none;
@@ -662,7 +663,12 @@
   }
   figcaption {
     font-size: 9.5px;
+    line-height: 1.9;
     margin-top: 8px;
+  }
+  .market-bar {
+    gap: 10px;
+    align-items: center;
   }
   .folio {
     font-size: 19vw;

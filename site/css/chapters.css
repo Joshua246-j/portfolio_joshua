@@ -687,7 +687,10 @@
   margin-bottom: 24px;
 }
 footer .email {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
   font: 700 clamp(18px, 2.9vw, 48px)/1.15 var(--sans);
   letter-spacing: -0.03em;
   text-decoration: none;

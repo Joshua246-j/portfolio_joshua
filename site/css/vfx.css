@@ -161,9 +161,10 @@ html.hero-settled .cam-rig {
 /* Animated SVG architectural hairline focus divider */
 .focus-rule {
   width: 100%;
+  max-width: 100%;
   height: 18px;
   display: block;
-  overflow: visible;
+  overflow: hidden;
   margin: 0 0 28px;
 }
 .focus-rule path {
@@ -310,6 +311,9 @@ html.hero-settled .cam-rig {
   max-width: 64ch;
 }
 .bp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   font: 500 11.5px/1 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;

@@ -8,8 +8,7 @@
   const hero = $('.opening');
   const scene = $('.scene');
   const heroWash = $('#hero-wash');
-  const inkCanvas = $('#ink-wipe-canvas');
-  const [cloudsFar, peaksFar, topoLines, range, forestMid, fgSusuki, pineLeft, mistFar, mistNear, sun, sunHalo, torii, pagoda, subject, maple, ink, thread, heroCaption, seal, jpNote] = [
+  const [cloudsFar, peaksFar, topoLines, range, forestMid, fgSusuki, pineLeft, mistFar, mistNear, sun, sunHalo, torii, pagoda, subject, maple, thread, heroCaption, seal, jpNote] = [
     '.clouds-far',
     '.peaks-far',
     '.topo-lines',
@@ -25,7 +24,6 @@
     '.pagoda',
     '.traveller',
     '.maple',
-    '.ink',
     '.thread',
     '.hero-caption',
     '.seal',
@@ -57,83 +55,6 @@
     tPtrY = 0,
     ptrRaf = 0;
 
-  // --- 12-FRAME ORGANIC SUMI-E INK WIPE CANVAS (smooth dual-frame crossfade) ---
-  const inkSheet = new Image();
-  inkSheet.decoding = 'async';
-  let inkSheetReady = false;
-  let inkCtx = null;
-  let inkW = 0;
-  let inkH = 0;
-  if (inkCanvas) {
-    inkCtx = inkCanvas.getContext('2d');
-    inkSheet.onload = () => {
-      inkSheetReady = true;
-      last = -1;
-      schedule();
-    };
-    inkSheet.src = 'art/ink-wipe-sheet.webp';
-  }
-  function paintInkWipe(fill) {
-    if (!ink || !inkCtx || !inkCanvas) return;
-    if (fill <= 0.004) {
-      ink.style.opacity = '0';
-      return;
-    }
-    const cw = inkCanvas.clientWidth || innerWidth;
-    const ch = inkCanvas.clientHeight || innerHeight;
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    const tw = Math.round(cw * dpr);
-    const th = Math.round(ch * dpr);
-    if (inkCanvas.width !== tw || inkCanvas.height !== th) {
-      inkCanvas.width = tw;
-      inkCanvas.height = th;
-      inkW = cw;
-      inkH = ch;
-    }
-    inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    inkCtx.clearRect(0, 0, cw, ch);
-    ink.style.opacity = '1';
-
-    if (!inkSheetReady || fill >= 0.992) {
-      inkCtx.globalAlpha = fill >= 0.992 ? 1 : Math.min(1, fill * 1.15);
-      const grad = inkCtx.createLinearGradient(0, ch * (1 - fill * 1.35), 0, ch);
-      grad.addColorStop(0, 'rgba(9,9,9,0)');
-      grad.addColorStop(0.45, 'rgba(9,9,9,0.75)');
-      grad.addColorStop(1, '#090909');
-      inkCtx.fillStyle = fill >= 0.992 ? '#090909' : grad;
-      inkCtx.fillRect(0, 0, cw, ch);
-      inkCtx.globalAlpha = 1;
-      return;
-    }
-
-    const total = 12;
-    const cols = 4;
-    const fw = inkSheet.naturalWidth / 4;
-    const fh = inkSheet.naturalHeight / 3;
-    const exact = fill * (total - 1);
-    const i0 = Math.floor(exact);
-    const i1 = Math.min(total - 1, i0 + 1);
-    const frac = exact - i0;
-
-    // Crossfade two adjacent sprite frames for silky organic ink-bloom reveal
-    const drawCell = (idx, alpha) => {
-      const c = idx % cols;
-      const r = Math.floor(idx / cols);
-      inkCtx.globalAlpha = alpha;
-      inkCtx.drawImage(inkSheet, c * fw, r * fh, fw, fh, 0, 0, cw, ch);
-    };
-    inkCtx.globalCompositeOperation = 'lighter';
-    drawCell(i0, 1 - frac);
-    if (i1 !== i0) drawCell(i1, frac);
-    inkCtx.globalCompositeOperation = 'source-over';
-    if (fill > 0.88) {
-      inkCtx.globalAlpha = ease(fill, 0.88, 0.992);
-      inkCtx.fillStyle = '#090909';
-      inkCtx.fillRect(0, 0, cw, ch);
-    }
-    inkCtx.globalAlpha = 1;
-  }
-
   let smoothP = -1;
   function paint() {
     queued = false;
@@ -155,7 +76,6 @@
 
     const push = ease(p, 0.04, 0.62);
     const split = ease(p, 0.08, 0.56);
-    const wipe = ease(p, 0.40, 0.99);
     const px = mobile ? 0 : ptrX;
     const py = mobile ? 0 : ptrY;
 
@@ -196,10 +116,6 @@
       if (jpNote) {
         jpNote.style.opacity = String(0.78 * (1 - ease(p, 0.14, 0.38)));
         jpNote.style.transform = `translate3d(${-10 * split}px, ${-18 * push}px, 0)`;
-      }
-      if (ink) {
-        // Hide noisy streaked overlay; use silky warm-paper horizon mist dissolve into #about
-        ink.style.opacity = '0';
       }
       if (heroWash) {
         const dissolve = ease(p, 0.42, 0.96);
@@ -295,7 +211,7 @@
         pagoda,
         subject,
         maple,
-        ink,
+        heroWash,
         thread,
         heroCaption,
         seal,

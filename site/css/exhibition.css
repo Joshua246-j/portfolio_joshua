@@ -319,8 +319,10 @@ details a,
   gap: 12px;
 }
 .swap {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
   font: 500 11px/1 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
