@@ -42,36 +42,56 @@
         rotation: desktop ? -0.8 : 0,
       });
 
-      // Sumi-e Ink Brush section transition dividers (paint vermilion thread on scroll!)
-      document.querySelectorAll('.ink-bridge .bridge-thread').forEach((path) => {
-        gsap.fromTo(
-          path,
-          { strokeDasharray: 1, strokeDashoffset: 1 },
-          {
-            strokeDashoffset: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: path.closest('.ink-bridge'),
-              start: 'top 98%',
-              end: 'top 38%',
-              scrub: desktop ? 0.35 : true,
+      // Sumi-e Ink Splash section transition bridges (paint vermilion thread + trigger splash!)
+      document.querySelectorAll('.ink-bridge').forEach((bridge) => {
+        const path = bridge.querySelector('.bridge-thread');
+        if (path) {
+          gsap.fromTo(
+            path,
+            { strokeDasharray: 1, strokeDashoffset: 1 },
+            {
+              strokeDashoffset: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: bridge,
+                start: 'top 98%',
+                end: 'top 42%',
+                scrub: desktop ? 0.35 : true,
+                onEnter: () => {
+                  if (bridge.dataset.splashed === '1') return;
+                  bridge.dataset.splashed = '1';
+                  bridge.classList.add('is-splashed');
+                  const r = bridge.getBoundingClientRect();
+                  window.CrimsonSplash?.burst(null, r.top + r.height * 0.5, bridge.dataset.splashTone || 'ink');
+                },
+              },
             },
-          },
-        );
+          );
+        }
       });
 
       // Calligraphic brush-stroke heading wipes + vermilion underlines (crisp, permanent!)
       document.querySelectorAll('.brush-heading').forEach((heading) => {
         gsap.fromTo(
           heading,
-          { clipPath: 'inset(-8% 100% -8% -2%)', x: -10 },
+          { clipPath: 'inset(-8% 100% -8% -2%)', x: -12 },
           {
             clipPath: 'inset(-8% -2% -8% -2%)',
             x: 0,
-            duration: 0.44,
+            duration: 0.48,
             ease: 'power3.out',
             clearProps: 'clipPath,transform',
-            scrollTrigger: { trigger: heading, start: 'top 96%', toggleActions: 'play none none none', once: true },
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 96%',
+              toggleActions: 'play none none none',
+              once: true,
+              onEnter: () => {
+                const r = heading.getBoundingClientRect();
+                const onDark = Boolean(heading.closest('.dark'));
+                window.CrimsonSplash?.burst(r.left + r.width * 0.28, r.top + r.height * 0.55, onDark ? 'paper' : 'ink');
+              },
+            },
           },
         );
       });

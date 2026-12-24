@@ -4,23 +4,63 @@
    Native smooth scrolling · Transform/opacity-only animations
    ============================================================================ */
 
-/* Desktop defaults: hide mobile-only dock & helper elements */
+/* Desktop default: hide mobile-only dock */
 .mobile-dock {
   display: none;
 }
-.mobile-cta-resume {
-  display: none;
+
+/* Sumi-e Ink Splash Section Bridges + Canvas Overlay */
+.ink-splash-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 28;
+  pointer-events: none;
 }
 
-/* Sumi-e brush-painted section transition divider (all screens) */
+/* Desktop + Mobile unified secondary recruiter CTA */
+.cta-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  background: rgba(245, 244, 240, 0.94);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-resume:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.hero-ctas-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Sumi-e ink-splash brush-painted section transition divider (all screens) */
 .ink-bridge {
   position: relative;
   width: 100%;
-  height: clamp(22px, 3.2vw, 44px);
+  height: clamp(38px, 5.2vw, 72px);
   overflow: hidden;
   line-height: 0;
   pointer-events: none;
   z-index: 5;
+  margin-block: -1px;
 }
 .ink-bridge svg {
   display: block;
@@ -33,10 +73,16 @@
 .ink-bridge.to-dark .bridge-fill {
   fill: var(--ink);
 }
+.ink-bridge.to-dark .splat {
+  fill: var(--ink);
+}
 .ink-bridge.to-warm {
   background: var(--ink);
 }
 .ink-bridge.to-warm .bridge-fill {
+  fill: var(--paper-warm);
+}
+.ink-bridge.to-warm .splat {
   fill: var(--paper-warm);
 }
 .ink-bridge.from-warm-to-dark {
@@ -45,18 +91,58 @@
 .ink-bridge.from-warm-to-dark .bridge-fill {
   fill: var(--ink);
 }
+.ink-bridge.from-warm-to-dark .splat {
+  fill: var(--ink);
+}
 .ink-bridge.to-paper {
   background: var(--ink);
 }
 .ink-bridge.to-paper .bridge-fill {
   fill: var(--paper);
 }
+.ink-bridge.to-paper .splat {
+  fill: var(--paper);
+}
+.ink-bridge .bridge-edge {
+  fill: none;
+  stroke: rgba(215, 25, 50, 0.22);
+  stroke-width: 7;
+  vector-effect: non-scaling-stroke;
+}
 .ink-bridge .bridge-thread {
   fill: none;
   stroke: var(--red);
-  stroke-width: 2;
+  stroke-width: 2.2;
   vector-effect: non-scaling-stroke;
 }
+.ink-bridge .bridge-drop {
+  position: absolute;
+  width: var(--s, 7px);
+  height: var(--s, 7px);
+  border-radius: 50%;
+  background: var(--ink);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 520ms cubic-bezier(0.22, 1.4, 0.36, 1), opacity 360ms ease;
+  pointer-events: none;
+}
+.ink-bridge.to-warm .bridge-drop,
+.ink-bridge.to-paper .bridge-drop {
+  background: var(--paper);
+}
+.ink-bridge .bridge-drop.is-red {
+  background: var(--red) !important;
+}
+.ink-bridge.is-splashed .bridge-drop {
+  transform: scale(1);
+  opacity: 0.92;
+}
+.ink-bridge.is-splashed .bridge-drop:nth-of-type(2) { transition-delay: 60ms; }
+.ink-bridge.is-splashed .bridge-drop:nth-of-type(3) { transition-delay: 110ms; }
+.ink-bridge.is-splashed .bridge-drop:nth-of-type(4) { transition-delay: 160ms; }
+.ink-bridge.is-splashed .bridge-drop:nth-of-type(5) { transition-delay: 210ms; }
+.ink-bridge.is-splashed .bridge-drop:nth-of-type(6) { transition-delay: 260ms; }
+.ink-bridge.is-splashed .bridge-drop:nth-of-type(7) { transition-delay: 310ms; }
 
 /* Recruiter Quick-Facts Strip (clean on desktop & mobile) */
 .quick-facts {
@@ -402,23 +488,12 @@
     gap: 8px;
     width: 100%;
   }
-  .hero-ctas .view-film {
-    display: none;
-  }
-  .hero-ctas .mobile-cta-resume {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+  .hero-ctas .cta-resume {
     min-height: 46px;
     padding: 8px 12px;
-    background: rgba(245, 244, 240, 0.95);
-    color: var(--ink);
-    border: 1.5px solid var(--ink);
-    font: 500 11.5px/1 var(--mono);
+    gap: 8px;
+    font-size: 11.5px;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
   }
   .hero-ctas .view {
     justify-content: center;
@@ -833,15 +908,7 @@
     margin-bottom: 14px;
   }
 
-  /* ---- 05 INTRO FILM: Compact Mobile Theater ---- */
-  .film-theater {
-    padding: 36px 5vw;
-  }
-  .film-lead {
-    display: none;
-  }
-
-  /* ---- 06 CONTACT: Focused & Clean ---- */
+  /* ---- 05 CONTACT: Focused & Clean ---- */
   #contact {
     padding: 48px 5vw 56px;
     min-height: 78svh;
@@ -890,7 +957,7 @@
     gap: 6px;
   }
   .hero-ctas .view,
-  .hero-ctas .mobile-cta-resume {
+  .hero-ctas .cta-resume {
     font-size: 10.5px;
     padding: 8px 8px;
   }
@@ -914,5 +981,12 @@
   .ink-bridge .bridge-thread,
   .brush-underline path {
     stroke-dashoffset: 0 !important;
+  }
+  .ink-bridge .bridge-drop {
+    transform: scale(1) !important;
+    opacity: 0.85 !important;
+  }
+  .ink-splash-canvas {
+    display: none !important;
   }
 }

@@ -27,6 +27,7 @@ const sizes = [
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1250);
     assert.equal(await page.locator('#intro-video').count(), 0);
+    assert.equal(await page.locator('#intro-film').count(), 0);
     assert.equal(await page.locator('.cursor-dot').count(), 1);
     const snap = async (name) => {
       await page.waitForTimeout(120);
@@ -88,7 +89,6 @@ const sizes = [
           'stock',
           'experience',
           'certifications',
-          'intro-film',
           'contact',
         ]) {
           await page.locator('#' + id).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));

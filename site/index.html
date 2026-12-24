@@ -43,7 +43,6 @@
     <link rel="stylesheet" href="css/exhibition.css" />
     <link rel="stylesheet" href="css/chapters.css" />
     <link rel="stylesheet" href="css/vfx.css" />
-    <link rel="stylesheet" href="css/film.css" />
     <link rel="stylesheet" href="css/mobile.css" />
     <script type="application/ld+json">
       {
@@ -72,13 +71,15 @@
     <script defer src="js/controls.js"></script>
     <script defer src="js/motion.js"></script>
     <script defer src="js/chapters.js"></script>
-    <script defer src="js/film.js"></script>
+    <script defer src="js/ink-splash.js"></script>
   </head>
   <body id="top">
     <a class="skip" href="#about">Skip to about</a>
 
     <!-- Subtle ambient ink & crimson dust continuing gently across sections -->
     <canvas class="ambient-canvas" id="ambient-atmosphere" aria-hidden="true"></canvas>
+    <!-- Live sumi-e ink splash blooms triggered on section transitions -->
+    <canvas class="ink-splash-canvas" id="ink-splash-canvas" aria-hidden="true"></canvas>
 
     <!-- Scroll-linked cinematic reading thread -->
     <div class="scroll-progress" aria-hidden="true"><i id="progress-fill"></i></div>
@@ -89,8 +90,7 @@
         <a href="#about" data-nav="about">About</a>
         <a href="#projects" data-nav="projects">Projects</a>
         <a href="#experience" data-nav="experience">Experience</a>
-        <a href="#certifications" data-nav="certifications">Certs</a>
-        <a href="#intro-film" data-nav="intro-film">Film</a>
+        <a href="#certifications" data-nav="certifications">Certificates</a>
       </nav>
       <a class="contact-link" href="#contact" data-nav="contact">Contact</a>
       <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle subtle Japanese sound effects">
@@ -277,11 +277,7 @@
             </div>
             <div class="hero-ctas">
               <div class="hero-ctas-row">
-                <a class="view-film" href="#intro-film">
-                  <span aria-hidden="true">▸</span>
-                  <span>Watch 35s film</span>
-                </a>
-                <a class="mobile-cta-resume" href="Joshua-Jomon.pdf" download>
+                <a class="cta-resume" href="Joshua-Jomon.pdf" download>
                   <span>Résumé</span>
                   <span aria-hidden="true">↓</span>
                 </a>
@@ -501,12 +497,20 @@
         </div>
       </section>
 
-      <!-- Sumi-e Ink Brush Transition: Warm Paper → Dark Gallery -->
-      <div class="ink-bridge to-dark" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-          <path class="bridge-fill" d="M0,26 C180,4 360,40 580,22 C820,4 1040,36 1260,16 C1350,8 1400,18 1440,14 L1440,48 L0,48 Z" />
-          <path class="bridge-thread" pathLength="1" d="M0,26 C180,4 360,40 580,22 C820,4 1040,36 1260,16 C1350,8 1400,18 1440,14" />
+      <!-- Sumi-e Ink Splash Transition: Warm Paper → Dark Gallery -->
+      <div class="ink-bridge to-dark" aria-hidden="true" data-splash-tone="ink">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path class="bridge-fill" d="M0,48 C110,18 220,66 360,34 C490,6 640,58 790,28 C940,4 1090,62 1240,32 C1330,14 1395,38 1440,26 L1440,84 L0,84 Z" />
+          <path class="bridge-edge" d="M0,48 C110,18 220,66 360,34 C490,6 640,58 790,28 C940,4 1090,62 1240,32 C1330,14 1395,38 1440,26" />
+          <path class="bridge-thread" pathLength="1" d="M0,48 C110,18 220,66 360,34 C490,6 640,58 790,28 C940,4 1090,62 1240,32 C1330,14 1395,38 1440,26" />
         </svg>
+        <span class="bridge-drop" style="left:12%;top:26%;--s:8px"></span>
+        <span class="bridge-drop" style="left:14%;top:16%;--s:4px"></span>
+        <span class="bridge-drop is-red" style="left:34%;top:22%;--s:7px"></span>
+        <span class="bridge-drop" style="left:50%;top:18%;--s:9px"></span>
+        <span class="bridge-drop" style="left:52%;top:30%;--s:4px"></span>
+        <span class="bridge-drop is-red" style="left:70%;top:24%;--s:6px"></span>
+        <span class="bridge-drop" style="left:89%;top:18%;--s:8px"></span>
       </div>
 
       <!-- 02 — SELECTED WORKS / 作品 -->
@@ -526,7 +530,10 @@
             <p class="meta">02 / Selected works · <span lang="ja">作品</span></p>
             <p class="head-note">Two focused projects · Verified artifacts &amp; honest status</p>
           </div>
-          <h2 id="projects-title">Projects<span>.</span></h2>
+          <h2 id="projects-title" class="brush-heading">Projects<span>.</span></h2>
+          <svg class="brush-underline" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M2 5 Q36 2 70 6 T118 4" />
+          </svg>
           <nav aria-label="Project index">
             <a href="#fabric"><span class="idx">01</span> FabricVision AI</a>
             <a href="#stock"><span class="idx">02</span> StockAI Terminal</a>
@@ -650,12 +657,17 @@
         </article>
       </section>
 
-      <!-- Sumi-e Ink Brush Transition: Dark Gallery → Warm Paper -->
-      <div class="ink-bridge to-warm" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-          <path class="bridge-fill" d="M0,18 C220,42 460,8 720,26 C980,44 1210,12 1440,22 L1440,48 L0,48 Z" />
-          <path class="bridge-thread" pathLength="1" d="M0,18 C220,42 460,8 720,26 C980,44 1210,12 1440,22" />
+      <!-- Sumi-e Ink Splash Transition: Dark Gallery → Warm Paper -->
+      <div class="ink-bridge to-warm" aria-hidden="true" data-splash-tone="paper">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path class="bridge-fill" d="M0,34 C160,64 330,12 520,44 C700,72 890,10 1090,42 C1250,66 1360,18 1440,36 L1440,84 L0,84 Z" />
+          <path class="bridge-edge" d="M0,34 C160,64 330,12 520,44 C700,72 890,10 1090,42 C1250,66 1360,18 1440,36" />
+          <path class="bridge-thread" pathLength="1" d="M0,34 C160,64 330,12 520,44 C700,72 890,10 1090,42 C1250,66 1360,18 1440,36" />
         </svg>
+        <span class="bridge-drop" style="left:19%;top:22%;--s:8px"></span>
+        <span class="bridge-drop is-red" style="left:44%;top:18%;--s:7px"></span>
+        <span class="bridge-drop" style="left:62%;top:24%;--s:9px"></span>
+        <span class="bridge-drop" style="left:82%;top:20%;--s:6px"></span>
       </div>
 
       <!-- 03 — EXPERIENCE & LEADERSHIP / 経歴 -->
@@ -664,6 +676,9 @@
           <div>
             <p class="meta">03 / Experience &amp; Leadership · <span lang="ja">経歴</span></p>
             <h2 id="exp-title" class="brush-heading">Experience<span>.</span></h2>
+            <svg class="brush-underline" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M2 6 Q34 2 68 5 T118 4" />
+            </svg>
           </div>
           <p class="exp-note">Verified milestones from résumé &amp; signed institutional certificates</p>
         </div>
@@ -726,12 +741,18 @@
         </ol>
       </section>
 
-      <!-- Sumi-e Ink Brush Transition: Warm Paper → Dark Archive -->
-      <div class="ink-bridge from-warm-to-dark" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-          <path class="bridge-fill" d="M0,28 C210,6 450,42 740,18 C1010,2 1230,36 1440,16 L1440,48 L0,48 Z" />
-          <path class="bridge-thread" pathLength="1" d="M0,28 C210,6 450,42 740,18 C1010,2 1230,36 1440,16" />
+      <!-- Sumi-e Ink Splash Transition: Warm Paper → Dark Archive -->
+      <div class="ink-bridge from-warm-to-dark" aria-hidden="true" data-splash-tone="ink">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path class="bridge-fill" d="M0,46 C190,12 380,64 610,30 C830,4 1030,62 1260,28 C1355,14 1408,34 1440,24 L1440,84 L0,84 Z" />
+          <path class="bridge-edge" d="M0,46 C190,12 380,64 610,30 C830,4 1030,62 1260,28 C1355,14 1408,34 1440,24" />
+          <path class="bridge-thread" pathLength="1" d="M0,46 C190,12 380,64 610,30 C830,4 1030,62 1260,28 C1355,14 1408,34 1440,24" />
         </svg>
+        <span class="bridge-drop" style="left:15%;top:22%;--s:8px"></span>
+        <span class="bridge-drop is-red" style="left:39%;top:17%;--s:7px"></span>
+        <span class="bridge-drop" style="left:59%;top:21%;--s:9px"></span>
+        <span class="bridge-drop is-red" style="left:79%;top:24%;--s:6px"></span>
+        <span class="bridge-drop" style="left:92%;top:17%;--s:7px"></span>
       </div>
 
       <!-- 04 — CERTIFICATIONS / 資格・修了証 (ALL 17 real scans + 1 archival record) -->
@@ -740,6 +761,9 @@
           <div>
             <p class="meta">04 / Verified archive · <span lang="ja">資格・修了証</span></p>
             <h2 id="cert-title" class="brush-heading">Certificates<span>.</span></h2>
+            <svg class="brush-underline" viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M2 5 Q38 8 72 4 T118 5" />
+            </svg>
             <p class="cert-sub">17 original scans plus 1 résumé record — filter by category, drag or tap any sheet to zoom.</p>
           </div>
           <p class="swipe-hint" aria-hidden="true">← Swipe or drag exhibition →</p>
@@ -891,75 +915,20 @@
           <p class="viewer-note"></p>
         </dialog>
       </section>
-      <!-- Sumi-e Ink Brush Transition: Dark Archive → Warm Paper Film Theater -->
-      <div class="ink-bridge to-paper" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-          <path class="bridge-fill" d="M0,22 C240,44 520,6 760,28 C1020,46 1250,10 1440,24 L1440,48 L0,48 Z" />
-          <path class="bridge-thread" pathLength="1" d="M0,22 C240,44 520,6 760,28 C1020,46 1250,10 1440,24" />
+      <!-- Sumi-e Ink Splash Transition: Dark Archive → Warm Paper Contact Horizon -->
+      <div class="ink-bridge to-paper" aria-hidden="true" data-splash-tone="paper">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path class="bridge-fill" d="M0,36 C210,66 440,10 700,40 C950,68 1190,12 1440,34 L1440,84 L0,84 Z" />
+          <path class="bridge-edge" d="M0,36 C210,66 440,10 700,40 C950,68 1190,12 1440,34" />
+          <path class="bridge-thread" pathLength="1" d="M0,36 C210,66 440,10 700,40 C950,68 1190,12 1440,34" />
         </svg>
+        <span class="bridge-drop" style="left:21%;top:22%;--s:8px"></span>
+        <span class="bridge-drop is-red" style="left:50%;top:17%;--s:7px"></span>
+        <span class="bridge-drop" style="left:75%;top:22%;--s:8px"></span>
       </div>
-
-      <!-- 05 — 35-SECOND CINEMATIC INTRO FILM / 序幕 -->
-      <section class="film-theater" id="intro-film" aria-labelledby="film-title">
-        <div class="film-head">
-          <div class="film-head-left">
-            <p class="meta">05 / Intro Film · <span lang="ja">序幕</span> · 35s</p>
-            <h2 id="film-title" class="brush-heading">Cinematic Intro<span>.</span></h2>
-          </div>
-          <p class="film-lead">
-            Rebuilt 3D Ronin rig (Blender 5.3 EEVEE) composited over layered sumi-e valley paintings, drifting mist, maple parallax, and editorial cuts.
-          </p>
-        </div>
-
-        <div class="film-stage">
-          <video
-            id="ronin-film"
-            controls
-            playsinline
-            preload="metadata"
-            poster="media/ronin-intro-poster.jpg"
-            width="1280"
-            height="720"
-            aria-label="Joshua Jomon 35-second Japanese sumi-e ronin cinematic intro video"
-          >
-            <source src="media/ronin-intro-35.mp4" type="video/mp4" />
-            Your browser does not support embedded video. <a href="media/ronin-intro-35.mp4">Download the 35-second intro MP4</a>.
-          </video>
-          <button
-            class="film-play-overlay"
-            id="film-play-overlay"
-            type="button"
-            aria-label="Play 35-second cinematic intro video"
-          >
-            <span class="film-play-ring" aria-hidden="true">▶</span>
-            <span class="film-play-label">Play 35s Intro · Sound On</span>
-          </button>
-        </div>
-
-        <div class="film-bar">
-          <div class="film-chapters" role="group" aria-label="Jump to film chapter">
-            <button class="film-chap is-active" type="button" data-time="0" aria-pressed="true"><span>00:00</span> Pass</button>
-            <button class="film-chap" type="button" data-time="5" aria-pressed="false"><span>00:05</span> Reveal</button>
-            <button class="film-chap" type="button" data-time="9" aria-pressed="false"><span>00:09</span> Details</button>
-            <button class="film-chap" type="button" data-time="13" aria-pressed="false"><span>00:13</span> Draw</button>
-            <button class="film-chap" type="button" data-time="18" aria-pressed="false"><span>00:18</span> Stack</button>
-            <button class="film-chap" type="button" data-time="23" aria-pressed="false"><span>00:23</span> Cut</button>
-            <button class="film-chap" type="button" data-time="28" aria-pressed="false"><span>00:28</span> Pullback</button>
-            <button class="film-chap" type="button" data-time="32" aria-pressed="false"><span>00:32</span> Title</button>
-          </div>
-          <div class="film-actions">
-            <button class="film-action-btn" id="film-replay" type="button">Replay</button>
-            <button class="film-action-btn" id="film-mute" type="button" aria-pressed="false">Mute</button>
-            <a class="film-action-btn" href="media/ronin-intro-35.mp4" download="Joshua-Jomon-35s-Intro.mp4">MP4 ↓</a>
-          </div>
-        </div>
-        <p class="film-note">
-          Hybrid 3D + painted-layer production (Blender 5.3 EEVEE · 713-bone Rigify rig · procedural diamond weave &amp; hamon blade · synthesized stereo score). Respects reduced-motion settings — playback starts only on click.
-        </p>
-      </section>
     </main>
 
-    <!-- 06 — CONTACT / 連絡先 -->
+    <!-- 05 — CONTACT / 連絡先 -->
     <footer id="contact" aria-label="Contact">
       <div class="horizon" aria-hidden="true">
         <img class="setting" src="art/crimson-sun.webp" width="700" height="706" alt="" />
@@ -971,7 +940,7 @@
       </div>
 
       <div class="contact-content">
-        <p class="meta">06 / Contact · <span lang="ja">連絡先</span></p>
+        <p class="meta">05 / Contact · <span lang="ja">連絡先</span></p>
         <h2 class="contact-wordmark">
           <span class="sr-only">Get in touch</span>
           <span class="contact-line" aria-hidden="true">

@@ -33,7 +33,7 @@
   // --- Scroll-linked crimson progress thread + adaptive header & mobile dock contrast ---
   const progressFill = $('#progress-fill');
   const mobileDock = $('#mobile-dock');
-  const chapters = ['about', 'projects', 'experience', 'certifications', 'intro-film', 'contact']
+  const chapters = ['about', 'projects', 'experience', 'certifications', 'contact']
     .map((id) => ({ id, el: document.getElementById(id), dark: id === 'projects' || id === 'certifications' }))
     .filter((c) => c.el);
   const navLinks = $$('[data-nav]');

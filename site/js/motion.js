@@ -238,30 +238,58 @@
   setup();
   function runBrushIntro() {
     if (reduce.matches || !window.gsap || scrollY > 40) return;
+    const isMob = innerWidth <= 760;
+    if (sun) {
+      gsap.fromTo(
+        sun,
+        { scale: 0.78, opacity: 0.35 },
+        { scale: 1, opacity: 1, duration: 0.68, ease: 'power2.out', clearProps: 'opacity,transform' },
+      );
+    }
+    if (subject) {
+      gsap.fromTo(
+        subject,
+        { y: isMob ? 18 : 22, opacity: 0.85 },
+        { y: 0, opacity: 1, duration: 0.62, ease: 'power2.out', clearProps: 'opacity,transform' },
+      );
+    }
     if (wordJoshua && wordJomon) {
       gsap.fromTo(
         wordJoshua,
         { clipPath: 'inset(-8% 102% -8% -4%)' },
-        { clipPath: 'inset(-8% -4% -8% -4%)', duration: 0.56, ease: 'power3.out', clearProps: 'clipPath' },
+        {
+          clipPath: 'inset(-8% -4% -8% -4%)',
+          duration: 0.52,
+          ease: 'power3.out',
+          clearProps: 'clipPath',
+          onStart: () => window.CrimsonAtmosphere?.brushBurst(0.18, isMob ? 0.22 : 0.30, 8, '#0d0d0c'),
+        },
       );
       gsap.fromTo(
         wordJomon,
         { clipPath: 'inset(-8% 102% -8% -4%)' },
         {
           clipPath: 'inset(-8% -4% -8% -4%)',
-          duration: 0.56,
-          delay: 0.18,
+          duration: 0.52,
+          delay: 0.16,
           ease: 'power3.out',
           clearProps: 'clipPath',
-          onComplete: () => window.CrimsonAtmosphere?.brushBurst(0.84, 0.34, 7, '#d71932'),
+          onComplete: () => window.CrimsonAtmosphere?.brushBurst(0.82, isMob ? 0.30 : 0.34, 9, '#d71932'),
         },
       );
     }
     if (seal) {
       gsap.fromTo(
         seal,
-        { scale: 1.38, rotation: -16, opacity: 0 },
-        { scale: 1, rotation: -4, opacity: 0.96, duration: 0.42, delay: 0.46, ease: 'back.out(1.7)', clearProps: 'opacity,transform' },
+        { scale: 1.48, rotation: -18, opacity: 0 },
+        { scale: 1, rotation: -4, opacity: 0.96, duration: 0.42, delay: 0.42, ease: 'back.out(1.8)', clearProps: 'opacity,transform' },
+      );
+    }
+    if (heroCaption) {
+      gsap.fromTo(
+        heroCaption,
+        { y: 10, opacity: 0.7 },
+        { y: 0, opacity: 1, duration: 0.42, delay: 0.24, ease: 'power2.out', clearProps: 'opacity,transform' },
       );
     }
   }
@@ -271,6 +299,8 @@
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       if (reduce.matches || !window.gsap) return;
+      const sr = replayBtn.getBoundingClientRect();
+      window.CrimsonSplash?.burst(sr.left + sr.width / 2, sr.top + sr.height / 2, 'ink');
       window.CrimsonSound?.brushStroke(0.86, 0.13, 440, 1460);
       window.CrimsonAtmosphere?.brushBurst(0.14, 0.30, 12, '#0d0d0c');
       gsap.fromTo(
