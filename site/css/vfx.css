@@ -12,15 +12,106 @@
 
 /* Header and hero captions stay available during the opening scene. */
 .hero-caption {
-  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes heroSettle {
-  from { transform: scale(1.035); }
-  to { transform: scale(1); }
+
+/* Movie-trailer opening letterbox bars (part smoothly during inward camera dolly) */
+.cinema-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7svh;
+  background: #090909;
+  z-index: 17;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
 }
-html.hero-settled .cam-rig {
-  animation: heroSettle 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.cinema-bar.top {
+  top: var(--bar);
+  transform: translate3d(0, -100%, 0);
+}
+.cinema-bar.bottom {
+  bottom: 0;
+  transform: translate3d(0, 100%, 0);
+}
+
+/* Scroll-scrubbed real Sumi-e ink splash wipe (Hero -> About) */
+.hero-ink-wipe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Smooth GPU transitions for magnetic buttons & About portrait depth parallax */
+.view,
+.cta-resume,
+#replay-seal {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              translate 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 220ms ease,
+              color 220ms ease,
+              border-color 220ms ease;
+}
+.about-portrait .portrait-sun,
+.about-portrait .alias,
+.about-portrait .portrait-img {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Expanding crimson ink-bleed ring when the JJ hanko seal stamps down */
+.seal-btn::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--red);
+  border-radius: 6px;
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+}
+.seal-btn.seal-stamped::after {
+  animation: hankoRing 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hankoRing {
+  0% { opacity: 0.9; transform: scale(0.85); }
+  55% { opacity: 0.4; transform: scale(1.55); }
+  100% { opacity: 0; transform: scale(1.95); }
+}
+
+/* Crisp vertical Japanese calligraphy legibility over forest edge */
+.hero-jp {
+  text-shadow: 0 0 12px rgba(245, 244, 240, 0.92), 0 0 4px rgba(245, 244, 240, 0.96);
+}
+.hero-jp .jp-rule,
+.hero-jp .jp-vert {
+  will-change: clip-path;
+}
+
+/* Subtle 3D tilt plane for the hand-painted wordmark */
+.wordmark-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.word-mask .shodo-canvas {
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-bar,
+  .hero-ink-wipe {
+    display: none !important;
+  }
+  .seal-btn::after {
+    animation: none !important;
+  }
 }
 /* Connected subtle circular editorial ring around About portrait crimson sun */
 .portrait-ring {

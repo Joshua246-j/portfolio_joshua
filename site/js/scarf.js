@@ -258,8 +258,9 @@
 
     const dy = Math.abs(scrollY - lastScrollY);
     lastScrollY = scrollY;
-    scrollBoost = scrollBoost * 0.92 + Math.min(1.4, dy * 0.025) * 0.08;
-    const gust = Math.max(-0.35, Math.min(1.2, Math.sin(elapsed * 0.68) * 0.35 + Math.abs(windBias) * 0.32 + scrollBoost));
+    const boostLerp = 1 - Math.exp(-5.0 * dt);
+    scrollBoost = scrollBoost * (1 - boostLerp) + Math.min(1.45, dy * 0.03) * boostLerp;
+    const gust = Math.max(-0.35, Math.min(1.25, Math.sin(elapsed * 0.68) * 0.35 + Math.abs(windBias) * 0.34 + scrollBoost));
 
     if (drawFrame) drawFrame(elapsed, gust);
     window.CrimsonSound?.setWindEnergy(Math.max(0, Math.min(1, gust * 0.65)));

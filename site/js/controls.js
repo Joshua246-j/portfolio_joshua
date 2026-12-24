@@ -2,7 +2,7 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const finePointer = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 
   // --- Mobile menu ---
   const menu = $('.menu'),
@@ -33,6 +33,16 @@
   // --- Scroll-linked crimson progress thread + adaptive header & mobile dock contrast ---
   const progressFill = $('#progress-fill');
   const mobileDock = $('#mobile-dock');
+  const chapterHud = $('#chapter-hud');
+  const hudNum = $('#hud-num');
+  const hudLabel = $('#hud-label');
+  const chapterLabels = {
+    about: ['01', 'About'],
+    projects: ['02', 'Projects'],
+    experience: ['03', 'Experience'],
+    certifications: ['04', 'Certificates'],
+    contact: ['05', 'Contact'],
+  };
   const chapters = ['about', 'projects', 'experience', 'certifications', 'contact']
     .map((id) => ({ id, el: document.getElementById(id), dark: id === 'projects' || id === 'certifications' }))
     .filter((c) => c.el);
@@ -65,6 +75,15 @@
     header.classList.toggle('on-dark', onDark);
     if (mobileDock) mobileDock.classList.toggle('on-dark', dockDark);
     navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === currentId));
+    if (chapterHud) {
+      const showHud = Boolean(currentId) && scrollY > innerHeight * 0.45;
+      chapterHud.classList.toggle('is-visible', showHud);
+      chapterHud.classList.toggle('on-dark', dockDark);
+      if (currentId && chapterLabels[currentId]) {
+        if (hudNum) hudNum.textContent = chapterLabels[currentId][0];
+        if (hudLabel) hudLabel.textContent = chapterLabels[currentId][1];
+      }
+    }
   }
   function scheduleChrome() {
     if (!chromeQueued) {
@@ -588,6 +607,22 @@
       },
       { passive: true },
     );
+  }
+
+  // Subtle spotlight sheen on recruiter & capability cards (fine pointer only)
+  if (finePointer.matches) {
+    $$('[data-spotlight], .qf-card').forEach((card) => {
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+        },
+        { passive: true },
+      );
+    });
   }
 
   document.documentElement.classList.add('ready');

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       name="description"
-      content="Joshua Jomon — Full-stack &amp; AI developer (BCA, CGPA 8.22) from Kerala. Python full-stack intern at NeST Cyber Campus. Explore StockAI Terminal (RAG/FAISS/Ollama), FabricVision AI, skills &amp; 18 verified certificates."
+      content="Joshua Jomon — Full-stack &amp; AI developer (BCA, CGPA 8.27) from Kerala. Python full-stack intern at NeST Cyber Campus. Explore StockAI Terminal (RAG/FAISS/Ollama), FabricVision AI, skills &amp; 18 verified certificates."
     />
     <meta name="author" content="Joshua Jomon" />
     <meta name="robots" content="index,follow" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Joshua Jomon — Full-Stack &amp; AI Developer" />
     <meta
       property="og:description"
-      content="BCA student (CGPA 8.22) &amp; Python full-stack intern building clean web software and practical AI tools. StockAI Terminal, FabricVision AI &amp; 18 verified certificates."
+      content="BCA student (CGPA 8.27) &amp; Python full-stack intern building clean web software and practical AI tools. StockAI Terminal, FabricVision AI &amp; 18 verified certificates."
     />
     <meta property="og:image" content="https://joshua-jomon-portfolio.vercel.app/media/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -40,12 +40,14 @@
     <link rel="preload" href="art/torii-sumie.webp" as="image" />
     <link rel="preload" href="art/traveller-body.webp" as="image" />
     <link rel="preload" href="art/traveller-scarf.webp" as="image" />
+    <link rel="preload" href="art/ink.webp" as="image" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/landscape.css" />
     <link rel="stylesheet" href="css/exhibition.css" />
     <link rel="stylesheet" href="css/chapters.css" />
     <link rel="stylesheet" href="css/vfx.css" />
     <link rel="stylesheet" href="css/mobile.css" />
+    <link rel="stylesheet" href="css/editorial-fx.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -71,6 +73,7 @@
     <script defer src="js/atmosphere.js"></script>
     <script defer src="js/scarf.js"></script>
     <script defer src="js/controls.js"></script>
+    <script defer src="js/calligraphy.js"></script>
     <script defer src="js/motion.js"></script>
     <script defer src="js/chapters.js"></script>
     <script defer src="js/ink-splash.js"></script>
@@ -85,6 +88,14 @@
 
     <!-- Scroll-linked cinematic reading thread -->
     <div class="scroll-progress" aria-hidden="true"><i id="progress-fill"></i></div>
+
+    <!-- Subtle wide-desktop live chapter telemetry HUD -->
+    <div class="chapter-hud" id="chapter-hud" aria-hidden="true">
+      <span class="hud-dot"></span>
+      <span class="hud-num" id="hud-num">00</span>
+      <span class="hud-sep">/</span>
+      <span class="hud-label" id="hud-label">Prologue</span>
+    </div>
 
     <header class="site-header" id="site-header">
       <a class="logo" href="#top" aria-label="JJ. Joshua Jomon home">JJ<span>.</span></a>
@@ -293,13 +304,19 @@
           </div>
 
           <div class="ink-horizon-wash" id="hero-wash" aria-hidden="true"></div>
+          <canvas class="hero-ink-wipe" id="hero-ink-wipe" aria-hidden="true"></canvas>
+          <div class="cinema-bar top" aria-hidden="true"></div>
+          <div class="cinema-bar bottom" aria-hidden="true"></div>
         </div>
       </section>
 
       <!-- 01 — ABOUT & SKILLS / 自己紹介 -->
       <section id="about" aria-labelledby="about-title">
         <div class="about-grid">
-          <figure class="about-portrait">
+          <figure class="about-portrait shutter-frame" data-cutout="portrait">
+            <span class="plate-tag" aria-hidden="true">FIG. 01 · PORTRAIT</span>
+            <span class="cutout-corner tr" aria-hidden="true"></span>
+            <span class="cutout-corner bl" aria-hidden="true"></span>
             <svg class="portrait-ring" viewBox="0 0 240 240" aria-hidden="true">
               <circle cx="120" cy="120" r="112" />
             </svg>
@@ -315,6 +332,7 @@
             />
             <div class="portrait-rule" aria-hidden="true"></div>
             <span class="about-jp jp-vert" lang="ja" aria-hidden="true">自己紹介</span>
+            <i class="shutter-curtain" aria-hidden="true"></i>
           </figure>
 
           <div class="about-editorial">
@@ -329,9 +347,17 @@
             <p class="about-body">
               Python backends, FastAPI, React, and FAISS/Ollama document search — NeST Cyber Campus intern (May 2026).
             </p>
+            <div class="recruiter-strip" aria-label="Recruiter availability and quick links">
+              <span class="status-pill"><i aria-hidden="true"></i> Open for Internships · Full-Stack &amp; AI</span>
+              <div class="recruiter-links">
+                <a href="Joshua-Jomon.pdf" download>Résumé ↓</a>
+                <a href="https://github.com/Joshua246-j">GitHub ↗</a>
+                <a href="https://linkedin.com/in/joshua-jomon">LinkedIn ↗</a>
+              </div>
+            </div>
             <div class="quick-facts" aria-label="At-a-glance highlights">
               <div class="qf-card">
-                <span class="qf-val">8.22</span>
+                <span class="qf-val">8.27</span>
                 <span class="qf-label">BCA CGPA · AJCE</span>
               </div>
               <div class="qf-card">
@@ -350,7 +376,7 @@
             <div class="about-meta-grid">
               <div>
                 <small>Education</small>
-                <p>Amal Jyothi College of Engineering<br />BCA · 2024–2028 · CGPA 8.22</p>
+                <p>Amal Jyothi College of Engineering<br />BCA · 2024–2028 · CGPA 8.27</p>
               </div>
               <div>
                 <small>Internship &amp; Recognition</small>
@@ -378,6 +404,36 @@
               <button type="button" role="tab" aria-selected="false" data-skill-filter="frontend">Frontend</button>
               <button type="button" role="tab" aria-selected="false" data-skill-filter="ai">AI &amp; RAG</button>
               <button type="button" role="tab" aria-selected="false" data-skill-filter="cloud">Data &amp; Cloud</button>
+            </div>
+          </div>
+
+          <div class="cap-grid" aria-label="Verified core capabilities">
+            <div class="cap-card" data-spotlight>
+              <div class="cap-top">
+                <span class="cap-num">01</span>
+                <span class="cap-proof">NeST Intern · StockAI</span>
+              </div>
+              <h3>Full-Stack Web</h3>
+              <p>Python, FastAPI, Django, React, REST APIs, and SQLite built for clean, portable apps.</p>
+              <a class="cap-link" href="#stock">View StockAI build ↗</a>
+            </div>
+            <div class="cap-card" data-spotlight>
+              <div class="cap-top">
+                <span class="cap-num">02</span>
+                <span class="cap-proof">RAG · Vision Research</span>
+              </div>
+              <h3>Applied AI &amp; RAG</h3>
+              <p>PDF embeddings, FAISS vector search, grounded Ollama Q&amp;A, and fabric-defect research.</p>
+              <a class="cap-link" href="#fabric">View AI research ↗</a>
+            </div>
+            <div class="cap-card" data-spotlight>
+              <div class="cap-top">
+                <span class="cap-num">03</span>
+                <span class="cap-proof">6 Cloud Certs · Docker</span>
+              </div>
+              <h3>Cloud &amp; Delivery</h3>
+              <p>AWS Serverless, Azure Fundamentals, Git workflows, Docker packaging, and NumPy/Pandas.</p>
+              <a class="cap-link" href="#certifications">Browse 18 certs ↗</a>
             </div>
           </div>
 
@@ -544,7 +600,8 @@
 
         <article id="fabric" data-project="01">
           <figure>
-            <div class="media textile" data-cursor="MOVE">
+            <div class="media textile shutter-frame" data-cursor="MOVE">
+              <span class="plate-tag is-dark" aria-hidden="true">PLATE 01 · VISION</span>
               <img
                 src="media/fabric.webp"
                 alt="Close-up of the interwoven threads of pale fabric"
@@ -556,6 +613,7 @@
               <span class="scan-label" aria-hidden="true">Move across weave to sweep beam</span>
               <span class="corner tl" aria-hidden="true"></span>
               <span class="corner br" aria-hidden="true"></span>
+              <i class="shutter-curtain is-dark" aria-hidden="true"></i>
               <button
                 class="media-expand"
                 type="button"
@@ -579,6 +637,11 @@
             <p class="summary-plain">
               I’m researching how to locate and classify weave defects and log each inspection for review.
             </p>
+            <dl class="proj-snap" aria-label="FabricVision quick facts">
+              <div><dt>Role</dt><dd>Researcher</dd></div>
+              <div><dt>Stage</dt><dd>Illustrative only</dd></div>
+              <div><dt>Domain</dt><dd>Computer Vision</dd></div>
+            </dl>
             <ul class="tech-tags" aria-label="Focus areas">
               <li>Python</li>
               <li>Computer Vision</li>
@@ -603,7 +666,8 @@
               <button type="button" role="tab" aria-selected="true" data-screen="0">Watchlist charts</button>
               <button type="button" role="tab" aria-selected="false" data-screen="1">AI dashboard</button>
             </div>
-            <div class="media market" tabindex="0" role="region" aria-label="StockAI demo screenshots" data-cursor="SWIPE">
+            <div class="media market shutter-frame" tabindex="0" role="region" aria-label="StockAI demo screenshots" data-cursor="SWIPE">
+              <span class="plate-tag is-dark is-market" aria-hidden="true">PLATE 02 · DEMO</span>
               <img
                 loading="lazy"
                 src="media/chart.webp"
@@ -618,6 +682,7 @@
                 height="920"
                 alt="StockAI dashboard with simulated data disclaimer"
               />
+              <i class="shutter-curtain is-dark" aria-hidden="true"></i>
             </div>
             <figcaption class="market-bar">
               <span>Portable demo · Simulated prices &amp; replies</span>
@@ -640,6 +705,11 @@
             <p class="summary-plain">
               StockAI combines FAISS search with local Ollama inference. The public Docker demo uses simulated data.
             </p>
+            <dl class="proj-snap" aria-label="StockAI quick facts">
+              <div><dt>Type</dt><dd>BCA Micro Project</dd></div>
+              <div><dt>Demo</dt><dd>Simulated data</dd></div>
+              <div><dt>Full stack</dt><dd>FAISS + Ollama</dd></div>
+            </dl>
             <ul class="tech-tags" aria-label="Technologies">
               <li>FastAPI</li>
               <li>SQLite</li>
@@ -737,7 +807,7 @@
               <span class="exp-kind">Education</span>
               <h3>Bachelor of Computer Applications (BCA)</h3>
               <p class="exp-org">Amal Jyothi College of Engineering</p>
-              <p>CGPA 8.22 (ongoing). Focus areas: Python backends, web engineering, databases, and applied AI.</p>
+              <p>CGPA 8.27 (ongoing). Focus areas: Python backends, web engineering, databases, and applied AI.</p>
             </div>
           </li>
         </ol>
@@ -943,6 +1013,7 @@
 
       <div class="contact-content">
         <p class="meta">05 / Contact · <span lang="ja">連絡先</span></p>
+        <p class="contact-avail"><i aria-hidden="true"></i> Open for software &amp; AI internships · Kerala / Remote</p>
         <h2 class="contact-wordmark">
           <span class="sr-only">Get in touch</span>
           <span class="contact-line" aria-hidden="true">

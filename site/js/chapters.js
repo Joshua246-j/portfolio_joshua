@@ -23,7 +23,7 @@
         });
 
       // Selected Works (fast, crisp brush-sweep reveal so titles are never stuck clipped)
-      document.querySelectorAll('article').forEach((article, index) => {
+      document.querySelectorAll('#projects article').forEach((article, index) => {
         const side = index % 2 ? 1 : -1;
         const fig = article.querySelector('figure');
         track(article, 'top bottom', 'bottom top')
@@ -132,6 +132,36 @@
         ease: 'power2.out',
         clearProps: 'opacity,transform',
         scrollTrigger: { trigger: '.quick-facts', start: 'top 96%', toggleActions: 'play none none none', once: true },
+      });
+
+      // Layered editorial cutout shutter curtains (portrait + project plates)
+      document.querySelectorAll('.shutter-curtain').forEach((curtain) => {
+        gsap.fromTo(
+          curtain,
+          { scaleX: 1, transformOrigin: 'right center' },
+          {
+            scaleX: 0,
+            duration: 0.72,
+            ease: 'power4.inOut',
+            scrollTrigger: {
+              trigger: curtain.closest('.shutter-frame') || curtain,
+              start: 'top 92%',
+              toggleActions: 'play none none none',
+              once: true,
+            },
+          },
+        );
+      });
+
+      // Verified Core Capabilities proof cards crisp stagger
+      gsap.from('.cap-card', {
+        opacity: 0,
+        y: 14,
+        stagger: 0.06,
+        duration: 0.36,
+        ease: 'power2.out',
+        clearProps: 'opacity,transform',
+        scrollTrigger: { trigger: '.cap-grid', start: 'top 95%', toggleActions: 'play none none none', once: true },
       });
 
       // Animated Skills & Architecture pathways (snappy, permanent once revealed!)
