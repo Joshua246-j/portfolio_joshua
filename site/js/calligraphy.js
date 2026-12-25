@@ -221,9 +221,7 @@
   function stampSeal(withSound = false) {
     const seal = document.getElementById('replay-seal');
     if (!seal) return;
-    const sr = seal.getBoundingClientRect();
     if (withSound) window.CrimsonSound?.sealStamp(0.14);
-    window.CrimsonSplash?.burst(sr.left + sr.width * 0.5, sr.top + sr.height * 0.5, 'ink', 0.72);
     if (window.gsap) {
       seal.classList.add('seal-animating');
       gsap.fromTo(
@@ -281,24 +279,6 @@
         r.img.style.opacity = '0';
         r.canvas.style.opacity = '1';
         paintFrame(r, p);
-
-        // Emit subtle live ink-droplet flicks off the moving brush tip across 6 intervals
-        const stepBucket = Math.floor(p * 6);
-        if (stepBucket > burstStep[i] && stepBucket <= 5) {
-          burstStep[i] = stepBucket;
-          const rect = r.maskEl.getBoundingClientRect();
-          const ep = shodoEase(p);
-          const xNorm = (rect.left + rect.width * ep) / innerWidth;
-          const yNorm =
-            (rect.top + rect.height * (0.44 + (Math.random() - 0.5) * 0.34)) / innerHeight;
-          const useRed = i === 1 && p > 0.45 && Math.random() < 0.65;
-          window.CrimsonAtmosphere?.brushBurst(
-            xNorm,
-            yNorm,
-            isMob ? 3 : 5,
-            useRed ? '#d71932' : '#121211',
-          );
-        }
       } else {
         // Cross back cleanly to razor-sharp painted wordmark once dry
         r.img.style.opacity = '1';
@@ -377,9 +357,7 @@
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       if (reduced.matches) return;
-      const sr = replayBtn.getBoundingClientRect();
-      window.CrimsonSplash?.burst(sr.left + sr.width * 0.5, sr.top + sr.height * 0.5, 'ink', 0.9);
-      window.CrimsonAtmosphere?.windGust?.(0.85);
+      window.CrimsonAtmosphere?.windGust?.(0.75);
       play(true, 0);
     });
   }

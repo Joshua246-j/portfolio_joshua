@@ -12,8 +12,8 @@
 
 /* Header and hero captions stay available during the opening scene. */
 .hero-caption {
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Movie-trailer opening letterbox bars (part smoothly during inward camera dolly) */
@@ -37,19 +37,7 @@
   transform: translate3d(0, 100%, 0);
 }
 
-/* Scroll-scrubbed real Sumi-e ink splash wipe (Hero -> About) */
-.hero-ink-wipe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 16;
-  pointer-events: none;
-  opacity: 0;
-  will-change: opacity;
-}
-
-/* Smooth GPU transitions for magnetic buttons & About portrait depth parallax */
+/* Smooth GPU transitions for magnetic buttons (portrait layers controlled cleanly by GSAP) */
 .view,
 .cta-resume,
 #replay-seal {
@@ -58,12 +46,6 @@
               background-color 220ms ease,
               color 220ms ease,
               border-color 220ms ease;
-}
-.about-portrait .portrait-sun,
-.about-portrait .alias,
-.about-portrait .portrait-img {
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
 /* Expanding crimson ink-bleed ring when the JJ hanko seal stamps down */
@@ -105,8 +87,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cinema-bar,
-  .hero-ink-wipe {
+  .cinema-bar {
     display: none !important;
   }
   .seal-btn::after {
@@ -201,15 +182,15 @@
 
 /* Clickable JJ Seal (replays brush calligraphy intro + sound!) */
 .seal-btn {
-  width: clamp(42px, 4.6vw, 66px);
+  width: clamp(40px, 4.3vw, 60px);
   height: auto;
   position: absolute;
-  left: calc(4.5% + 12px);
-  top: calc(13.5% + 36svh);
+  left: 5.5%;
+  top: 50.5%;
   z-index: 12;
-  opacity: 0.96;
+  opacity: 0.95;
   transform: rotate(-4deg);
-  filter: drop-shadow(0 2px 6px rgba(9, 9, 9, 0.16));
+  filter: drop-shadow(0 2px 6px rgba(9, 9, 9, 0.14));
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: auto;
 }
@@ -473,9 +454,9 @@
     display: none;
   }
   .seal-btn {
-    top: calc(13% + 49vw);
+    top: calc(var(--bar) + 27svh);
     left: 5.5vw;
-    width: 38px;
+    width: 36px;
   }
   .toro-3d {
     display: none;

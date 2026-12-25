@@ -42,7 +42,7 @@
         rotation: desktop ? -0.8 : 0,
       });
 
-      // Sumi-e Ink Splash section transition bridges (paint vermilion thread + trigger splash!)
+      // Sculpted horizon dividers (draw crisp vermilion hairline thread — zero noisy splatter dots)
       document.querySelectorAll('.ink-bridge').forEach((bridge) => {
         const path = bridge.querySelector('.bridge-thread');
         if (path) {
@@ -57,44 +57,98 @@
                 start: 'top 98%',
                 end: 'top 42%',
                 scrub: desktop ? 0.35 : true,
-                onEnter: () => {
-                  if (bridge.dataset.splashed === '1') return;
-                  bridge.dataset.splashed = '1';
-                  bridge.classList.add('is-splashed');
-                  const r = bridge.getBoundingClientRect();
-                  window.CrimsonSplash?.burst(null, r.top + r.height * 0.5, bridge.dataset.splashTone || 'ink');
-                },
               },
             },
           );
         }
       });
 
-      // Calligraphic brush-stroke heading wipes + vermilion underlines (crisp, permanent!)
+      // Clean calligraphic heading reveals + kinetic letter-spacing settle + vermilion underlines
       document.querySelectorAll('.brush-heading').forEach((heading) => {
         gsap.fromTo(
           heading,
-          { clipPath: 'inset(-8% 100% -8% -2%)', x: -12 },
+          { clipPath: 'inset(-8% 100% -8% -2%)', x: -12, letterSpacing: '0.03em' },
           {
             clipPath: 'inset(-8% -2% -8% -2%)',
             x: 0,
-            duration: 0.48,
+            letterSpacing: '-0.028em',
+            duration: 0.56,
             ease: 'power3.out',
-            clearProps: 'clipPath,transform',
+            clearProps: 'clipPath,transform,letterSpacing',
             scrollTrigger: {
               trigger: heading,
               start: 'top 96%',
               toggleActions: 'play none none none',
               once: true,
-              onEnter: () => {
-                const r = heading.getBoundingClientRect();
-                const onDark = Boolean(heading.closest('.dark'));
-                window.CrimsonSplash?.burst(r.left + r.width * 0.28, r.top + r.height * 0.55, onDark ? 'paper' : 'ink');
-              },
             },
           },
         );
       });
+      // Subtle kinetic scrub on project lead copy & snapshot strip
+      document.querySelectorAll('#projects article').forEach((article) => {
+        const lead = article.querySelector('.copy .lead');
+        const snap = article.querySelector('.proj-snap');
+        if (lead) {
+          gsap.fromTo(
+            lead,
+            { opacity: 0.35, y: 14 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.52,
+              ease: 'power3.out',
+              clearProps: 'opacity,transform',
+              scrollTrigger: { trigger: lead, start: 'top 95%', toggleActions: 'play none none none', once: true },
+            },
+          );
+        }
+        if (snap) {
+          gsap.fromTo(
+            snap,
+            { opacity: 0, y: 10 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.42,
+              ease: 'power2.out',
+              clearProps: 'opacity,transform',
+              scrollTrigger: { trigger: snap, start: 'top 95%', toggleActions: 'play none none none', once: true },
+            },
+          );
+        }
+      });
+      // Scroll-drawn crimson horizon progress lines under each Experience milestone
+      document.querySelectorAll('.exp-item').forEach((item) => {
+        gsap.fromTo(
+          item,
+          { '--exp-line': 0 },
+          {
+            '--exp-line': 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 92%',
+              end: 'top 46%',
+              scrub: desktop ? 0.35 : true,
+            },
+          },
+        );
+      });
+      // Scrubbed inner parallax depth on About portrait composition
+      if (desktop && document.querySelector('#about .about-portrait')) {
+        track('#about', 'top bottom', 'bottom top')
+          .fromTo('.portrait-sun', { yPercent: -6 }, { yPercent: 8 }, 0)
+          .fromTo('.alias', { yPercent: 8 }, { yPercent: -8 }, 0)
+          .fromTo('.portrait-img', { yPercent: -3 }, { yPercent: 4 }, 0);
+      }
+      // Subtle scroll-linked hero caption baseline lift on first load (no permanent hiding)
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && scrollY < 80) {
+        gsap.fromTo(
+          '.hero-caption .role-main',
+          { clipPath: 'inset(0 0 100% 0)', y: 10 },
+          { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 0.62, delay: 0.16, ease: 'power3.out', clearProps: 'clipPath,transform' },
+        );
+      }
       document.querySelectorAll('.brush-underline path').forEach((path) => {
         gsap.fromTo(
           path,
@@ -109,19 +163,49 @@
         );
       });
 
-      // About portrait & editorial spread reveal (fast entry right after hero!)
-      const about = track('#about', 'top 98%', desktop ? 'top 64%' : 'top 72%');
-      about
-        .fromTo(
-          '.about-portrait',
-          { clipPath: 'inset(0 16% 0 0)' },
-          { clipPath: 'inset(0 0% 0 0)', duration: 0.55 },
-          0,
-        )
-        .from('.portrait-sun', { yPercent: 18, scale: 0.88, duration: 0.6 }, 0)
-        .from('.portrait-img', { scale: 1.07, yPercent: 3, duration: 0.65 }, 0)
-        .from('.alias', { xPercent: -14, duration: 0.65 }, 0)
-        .from('.portrait-rule', { scaleX: 0, transformOrigin: 'left', duration: 0.4 }, 0.1);
+      // About portrait & editorial spread reveal (settles immediately so crimson sun is always framed!)
+      gsap.fromTo(
+        '.about-portrait',
+        { clipPath: 'inset(0 12% 0 0)' },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          duration: 0.52,
+          ease: 'power3.out',
+          clearProps: 'clipPath',
+          scrollTrigger: { trigger: '#about', start: 'top 95%', toggleActions: 'play none none none', once: true },
+        },
+      );
+      gsap.from('.portrait-sun', {
+        yPercent: 6,
+        scale: 0.94,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: '#about', start: 'top 95%', toggleActions: 'play none none none', once: true },
+      });
+      gsap.from('.portrait-img', {
+        scale: 1.05,
+        yPercent: 2,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: '#about', start: 'top 95%', toggleActions: 'play none none none', once: true },
+      });
+      gsap.from('.alias', {
+        xPercent: -10,
+        duration: 0.62,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: '#about', start: 'top 95%', toggleActions: 'play none none none', once: true },
+      });
+      gsap.from('.portrait-rule', {
+        scaleX: 0,
+        transformOrigin: 'left',
+        duration: 0.48,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: { trigger: '#about', start: 'top 95%', toggleActions: 'play none none none', once: true },
+      });
 
       // Quick-Facts recruiter cards crisp stagger
       gsap.from('.qf-card', {
@@ -214,6 +298,19 @@
           },
         );
       });
+
+      // Additional GitHub Engineering Work cards crisp stagger
+      if (document.querySelector('.more-work-grid')) {
+        gsap.from('.mw-card', {
+          opacity: 0,
+          y: 14,
+          stagger: 0.05,
+          duration: 0.34,
+          ease: 'power2.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: { trigger: '.more-work-grid', start: 'top 95%', toggleActions: 'play none none none', once: true },
+        });
+      }
 
       // Staggered editorial Experience & Leadership rows (stay permanently visible)
       gsap.from('.exp-item', {

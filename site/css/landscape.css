@@ -1,14 +1,14 @@
-/* 00 — PROLOGUE / 序章 · 12-Plane Sumi-e Cinematic Landscape + WebGL Cloth Scarf */
+/* 00 — PROLOGUE / 序章 · Classic Proper Sumi-e Scenery + Seamless WebGL Scarf */
 .opening {
   height: 100svh;
-  min-height: 600px;
+  min-height: 580px;
 }
 .cinematic .opening {
-  height: 158svh;
+  height: 146svh;
 }
 .scene {
   height: 100svh;
-  min-height: 600px;
+  min-height: 580px;
   position: sticky;
   top: 0;
   isolation: isolate;
@@ -35,49 +35,54 @@
   will-change: transform;
 }
 
-/* Plane 0: Seamless drifting upper-sky sumi-e cloud wisps */
-.clouds-far {
-  inset: 4% -16% auto;
-  height: 36%;
-  background: url(../art/clouds-far.webp) repeat-x 0 center / 1280px auto;
+/* Plane 1: Ultra-distant misty silver-grey peak silhouettes */
+.peaks-far {
+  inset: 2% -10% 4%;
+  background: url(../art/peaks-far.webp) center bottom / 112% auto no-repeat;
   opacity: 0.72;
   z-index: 1;
   pointer-events: none;
-  animation: cloudDrift 74s linear infinite;
-}
-@keyframes cloudDrift {
-  from { background-position: 0 center; }
-  to { background-position: 1280px center; }
 }
 
-/* Plane 1: Ultra-distant misty silver-grey peak silhouettes */
-.peaks-far {
-  inset: 2% -6% 4%;
-  background: url(../art/peaks-far.webp) center bottom / 108% auto no-repeat;
-  opacity: 0.76;
-  z-index: 1;
+/* Restrained topographic elevation contours softly echoing the ridges */
+.topo-lines {
+  position: absolute;
+  inset: 14% -6% 14%;
+  width: 112%;
+  height: 72%;
+  z-index: 2;
+  fill: none;
+  stroke: rgba(9, 9, 9, 0.08);
+  stroke-width: 1;
   pointer-events: none;
 }
+.topo-lines .topo-crimson {
+  stroke: rgba(215, 25, 50, 0.19);
+  stroke-dasharray: 4 7;
+}
 
-/* Plane 2: Hand-painted Crimson Ensō Sun + soft watercolor solar halo */
+/* Plane 2: Hand-painted Crimson Ensō Sun + soft watercolor solar halo + classic bottom porcelain fade */
 .sun {
   width: min(28vw, 46svh);
   aspect-ratio: 1;
   top: 11.5%;
   left: 52.5%;
   z-index: 2;
+  opacity: 0.84;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
 .sun .sun-halo {
   position: absolute;
-  inset: -24%;
-  width: 148%;
-  height: 148%;
+  inset: -22%;
+  width: 144%;
+  height: 144%;
   max-width: none;
   object-fit: contain;
-  opacity: 0.85;
-  animation: haloSpin 44s linear infinite;
+  opacity: 0.52;
+  mask-image: radial-gradient(circle at 50% 48%, #000 28%, rgba(0, 0, 0, 0.55) 52%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 28%, rgba(0, 0, 0, 0.55) 52%, transparent 72%);
+  animation: haloSpin 48s linear infinite;
   z-index: 0;
 }
 .sun .sun-disc {
@@ -85,106 +90,92 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  animation: sunBreath 9s ease-in-out infinite;
+  mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.16) 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.16) 85%, transparent 100%);
+  animation: sunBreath 10s ease-in-out infinite;
   z-index: 1;
 }
 @keyframes haloSpin {
   from { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.03); }
+  50% { transform: rotate(180deg) scale(1.025); }
   to { transform: rotate(360deg) scale(1); }
 }
 @keyframes sunBreath {
   0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.96; }
-  50% { transform: scale(1.028) rotate(1.2deg); opacity: 1; }
+  50% { transform: scale(1.022) rotate(1deg); opacity: 1; }
 }
 
-/* Plane 3: Primary majestic Sumi-e mountain ridge (TRUE transparent RGBA — zero sun clipping!) */
+/* Plane 3: Primary majestic sumi-e mountain ridge (TRUE transparent RGBA — zero sun slice) */
 .range {
-  inset: -1% -4% -2%;
-  background: url(../art/mountains1862.webp) center bottom / 104% auto no-repeat;
-  opacity: 0.94;
+  inset: -1% -10% -3%;
+  background: url(../art/mountains1862.webp) center bottom / 110% auto no-repeat;
+  opacity: 0.92;
   z-index: 3;
   pointer-events: none;
 }
 
-/* Plane 4: Hand-painted Sumi-e vermilion Torii gate (nestled left misty valley) */
+/* Plane 4: Hand-painted vermilion Torii gate (grounded cleanly in left valley) */
 .torii-sumie {
-  width: min(17vw, 255px);
+  width: min(16.5vw, 245px);
   left: 11.5%;
+  bottom: 22.5%;
+  z-index: 4;
+  opacity: 0.92;
+  mix-blend-mode: multiply;
+  transform-origin: 50% 96%;
+  pointer-events: none;
+}
+
+/* Plane 4: Clean distant Five-Story Pagoda (right ridge, NO duplicate torii) */
+.pagoda {
+  width: min(17vw, 28svh);
+  right: 8.5%;
   bottom: 24.5%;
   z-index: 4;
-  opacity: 0.9;
+  opacity: 0.88;
   mix-blend-mode: multiply;
+  transform-origin: 50% 94%;
   pointer-events: none;
 }
 
-/* Plane 4: Distant Five-Story Pagoda (unobstructed on right ridge!) */
-.pagoda {
-  width: min(21vw, 35svh);
-  right: 3.5%;
-  bottom: 25.5%;
-  z-index: 4;
-  opacity: 0.78;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-/* Plane 5 & 9: Seamless drifting procedural FBM volumetric mist veils */
-.mist {
-  pointer-events: none;
-  background-repeat: repeat-x;
-  background-size: 960px 100%;
-}
-.mist-far {
-  inset: 42% -16% 12%;
-  background-image: url(../art/fog-veil.webp);
-  opacity: 0.72;
-  z-index: 5;
-  animation: mistDriftFar 46s linear infinite;
-}
-@keyframes mistDriftFar {
-  from { background-position: 0 50%; }
-  to { background-position: 960px 50%; }
-}
-
-/* Plane 6: Mid-ground misty Japanese cedar & pine forest ridges */
+/* Plane 5: Mid-ground misty Japanese cedar & pine forest valley */
 .forest-mid {
-  inset: 14% -4% 2%;
-  background: url(../art/forest-mid.webp) center bottom / 106% auto no-repeat;
-  opacity: 0.86;
-  z-index: 6;
+  inset: 14% -10% -3%;
+  background: url(../art/forest-mid.webp) center bottom / 112% auto no-repeat;
+  opacity: 0.84;
+  z-index: 5;
   pointer-events: none;
 }
 
-/* Verified Vertical Japanese Annotation — clear left misty margin below pine branch */
+/* Delicate vertical Japanese annotation tucked cleanly on left edge */
 .hero-jp {
-  top: 40%;
+  top: 22%;
   left: 1.9%;
-  z-index: 7;
+  z-index: 12;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
   color: var(--ink);
-  opacity: 0.78;
+  opacity: 0.72;
   pointer-events: none;
 }
 .hero-jp .jp-rule {
   width: 1px;
-  height: 44px;
+  height: 36px;
   background: var(--red);
   display: block;
 }
 .hero-jp .jp-vert {
-  font-size: clamp(11px, 0.95vw, 13px);
+  font-size: clamp(10.5px, 0.88vw, 12px);
 }
 
 /* Plane 7: Custom Shodo Dry-Brush Wordmark (JOSHUA / JOMON) */
 .wordmark-stage {
   top: 13.5%;
-  left: 4.5%;
-  width: 91%;
-  height: 42%;
+  left: 5%;
+  width: 90%;
+  height: 41%;
   z-index: 7;
   display: flex;
   align-items: center;
@@ -194,8 +185,8 @@
 }
 .word-mask {
   display: block;
-  width: 46.5%;
-  max-width: 680px;
+  width: 45.5%;
+  max-width: 665px;
   position: relative;
   will-change: transform, clip-path;
 }
@@ -203,25 +194,32 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 1px 0 rgba(245, 244, 240, 0.45));
+  filter: drop-shadow(0 1px 0 rgba(245, 244, 240, 0.42));
 }
 .word-joshua {
-  transform: translateY(-6%);
+  transform: translateY(-5%);
 }
 .word-jomon {
   transform: translateY(7%);
 }
 
-/* Plane 8: Composite animated wandering figure + WebGL crimson cloth scarf rig */
+/* Plane 8: Composite animated wandering figure + PADDED seam-free WebGL crimson scarf */
 .traveller {
-  width: min(44vw, 73svh);
+  width: min(44vw, 72svh);
   aspect-ratio: 1024 / 1536;
   max-width: none;
-  left: calc(50% - min(22vw, 36.5svh));
-  top: 40.5%;
+  left: calc(50% - min(22vw, 36svh));
+  top: 40%;
   transform-origin: 48% 62%;
   z-index: 8;
   pointer-events: none;
+}
+.traveller-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: robeBreathe 6.8s ease-in-out infinite;
+  transform-origin: 44% 76%;
 }
 .traveller-body {
   position: relative;
@@ -230,89 +228,111 @@
   height: 100%;
   display: block;
   object-fit: contain;
-  animation: robeBreathe 6.5s ease-in-out infinite;
-  transform-origin: 44% 75%;
 }
 @keyframes robeBreathe {
   0%, 100% { transform: scale(1) translateY(0%); }
-  50% { transform: scale(1.008) translateY(-0.4%); }
+  50% { transform: scale(1.006) translateY(-0.3%); }
 }
 .scarf-rig {
   position: absolute;
   z-index: 1;
-  /* Exact tucked-root coordinates from tools/split_traveller_scarf.py -> traveller-rig.json */
+  /* Exact collar-tucked coordinates from traveller-rig.json */
   left: 31.934%;
   top: 11.263%;
   width: 68.066%;
   height: 21.81%;
   pointer-events: none;
 }
-.scarf-fallback,
-.scarf-canvas {
+.scarf-fallback {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
+/* Vertically & right-padded canvas so travelling silk waves NEVER clip flat at box border! */
 .scarf-canvas {
+  position: absolute;
+  inset: -38% -6% -38% 0;
+  width: 106%;
+  height: 176%;
+  display: block;
   opacity: 0;
 }
 
-/* Plane 9: Near drifting volumetric fog veil across lower cloak */
+/* Plane 9: Soft warm porcelain vapor blending the lower cloak & valley seamlessly into the caption */
+.mist {
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 1024px 100%;
+}
 .mist-near {
-  inset: 60% -18% -4%;
+  inset: 64% -18% -4%;
   background-image: url(../art/fog-veil.webp);
-  opacity: 0.78;
+  opacity: 0.46;
   z-index: 9;
-  animation: mistDriftNear 34s linear infinite;
+  animation: mistDriftNear 46s linear infinite;
 }
 @keyframes mistDriftNear {
-  from { background-position: 960px 50%; }
+  from { background-position: 1024px 50%; }
   to { background-position: 0 50%; }
 }
 
-/* Plane 10: Delicate left black ink pine branch framing (raised slightly clear of JOSHUA) */
-.pine-left {
-  width: min(24vw, 370px);
-  top: calc(var(--bar) - 10px);
-  left: -3.4vw;
-  transform-origin: 0% 0%;
-  opacity: 0.86;
+/* Plane 10: Delicate left sumi-e pine branch (nested wrapper separates parallax from sway) */
+.pine-wrap {
+  position: absolute;
+  width: min(23vw, 350px);
+  top: calc(var(--bar) - 6px);
+  left: -3.2vw;
   z-index: 10;
+  transform-origin: 0% 0%;
   pointer-events: none;
-  animation: branchSwayL 7.6s ease-in-out infinite;
+}
+.pine-left {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.86;
+  transform-origin: 0% 0%;
+  animation: branchSwayL 7.8s ease-in-out infinite;
 }
 @keyframes branchSwayL {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(1.1deg); }
 }
 
-/* Plane 11: Vibrant right crimson maple branch framing */
-.maple {
+/* Plane 11: Exact committed deep-red crimson maple branch (nested wrapper separates parallax from sway) */
+.maple-wrap {
+  position: absolute;
   width: min(31vw, 480px);
   top: calc(var(--bar) - 6px);
-  right: -2.8vw;
+  right: -2.6vw;
+  z-index: 11;
   transform-origin: 100% 0;
   pointer-events: none;
-  z-index: 11;
-  animation: branchSwayR 6.8s ease-in-out infinite;
+}
+.maple {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 100% 0;
+  animation: branchSwayR 6.9s ease-in-out infinite;
 }
 @keyframes branchSwayR {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-1.35deg); }
+  50% { transform: rotate(-1.3deg); }
 }
 
-/* Plane 12: Foreground susuki pampas grass & dark ink cliff rock edges */
+/* Plane 12: Restrained foreground susuki pampas grass & ink rock corners */
 .fg-susuki {
-  inset: 28% -2% -2%;
-  background: url(../art/fg-susuki.webp) center bottom / 104% auto no-repeat;
-  opacity: 0.84;
+  inset: 28% -10% -4%;
+  background: url(../art/fg-susuki.webp) center bottom / 110% auto no-repeat;
+  opacity: 0.82;
   z-index: 12;
   pointer-events: none;
 }
 
-/* Canvas 2D momiji leaves, flapping distant ink birds & particles */
+/* Canvas 2D serene ink birds, faint porcelain vapor & gentle ambient maple petals */
 .atmosphere-canvas {
   position: absolute;
   inset: 0;
@@ -331,9 +351,9 @@
 }
 .fx-corner {
   position: absolute;
-  width: 16px;
-  height: 16px;
-  border-color: rgba(9, 9, 9, 0.24);
+  width: 15px;
+  height: 15px;
+  border-color: rgba(9, 9, 9, 0.2);
   border-style: solid;
   border-width: 0;
 }
@@ -342,16 +362,17 @@
 .fx-corner.bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
 .fx-corner.br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
-/* Crimson ink thread connecting Prologue → Selected Works */
+/* Signature crimson horizon ink thread connecting Prologue → About */
 .thread {
   width: 100%;
-  height: 36%;
-  bottom: 2%;
+  height: 30%;
+  bottom: 1%;
   left: 0;
   fill: none;
   stroke: var(--red);
-  stroke-width: 1.5;
+  stroke-width: 1.35;
   stroke-dasharray: 1;
+  opacity: 0.62;
   pointer-events: none;
   z-index: 10;
 }
@@ -367,11 +388,11 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  padding: 36px var(--pad) 28px;
+  padding: 32px var(--pad) 24px;
   background: linear-gradient(
     180deg,
     rgba(245, 244, 240, 0) 0%,
-    rgba(245, 244, 240, 0.82) 48%,
+    rgba(245, 244, 240, 0.84) 44%,
     rgba(245, 244, 240, 0.97) 100%
   );
   pointer-events: none;
@@ -385,6 +406,29 @@
   align-items: flex-end;
   gap: 8px;
 }
+.hero-social-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #363532;
+}
+.hero-social-row a {
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(9, 9, 9, 0.25);
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.hero-social-row a:hover {
+  color: var(--red-deep);
+  border-bottom-color: var(--red);
+  text-decoration: none;
+}
 .scroll-cue {
   font: 500 10px/1 var(--mono);
   letter-spacing: 0.14em;
@@ -392,7 +436,7 @@
   color: #4a4a46;
 }
 .intro .meta {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .role-main {
   font-size: clamp(18px, 1.55vw, 25px);
@@ -414,7 +458,7 @@
   padding: 10px 20px;
   background: var(--ink);
   color: var(--paper);
-  font: 500 13px/1 var(--mono);
+  font: 500 12.5px/1 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
@@ -458,39 +502,6 @@ html.intro-playing .intro-skip {
   align-items: center;
 }
 
-/* Seamless full-resolution sumi-e ink horizon wipe (crossfaded 12-frame sheet canvas + solid base) */
-.ink {
-  position: absolute;
-  inset: 0;
-  z-index: 16;
-  pointer-events: none;
-  opacity: 0;
-  will-change: opacity;
-}
-.ink-wipe-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-/* Restrained topographic elevation contours subtly echoing mountain ridges */
-.topo-lines {
-  position: absolute;
-  inset: 14% -4% 12%;
-  width: 108%;
-  height: 74%;
-  z-index: 2;
-  fill: none;
-  stroke: rgba(9, 9, 9, 0.11);
-  stroke-width: 1;
-  pointer-events: none;
-}
-.topo-lines .topo-crimson {
-  stroke: rgba(215, 25, 50, 0.24);
-  stroke-dasharray: 4 7;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .thread {
     animation: draw 1.2s ease-out;
@@ -502,11 +513,6 @@ html.intro-playing .intro-skip {
 
 /* Portrait Tablet / Phone Independent Art Direction */
 @media (max-aspect-ratio: 1/1) {
-  .clouds-far {
-    top: 8%;
-    height: 28%;
-    opacity: 0.62;
-  }
   .peaks-far,
   .range,
   .forest-mid {
@@ -515,54 +521,56 @@ html.intro-playing .intro-skip {
   }
   .peaks-far {
     inset: 28% -8% 12%;
-    opacity: 0.72;
+    opacity: 0.68;
   }
   .range {
-    inset: 24% -6% 12%;
-    background-size: 215% auto;
+    inset: 25% -8% 12%;
+    background-size: 210% auto;
     background-position: 50% bottom;
     opacity: 0.92;
   }
   .forest-mid {
-    inset: 30% -6% 10%;
-    background-size: 210% auto;
+    inset: 31% -8% 10%;
+    background-size: 205% auto;
     background-position: 48% bottom;
-    opacity: 0.88;
+    opacity: 0.86;
   }
   .fg-susuki {
-    background-size: 168% auto;
+    background-size: 162% auto;
     background-position: 50% bottom;
   }
   .sun {
     width: 44vw;
     left: 46%;
-    top: 22.5%;
+    top: 21.5%;
   }
   .torii-sumie {
     width: 26vw;
-    left: 2%;
+    left: 3%;
     bottom: 24%;
     opacity: 0.92;
   }
   .pagoda {
-    width: 28vw;
-    right: -1%;
-    bottom: 26%;
-    opacity: 0.74;
+    width: 24vw;
+    right: 3%;
+    bottom: 27%;
+    opacity: 0.86;
   }
-  .pine-left {
-    width: 34vw;
+  .pine-wrap {
+    width: 30vw;
     left: -5vw;
-    opacity: 0.68;
+    top: calc(var(--bar) - 4px);
+    opacity: 0.72;
   }
-  .maple {
-    width: 46vw;
-    right: -10vw;
+  .maple-wrap {
+    width: 44vw;
+    right: -8vw;
+    top: calc(var(--bar) - 4px);
   }
   .hero-jp {
-    top: 25%;
+    top: 24%;
     left: auto;
-    right: 5vw;
+    right: 4vw;
   }
   .wordmark-stage {
     top: 12%;
@@ -571,7 +579,7 @@ html.intro-playing .intro-skip {
     height: auto;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.5vw;
+    gap: 1.4vw;
   }
   .word-mask {
     width: 78%;
@@ -585,8 +593,8 @@ html.intro-playing .intro-skip {
   }
   .traveller {
     top: 41.5%;
-    width: 90vw;
-    left: 19%;
+    width: 82vw;
+    left: 9%;
   }
   .hero-caption {
     flex-direction: column;
@@ -620,35 +628,44 @@ html.intro-playing .intro-skip {
 
 @media (max-width: 760px) {
   .cinematic .opening {
-    height: 162svh;
+    height: 126svh;
   }
   .word-mask {
-    width: 82%;
+    width: 80%;
   }
   .range {
     inset: 34% -12% 16%;
-    background-size: 255% auto;
-    background-position: 42% bottom;
+    background-size: 245% auto;
+    background-position: 44% bottom;
   }
   .forest-mid {
     inset: 38% -10% 15%;
-    background-size: 250% auto;
-    background-position: 40% bottom;
+    background-size: 240% auto;
+    background-position: 42% bottom;
   }
   .torii-sumie {
-    width: 28vw;
-    left: 3%;
-    bottom: 24.5%;
+    width: 26vw;
+    left: 2.5%;
+    bottom: 29%;
   }
   .pagoda {
-    width: 26vw;
-    right: 1%;
-    bottom: 26.5%;
+    width: 25vw;
+    right: 2%;
+    bottom: 31%;
+  }
+  .pine-wrap {
+    width: 28vw;
+    left: -6vw;
+    opacity: 0.55;
+  }
+  .maple-wrap {
+    width: 46vw;
+    right: -9vw;
   }
   .traveller {
-    width: 94vw;
-    left: 22%;
-    top: 43%;
+    width: 80vw;
+    left: 8%;
+    top: 41%;
   }
   .role-sub {
     max-width: 30ch;
@@ -659,26 +676,31 @@ html.intro-playing .intro-skip {
   .range {
     background-image: url(../art/mountains640.webp);
     inset: 38% -14% 18%;
-    background-size: 265% auto;
+    background-size: 255% auto;
   }
   .forest-mid {
     inset: 42% -12% 17%;
-    background-size: 265% auto;
+    background-size: 255% auto;
   }
   .torii-sumie {
-    width: 29vw;
+    width: 27vw;
     left: 2%;
-    bottom: 24%;
+    bottom: 26%;
+  }
+  .pagoda {
+    width: 24vw;
+    right: 2%;
+    bottom: 28%;
   }
   .wordmark-stage {
     top: 11.5%;
   }
   .sun {
-    width: 48vw;
-    top: 22%;
+    width: 47vw;
+    top: 21%;
     left: 44%;
   }
-  .pine-left {
+  .pine-wrap {
     display: none;
   }
   .hero-jp {
@@ -720,18 +742,16 @@ html.intro-playing .intro-skip {
 
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 1.35/1) {
   .traveller {
-    width: 54vw;
-    left: 23%;
+    width: 52vw;
+    left: 24%;
     top: 40%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clouds-far,
   .sun .sun-halo,
   .sun .sun-disc,
-  .traveller-body,
-  .mist-far,
+  .traveller-inner,
   .mist-near,
   .pine-left,
   .maple {

@@ -1,5 +1,24 @@
 # Changelog
 
+## v7 — Classic Hero Restoration, Padded WebGL Scarf, Hero→About Bridge & Kinetic Typography VFX
+
+### Fixed
+- **Horizontal valley seam line**: Removed experimental `valley-ridge-mid` and `cedar-wing` overlays and dark `mist-far` band; restored pure transparent `fog-veil.webp` (`1024×320` warm porcelain, zero alpha edges).
+- **WebGL scarf clipping & collar sync**: Expanded `.scarf-canvas` with padded clip-space mapping (`inset: -38% -6% -38% 0`) inside `site/js/scarf.js` so travelling waves never clip flat at top/bottom borders, and nested `.scarf-rig` + `.traveller-body` inside `.traveller-inner` so subtle robe breathing never shifts the scarf seam.
+- **Exact classical maple & crimson sun bottom fade**: Restored deep-red botanical `maple1000.webp` / `maple640.webp` from `4331477`, added soft bottom porcelain `mask-image` fade on `.sun-disc` and radial feather mask on `.sun-halo` (zero outer square edge).
+- **Chapter HUD & Contact alignment**: Aligned HUD numbers (`01 About / Skills`, `02 Projects`, `03 Experience`, `04 Certificates`, `05 Contact`), moved badge bottom-right so it never covers left-aligned headings/cards, and placed `.contact-avail` cleanly on its own row.
+- **Mobile 320px–768px hero UI**: Added stronger porcelain gradient contrast behind `00 · 序章 · KERALA, INDIA`, kept `GITHUB ↗` / `LINKEDIN ↗` on one crisp line, hid redundant scroll cue under `380px`, and ensured full scarf visibility on phones.
+
+### Added
+- **Clean distant pagoda (`site/art/pagoda-clean.webp`)**: Generated and un-premultiplied RGBA sumi-e 5-story pagoda without duplicate mini-torii or obstructing foreground trees.
+- **Sculpted Hero→About sumi-e bridge**: Rising porcelain horizon wave with scroll-drawn crimson hairline thread seamlessly connecting Prologue into About.
+- **Refined kinetic motion graphics & text VFX**: Smooth baseline clip-path reveal on hero headline, kinetic letter-spacing settle on `.brush-heading`, directional reveals on project leads & snapshots, scroll-drawn crimson progress hairlines under `.exp-item`, scrubbed inner parallax on About portrait, and GPU shimmer sheen sweeps on primary CTAs (all transform/opacity/clip-path only, reduced-motion safe).
+- **Deployment optimization (`site/.vercelignore`)**: Excludes unused draft intro videos (`*.mp4`, `*.webm`) from static Vercel deployment uploads.
+
+### Changed
+- Streamlined `site/js/atmosphere.js`: Removed scrolling-time particle barrage; kept serene distant ink birds, ultra-light porcelain vapor, and slow ambient maple petals.
+- Updated `site/js/motion.js`: Replaced slow blurred letterbox intro with crisp 0.85s silk camera settle + smooth 10-plane fluid-head mouse panning and reversible scroll dolly.
+
 ## v6 — Multi-Layer Seamless Art Integration, Scroll Choreography & Synchronized Audio
 
 ### Fixed

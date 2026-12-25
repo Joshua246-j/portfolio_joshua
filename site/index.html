@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       name="description"
-      content="Joshua Jomon — Full-stack &amp; AI developer (BCA, CGPA 8.27) from Kerala. Python full-stack intern at NeST Cyber Campus. Explore StockAI Terminal (RAG/FAISS/Ollama), FabricVision AI, skills &amp; 18 verified certificates."
+      content="Joshua Jomon — Python Full-Stack Developer &amp; Applied AI builder (BCA, CGPA 8.27) from Kerala, India. NeST Cyber Campus intern. StockAI Terminal (FastAPI/FAISS/Ollama), FabricVision AI, microservices &amp; 18 verified credentials."
     />
     <meta name="author" content="Joshua Jomon" />
     <meta name="robots" content="index,follow" />
@@ -30,17 +30,17 @@
       content="Python · FastAPI · React · FAISS/Ollama RAG · 18 verified certificates. NeST Cyber Campus intern from Kerala, India."
     />
     <meta name="twitter:image" content="https://joshua-jomon-portfolio.vercel.app/media/og-cover.jpg" />
-    <title>Joshua Jomon — Full-Stack &amp; AI Developer | Python · FastAPI · React</title>
+    <title>Joshua Jomon — Python Full-Stack Developer &amp; Applied AI</title>
     <link rel="icon" type="image/svg+xml" href="art/mark.svg" />
     <link rel="preload" href="art/anton.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="preload" href="art/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="art/word-joshua.webp" as="image" />
     <link rel="preload" href="art/word-jomon.webp" as="image" />
     <link rel="preload" href="art/crimson-sun.webp" as="image" />
-    <link rel="preload" href="art/torii-sumie.webp" as="image" />
     <link rel="preload" href="art/traveller-body.webp" as="image" />
     <link rel="preload" href="art/traveller-scarf.webp" as="image" />
-    <link rel="preload" href="art/ink.webp" as="image" />
+    <link rel="preload" href="art/pagoda-clean.webp" as="image" />
+    <link rel="preload" href="art/maple1000.webp" as="image" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/landscape.css" />
     <link rel="stylesheet" href="css/exhibition.css" />
@@ -53,7 +53,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Joshua Jomon",
-        "jobTitle": "Full-Stack & AI Developer",
+        "jobTitle": "Python Full-Stack Developer",
+        "url": "https://joshua-jomon-portfolio.vercel.app/",
         "description": "BCA student and Python full-stack developer focusing on FastAPI, React, computer vision, and document RAG systems.",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
@@ -76,15 +77,9 @@
     <script defer src="js/calligraphy.js"></script>
     <script defer src="js/motion.js"></script>
     <script defer src="js/chapters.js"></script>
-    <script defer src="js/ink-splash.js"></script>
   </head>
   <body id="top">
     <a class="skip" href="#about">Skip to about</a>
-
-    <!-- Subtle ambient ink & crimson dust continuing gently across sections -->
-    <canvas class="ambient-canvas" id="ambient-atmosphere" aria-hidden="true"></canvas>
-    <!-- Live sumi-e ink splash blooms triggered on section transitions -->
-    <canvas class="ink-splash-canvas" id="ink-splash-canvas" aria-hidden="true"></canvas>
 
     <!-- Scroll-linked cinematic reading thread -->
     <div class="scroll-progress" aria-hidden="true"><i id="progress-fill"></i></div>
@@ -101,6 +96,7 @@
       <a class="logo" href="#top" aria-label="JJ. Joshua Jomon home">JJ<span>.</span></a>
       <nav id="links" aria-label="Primary navigation">
         <a href="#about" data-nav="about">About</a>
+        <a href="#skills" data-nav="skills">Skills</a>
         <a href="#projects" data-nav="projects">Projects</a>
         <a href="#experience" data-nav="experience">Experience</a>
         <a href="#certifications" data-nav="certifications">Certificates</a>
@@ -125,9 +121,6 @@
           </div>
 
           <div class="cam-rig" data-depth-rig="hero">
-            <!-- Plane 0: Seamless drifting upper-sky sumi-e cloud wisps -->
-            <div class="clouds-far" aria-hidden="true"></div>
-
             <!-- Plane 1: Ultra-distant silver-grey sumi-e mountain silhouettes -->
             <div class="peaks-far" aria-hidden="true"></div>
 
@@ -147,7 +140,7 @@
             <!-- Plane 3: Primary majestic sumi-e mountain range -->
             <div class="range" aria-hidden="true"></div>
 
-            <!-- Plane 4: Hand-painted sumi-e vermilion Torii gate (left valley) -->
+            <!-- Plane 4: Hand-painted sumi-e vermilion Torii gate (grounded on left ridge) -->
             <img
               class="torii-sumie"
               src="art/torii-sumie.webp"
@@ -157,20 +150,17 @@
               aria-hidden="true"
             />
 
-            <!-- Plane 4: Distant sumi-e five-story pagoda (right ridge, unobstructed) -->
+            <!-- Plane 4: Clean distant sumi-e five-story pagoda (right ridge, no duplicate torii) -->
             <img
               class="pagoda"
-              src="art/pagoda.webp"
-              width="642"
-              height="598"
+              src="art/pagoda-clean.webp"
+              width="767"
+              height="723"
               alt=""
               aria-hidden="true"
             />
 
-            <!-- Plane 5: Procedural FBM drifting volumetric valley mist -->
-            <div class="mist mist-far" aria-hidden="true"></div>
-
-            <!-- Plane 6: Mid-ground misty Japanese cedar & pine forest valley -->
+            <!-- Plane 5: Mid-ground misty Japanese cedar & pine foothills grounding landmarks -->
             <div class="forest-mid" aria-hidden="true"></div>
 
             <div class="jp-note hero-jp" aria-hidden="true">
@@ -202,62 +192,67 @@
               </span>
             </h1>
 
-            <!-- Plane 8: Composite animated wandering figure + seam-free tucked WebGL crimson scarf -->
+            <!-- Plane 8: Composite animated wandering figure + PADDED seam-free WebGL crimson scarf -->
             <div class="traveller" aria-hidden="true">
-              <div class="scarf-rig">
+              <div class="traveller-inner">
+                <div class="scarf-rig">
+                  <img
+                    id="scarf-fallback"
+                    class="scarf-fallback"
+                    src="art/traveller-scarf.webp"
+                    width="697"
+                    height="335"
+                    alt=""
+                  />
+                  <canvas
+                    id="scarf-canvas"
+                    class="scarf-canvas"
+                    data-src="art/traveller-scarf.webp"
+                    data-pin-u="0.0875"
+                    data-pin-v="0.3898"
+                    width="697"
+                    height="335"
+                  ></canvas>
+                </div>
                 <img
-                  id="scarf-fallback"
-                  class="scarf-fallback"
-                  src="art/traveller-scarf.webp"
-                  width="697"
-                  height="335"
+                  class="traveller-body"
+                  src="art/traveller-body.webp"
+                  width="1024"
+                  height="1536"
                   alt=""
+                  fetchpriority="high"
                 />
-                <canvas
-                  id="scarf-canvas"
-                  class="scarf-canvas"
-                  data-src="art/traveller-scarf.webp"
-                  data-pin-u="0.0875"
-                  data-pin-v="0.3898"
-                  width="697"
-                  height="335"
-                ></canvas>
               </div>
+            </div>
+
+            <!-- Plane 9: Whisper-light low porcelain morning mist hugging only the lower horizon -->
+            <div class="mist mist-near" aria-hidden="true"></div>
+
+            <!-- Plane 10: Delicate left sumi-e pine branch (nested wrapper: parallax vs gentle breeze) -->
+            <div class="pine-wrap" aria-hidden="true">
               <img
-                class="traveller-body"
-                src="art/traveller-body.webp"
-                width="1024"
-                height="1536"
+                class="pine-left"
+                src="art/pine-branch-left.webp"
+                width="515"
+                height="306"
                 alt=""
-                fetchpriority="high"
               />
             </div>
 
-            <!-- Plane 9: Near drifting volumetric fog veil -->
-            <div class="mist mist-near" aria-hidden="true"></div>
+            <!-- Plane 11: Graceful right crimson maple branch (nested wrapper: parallax vs gentle breeze) -->
+            <div class="maple-wrap" aria-hidden="true">
+              <img
+                class="maple"
+                src="art/maple1000.webp"
+                srcset="art/maple640.webp 640w, art/maple1000.webp 1000w"
+                sizes="(max-width:760px) 48vw, 31vw"
+                width="1000"
+                height="500"
+                alt=""
+              />
+            </div>
 
-            <!-- Plane 10: Delicate left ink pine branch framing -->
-            <img
-              class="pine-left"
-              src="art/pine-branch-left.webp"
-              width="515"
-              height="306"
-              alt=""
-              aria-hidden="true"
-            />
-
-            <!-- Plane 11: Vibrant right crimson maple branch framing -->
-            <img
-              class="maple"
-              src="art/maple1000.webp"
-              srcset="art/maple640.webp 640w, art/maple1000.webp 1000w"
-              sizes="(max-width:760px) 52vw, 34vw"
-              width="1774"
-              height="887"
-              alt=""
-            />
-
-            <!-- Plane 12: Foreground susuki pampas grass & dark ink cliff framing -->
+            <!-- Plane 12: Restrained foreground susuki pampas grass & dark ink cliff rock corners -->
             <div class="fg-susuki" aria-hidden="true"></div>
 
             <button class="seal-btn seal" id="replay-seal" type="button" title="Replay calligraphy stroke" aria-label="Replay Joshua Jomon calligraphy animation">
@@ -285,8 +280,8 @@
           <div class="hero-caption">
             <div class="intro">
               <p class="meta">00 · <span lang="ja">序章</span> · Kerala, India</p>
-              <p class="role-main">Full-stack &amp; AI development</p>
-              <p class="role-sub">BCA student · Computer vision &amp; document intelligence</p>
+              <p class="role-main">Python Full-Stack Developer</p>
+              <p class="role-sub">BCA student (CGPA 8.27) · FastAPI, React, computer vision &amp; document intelligence</p>
             </div>
             <div class="hero-ctas">
               <div class="hero-ctas-row">
@@ -295,18 +290,27 @@
                   <span aria-hidden="true">↓</span>
                 </a>
                 <a class="view" href="#projects">
-                  <span class="view-label">Explore work</span>
+                  <span class="view-label">Explore projects</span>
                   <span class="view-arrow" aria-hidden="true">↓</span>
                 </a>
               </div>
-              <span class="mobile-scroll-cue" aria-hidden="true">Scroll for About &amp; Skills ↓</span>
+              <div class="hero-social-row" aria-label="External profiles">
+                <a href="https://github.com/Joshua246-j">GitHub ↗</a>
+                <a href="https://linkedin.com/in/joshua-jomon">LinkedIn ↗</a>
+                <span class="mobile-scroll-cue" aria-hidden="true">Scroll for About &amp; Skills ↓</span>
+              </div>
             </div>
           </div>
 
           <div class="ink-horizon-wash" id="hero-wash" aria-hidden="true"></div>
-          <canvas class="hero-ink-wipe" id="hero-ink-wipe" aria-hidden="true"></canvas>
-          <div class="cinema-bar top" aria-hidden="true"></div>
-          <div class="cinema-bar bottom" aria-hidden="true"></div>
+          <!-- Award-winning sculpted sumi-e horizon aperture bridging Hero → About -->
+          <div class="hero-about-bridge" id="hero-about-bridge" aria-hidden="true">
+            <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+              <path class="hab-paper" d="M0,126 C180,58 340,148 560,86 C780,26 980,136 1210,74 C1330,42 1395,72 1440,56 L1440,160 L0,160 Z" />
+              <path class="hab-mist" d="M0,108 C220,38 410,130 640,68 C870,12 1080,118 1300,56 C1370,36 1410,54 1440,42" />
+              <path class="hab-thread" pathLength="1" d="M0,126 C180,58 340,148 560,86 C780,26 980,136 1210,74 C1330,42 1395,72 1440,56" />
+            </svg>
+          </div>
         </div>
       </section>
 
@@ -555,20 +559,12 @@
         </div>
       </section>
 
-      <!-- Sumi-e Ink Splash Transition: Warm Paper → Dark Gallery -->
-      <div class="ink-bridge to-dark" aria-hidden="true" data-splash-tone="ink">
+      <!-- Clean Sculpted Sumi-e Horizon Transition: Warm Paper → Dark Gallery -->
+      <div class="ink-bridge to-dark" aria-hidden="true">
         <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
           <path class="bridge-fill" d="M0,48 C110,18 220,66 360,34 C490,6 640,58 790,28 C940,4 1090,62 1240,32 C1330,14 1395,38 1440,26 L1440,84 L0,84 Z" />
-          <path class="bridge-edge" d="M0,48 C110,18 220,66 360,34 C490,6 640,58 790,28 C940,4 1090,62 1240,32 C1330,14 1395,38 1440,26" />
           <path class="bridge-thread" pathLength="1" d="M0,48 C110,18 220,66 360,34 C490,6 640,58 790,28 C940,4 1090,62 1240,32 C1330,14 1395,38 1440,26" />
         </svg>
-        <span class="bridge-drop" style="left:12%;top:26%;--s:8px"></span>
-        <span class="bridge-drop" style="left:14%;top:16%;--s:4px"></span>
-        <span class="bridge-drop is-red" style="left:34%;top:22%;--s:7px"></span>
-        <span class="bridge-drop" style="left:50%;top:18%;--s:9px"></span>
-        <span class="bridge-drop" style="left:52%;top:30%;--s:4px"></span>
-        <span class="bridge-drop is-red" style="left:70%;top:24%;--s:6px"></span>
-        <span class="bridge-drop" style="left:89%;top:18%;--s:8px"></span>
       </div>
 
       <!-- 02 — SELECTED WORKS / 作品 -->
@@ -724,22 +720,66 @@
               </p>
               <a href="media/stock.webp">Open full demo screenshot ↗</a>
             </details>
-            <a class="ext-link" href="https://github.com/Joshua246-j/MICRO_PROJECT_S5">View demo source ↗</a>
+            <div class="proj-links-row">
+              <a class="ext-link" href="https://github.com/Joshua246-j/MICRO_PROJECT_S5">View demo source ↗</a>
+              <a class="ext-link ext-link-muted" href="https://github.com/Joshua246-j/MyStock">Full MyStock AI repo ↗</a>
+            </div>
           </div>
         </article>
+
+        <!-- Verified Additional Engineering Repositories -->
+        <div class="more-work" aria-labelledby="more-work-title">
+          <div class="more-work-head">
+            <p class="meta">More on GitHub · Verified builds &amp; prototypes</p>
+            <h3 id="more-work-title">Additional Engineering Work</h3>
+          </div>
+          <div class="more-work-grid">
+            <a class="mw-card" href="https://github.com/Joshua246-j/MyStock">
+              <div class="mw-top">
+                <span class="mw-cat">Applied AI · Full Engine</span>
+                <span class="mw-status">Source Repo</span>
+              </div>
+              <h4>MyStock AI Engine</h4>
+              <p>Full local-first market research terminal combining Ollama LLM inference, hybrid FAISS/FTS5 retrieval, scikit-learn ensembles, and FastAPI.</p>
+              <span class="mw-stack">Python · FastAPI · Ollama · SQLite FTS5</span>
+            </a>
+            <a class="mw-card" href="https://github.com/Joshua246-j/TimeTable-Builder">
+              <div class="mw-top">
+                <span class="mw-cat">Backend · Cloud Architecture</span>
+                <span class="mw-status">Microservices</span>
+              </div>
+              <h4>IIS Platform</h4>
+              <p>Containerized FastAPI microservices (<code>iam</code>, <code>campus</code>, <code>commerce</code>, <code>observability</code>) structured for Docker, AWS ECS Fargate, API Gateway &amp; Aurora PostgreSQL.</p>
+              <span class="mw-stack">FastAPI · Docker · AWS ECS · PostgreSQL</span>
+            </a>
+            <a class="mw-card" href="https://github.com/Joshua246-j/pixel-synth">
+              <div class="mw-top">
+                <span class="mw-cat">Interactive Audio · Web</span>
+                <span class="mw-status">MVP Phase 1–2</span>
+              </div>
+              <h4>Pixel Synth</h4>
+              <p>Browser software synthesizer built with Tone.js and Zustand: dual oscillators, sub/noise, ADSR envelopes, multimode filters &amp; 10 factory patches.</p>
+              <span class="mw-stack">TypeScript · Tone.js · Zustand</span>
+            </a>
+            <a class="mw-card" href="https://github.com/Joshua246-j/fantasygame">
+              <div class="mw-top">
+                <span class="mw-cat">3D Game Dev · Baseline</span>
+                <span class="mw-status">Prototype</span>
+              </div>
+              <h4>Lumenwood</h4>
+              <p>Playable Godot 4.7.2 third-person dark-fantasy baseline featuring river crossings, quest states, and staged migration documentation.</p>
+              <span class="mw-stack">Godot 4.7.2 · GDScript</span>
+            </a>
+          </div>
+        </div>
       </section>
 
-      <!-- Sumi-e Ink Splash Transition: Dark Gallery → Warm Paper -->
-      <div class="ink-bridge to-warm" aria-hidden="true" data-splash-tone="paper">
+      <!-- Clean Sculpted Sumi-e Horizon Transition: Dark Gallery → Warm Paper -->
+      <div class="ink-bridge to-warm" aria-hidden="true">
         <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
           <path class="bridge-fill" d="M0,34 C160,64 330,12 520,44 C700,72 890,10 1090,42 C1250,66 1360,18 1440,36 L1440,84 L0,84 Z" />
-          <path class="bridge-edge" d="M0,34 C160,64 330,12 520,44 C700,72 890,10 1090,42 C1250,66 1360,18 1440,36" />
           <path class="bridge-thread" pathLength="1" d="M0,34 C160,64 330,12 520,44 C700,72 890,10 1090,42 C1250,66 1360,18 1440,36" />
         </svg>
-        <span class="bridge-drop" style="left:19%;top:22%;--s:8px"></span>
-        <span class="bridge-drop is-red" style="left:44%;top:18%;--s:7px"></span>
-        <span class="bridge-drop" style="left:62%;top:24%;--s:9px"></span>
-        <span class="bridge-drop" style="left:82%;top:20%;--s:6px"></span>
       </div>
 
       <!-- 03 — EXPERIENCE & LEADERSHIP / 経歴 -->
@@ -813,18 +853,12 @@
         </ol>
       </section>
 
-      <!-- Sumi-e Ink Splash Transition: Warm Paper → Dark Archive -->
-      <div class="ink-bridge from-warm-to-dark" aria-hidden="true" data-splash-tone="ink">
+      <!-- Clean Sculpted Sumi-e Horizon Transition: Warm Paper → Dark Archive -->
+      <div class="ink-bridge from-warm-to-dark" aria-hidden="true">
         <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
           <path class="bridge-fill" d="M0,46 C190,12 380,64 610,30 C830,4 1030,62 1260,28 C1355,14 1408,34 1440,24 L1440,84 L0,84 Z" />
-          <path class="bridge-edge" d="M0,46 C190,12 380,64 610,30 C830,4 1030,62 1260,28 C1355,14 1408,34 1440,24" />
           <path class="bridge-thread" pathLength="1" d="M0,46 C190,12 380,64 610,30 C830,4 1030,62 1260,28 C1355,14 1408,34 1440,24" />
         </svg>
-        <span class="bridge-drop" style="left:15%;top:22%;--s:8px"></span>
-        <span class="bridge-drop is-red" style="left:39%;top:17%;--s:7px"></span>
-        <span class="bridge-drop" style="left:59%;top:21%;--s:9px"></span>
-        <span class="bridge-drop is-red" style="left:79%;top:24%;--s:6px"></span>
-        <span class="bridge-drop" style="left:92%;top:17%;--s:7px"></span>
       </div>
 
       <!-- 04 — CERTIFICATIONS / 資格・修了証 (ALL 17 real scans + 1 archival record) -->
@@ -841,11 +875,17 @@
           <p class="swipe-hint" aria-hidden="true">← Swipe or drag exhibition →</p>
         </div>
 
-        <div class="cert-filters" role="tablist" aria-label="Filter certificates by category">
-          <button type="button" role="tab" aria-selected="true" data-cert-filter="all">All <span>18</span></button>
-          <button type="button" role="tab" aria-selected="false" data-cert-filter="cloud">Cloud &amp; AWS <span>6</span></button>
-          <button type="button" role="tab" aria-selected="false" data-cert-filter="dev">Dev &amp; Core CS <span>7</span></button>
-          <button type="button" role="tab" aria-selected="false" data-cert-filter="lead">Events &amp; Leadership <span>5</span></button>
+        <div class="cert-controls-row">
+          <div class="cert-filters" role="tablist" aria-label="Filter certificates by category">
+            <button type="button" role="tab" aria-selected="true" data-cert-filter="all">All <span>18</span></button>
+            <button type="button" role="tab" aria-selected="false" data-cert-filter="cloud">Cloud &amp; AWS <span>6</span></button>
+            <button type="button" role="tab" aria-selected="false" data-cert-filter="dev">Dev &amp; Core CS <span>7</span></button>
+            <button type="button" role="tab" aria-selected="false" data-cert-filter="lead">Events &amp; Leadership <span>5</span></button>
+          </div>
+          <div class="cert-view-toggle" role="group" aria-label="Certificate layout mode">
+            <button type="button" data-cert-view="rail" aria-pressed="true">Gallery</button>
+            <button type="button" data-cert-view="grid" aria-pressed="false">Grid</button>
+          </div>
         </div>
 
         <div class="archive-line" aria-hidden="true"></div>
@@ -987,16 +1027,12 @@
           <p class="viewer-note"></p>
         </dialog>
       </section>
-      <!-- Sumi-e Ink Splash Transition: Dark Archive → Warm Paper Contact Horizon -->
-      <div class="ink-bridge to-paper" aria-hidden="true" data-splash-tone="paper">
+      <!-- Clean Sculpted Sumi-e Horizon Transition: Dark Archive → Warm Paper Contact Horizon -->
+      <div class="ink-bridge to-paper" aria-hidden="true">
         <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
           <path class="bridge-fill" d="M0,36 C210,66 440,10 700,40 C950,68 1190,12 1440,34 L1440,84 L0,84 Z" />
-          <path class="bridge-edge" d="M0,36 C210,66 440,10 700,40 C950,68 1190,12 1440,34" />
           <path class="bridge-thread" pathLength="1" d="M0,36 C210,66 440,10 700,40 C950,68 1190,12 1440,34" />
         </svg>
-        <span class="bridge-drop" style="left:21%;top:22%;--s:8px"></span>
-        <span class="bridge-drop is-red" style="left:50%;top:17%;--s:7px"></span>
-        <span class="bridge-drop" style="left:75%;top:22%;--s:8px"></span>
       </div>
     </main>
 

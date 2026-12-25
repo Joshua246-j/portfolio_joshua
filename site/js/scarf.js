@@ -1,6 +1,7 @@
-// Real-time WebGL vertex-shader cloth simulation for the samurai's crimson scarf
-// Tucked seamlessly behind traveller-body.webp's opaque wrapped collar — zero seam or gap.
-// Features multi-harmonic travelling waves, crest/trough silk lighting, and warm sun rim catch.
+// Real-time WebGL vertex-shader cloth simulation for the samurai's crimson scarf.
+// KEY FIX: Expands vertex canvas vertically with padded clip-space margin so travelling waves
+// NEVER clip flat at the top/bottom edges, and locks the left collar root seamlessly behind
+// traveller-body.webp's wrapped neck fold with zero gap or sliding.
 (() => {
   const canvas = document.getElementById('scarf-canvas');
   const fallbackImg = document.getElementById('scarf-fallback');
@@ -19,8 +20,13 @@
   let drawFrame = null;
 
   const scarfSrc = canvas.dataset.src || 'art/traveller-scarf.webp';
-  const anchorU = parseFloat(canvas.dataset.pinU || '0.062');
-  const anchorV = parseFloat(canvas.dataset.pinV || '0.35');
+  const anchorU = parseFloat(canvas.dataset.pinU || '0.0875');
+  const anchorV = parseFloat(canvas.dataset.pinV || '0.3898');
+  // Padding factor matched with CSS .scarf-canvas (inset: -38% -6% -38% 0)
+  // Maps normalized texture coordinates (0..1) seamlessly inside the padded render box!
+  const PAD_Y_SCALE = 1.0 / 1.76; // 1 / (1 + 0.38*2)
+  const PAD_X_SCALE = 1.0 / 1.06; // 1 / (1 + 0.06)
+
   const img = new Image();
   img.decoding = 'async';
 
@@ -50,42 +56,50 @@
       uniform float u_gust;
       uniform float u_anchor_u;
       uniform float u_anchor_v;
+      uniform float u_pad_x;
+      uniform float u_pad_y;
       varying vec2 v_uv;
       varying float v_shade;
       varying float v_rim;
 
       void main() {
         v_uv = a_uv;
-        // Firmly pinned from u=0 up past the collar overlap (u_anchor_u), loosening smoothly to trailing tips
+        // Strictly pinned from u=0 through u_anchor_u (behind collar wrap -> ZERO seam!)
         float free = max(0.0, (a_pos.x - u_anchor_u) / max(0.001, 1.0 - u_anchor_u));
-        float pin = pow(free, 1.38);
-        float tip = pow(free, 2.05);
+        // Smooth quadratic ease so fabric exits the collar tangentially without a kink
+        float pin = free * free * (1.35 - 0.35 * free);
+        float tip = pow(free, 1.85);
 
-        float f1 = free * 6.8 - u_time * 2.95;
-        float f2 = free * 12.6 - u_time * 4.85 + a_pos.y * 2.2;
-        float f3 = free * 3.8 - u_time * 1.35;
+        // Coherent travelling silk wave (primary swell + secondary ripple + slow breath lift)
+        float f1 = free * 5.8 - u_time * 2.55;
+        float f2 = free * 10.4 - u_time * 4.2 + a_pos.y * 1.9;
+        float f3 = free * 2.8 - u_time * 1.1;
 
-        float gustAmp = 1.0 + u_gust * 0.62;
-        float w1 = sin(f1) * 0.095;
-        float w2 = sin(f2) * 0.028;
-        float w3 = cos(f3) * 0.036;
+        float gustAmp = 1.0 + u_gust * 0.45;
+        float w1 = sin(f1) * 0.135;
+        float w2 = sin(f2) * 0.036;
+        float w3 = cos(f3) * 0.045;
         float dy = (w1 + w2 + w3) * pin * gustAmp;
 
-        // Longitudinal billow away from neck on stronger mountain gusts
-        float dx = (cos(f1 * 0.72) * 0.014 + u_gust * 0.022) * tip;
+        // Subtle aerodynamic stretch outward along wind direction
+        float dx = (0.012 * cos(f1 * 0.65) + u_gust * 0.025) * tip;
 
-        // Organic silk fold crest/trough shading
-        float slope = cos(f1) * 0.62 + cos(f2) * 0.38;
-        v_shade = 1.0 + slope * 0.16 * pin;
+        // Natural trailing tassel fan/billow
+        float lift = (a_pos.y - u_anchor_v) * 0.065 * tip * sin(u_time * 1.95 + free * 2.3);
 
-        // Subtle warm crimson rim light catch along the upper edge facing the red sun
-        float upperEdge = clamp(1.0 - a_pos.y * 1.85, 0.0, 1.0);
-        v_rim = upperEdge * (0.45 + 0.55 * max(0.0, slope)) * free;
+        // Cloth fold shading (lit crests, deeper troughs)
+        float slope = cos(f1) * 0.68 + cos(f2) * 0.32;
+        v_shade = 1.0 + slope * 0.17 * pin;
 
-        float lift = (a_pos.y - u_anchor_v) * 0.036 * tip * sin(u_time * 2.05 + free * 2.0);
-        vec2 p = vec2(a_pos.x + dx, a_pos.y + dy + lift);
+        // Warm crimson sun rim catch along upper silhouette
+        float upperEdge = clamp(1.0 - a_pos.y * 1.9, 0.0, 1.0);
+        v_rim = upperEdge * (0.4 + 0.6 * max(0.0, slope)) * free;
 
-        gl_Position = vec4(p.x * 2.0 - 1.0, (1.0 - p.y) * 2.0 - 1.0, 0.0, 1.0);
+        // Map original (0..1) box centered inside padded WebGL canvas so waves NEVER clip!
+        float px = (a_pos.x + dx) * u_pad_x;
+        float py = 0.5 + (a_pos.y + dy + lift - 0.5) * u_pad_y;
+
+        gl_Position = vec4(px * 2.0 - 1.0, (1.0 - py) * 2.0 - 1.0, 0.0, 1.0);
       }
     `;
 
@@ -98,8 +112,8 @@
 
       void main() {
         vec4 c = texture2D(u_tex, v_uv);
-        if (c.a < 0.015) discard;
-        vec3 sunBounce = vec3(0.86, 0.14, 0.22) * (v_rim * 0.14);
+        if (c.a < 0.02) discard;
+        vec3 sunBounce = vec3(0.88, 0.15, 0.22) * (v_rim * 0.14);
         vec3 lit = clamp(c.rgb * v_shade + sunBounce, 0.0, 1.0);
         gl_FragColor = vec4(lit, c.a);
       }
@@ -130,8 +144,8 @@
     }
     gl.useProgram(prog);
 
-    const cols = 32;
-    const rows = 12;
+    const cols = 40;
+    const rows = 14;
     const pos = [];
     const uv = [];
     const idx = [];
@@ -181,10 +195,10 @@
 
     const uTime = gl.getUniformLocation(prog, 'u_time');
     const uGust = gl.getUniformLocation(prog, 'u_gust');
-    const uAnchorU = gl.getUniformLocation(prog, 'u_anchor_u');
-    const uAnchorV = gl.getUniformLocation(prog, 'u_anchor_v');
-    gl.uniform1f(uAnchorU, anchorU);
-    gl.uniform1f(uAnchorV, anchorV);
+    gl.uniform1f(gl.getUniformLocation(prog, 'u_anchor_u'), anchorU);
+    gl.uniform1f(gl.getUniformLocation(prog, 'u_anchor_v'), anchorV);
+    gl.uniform1f(gl.getUniformLocation(prog, 'u_pad_x'), PAD_X_SCALE);
+    gl.uniform1f(gl.getUniformLocation(prog, 'u_pad_y'), PAD_Y_SCALE);
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -200,8 +214,8 @@
     };
 
     return (t, gust) => {
-      const cw = canvas.clientWidth || img.naturalWidth || 680;
-      const ch = canvas.clientHeight || img.naturalHeight || 316;
+      const cw = canvas.clientWidth || Math.round((img.naturalWidth || 697) * 1.06);
+      const ch = canvas.clientHeight || Math.round((img.naturalHeight || 335) * 1.76);
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const tw = Math.round(cw * dpr);
       const th = Math.round(ch * dpr);
@@ -221,10 +235,10 @@
   function initCanvas2D() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    const slices = 38;
+    const slices = 42;
     return (t, gust) => {
-      const cw = canvas.clientWidth || img.naturalWidth || 680;
-      const ch = canvas.clientHeight || img.naturalHeight || 316;
+      const cw = canvas.clientWidth || 720;
+      const ch = canvas.clientHeight || 580;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const tw = Math.round(cw * dpr);
       const th = Math.round(ch * dpr);
@@ -234,15 +248,18 @@
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
+      const innerW = cw * PAD_X_SCALE;
+      const innerH = ch * PAD_Y_SCALE;
+      const offY = (ch - innerH) * 0.5;
       const sw = img.naturalWidth / slices;
-      const dw = cw / slices;
+      const dw = innerW / slices;
       for (let i = 0; i < slices; i++) {
         const u = i / slices;
         const free = Math.max(0, (u - anchorU) / Math.max(0.001, 1 - anchorU));
-        const pin = Math.pow(free, 1.38);
-        const amp = (Math.sin(free * 6.8 - t * 2.95) * 0.09 + Math.cos(free * 3.8 - t * 1.35) * 0.032) * (1 + gust * 0.6);
-        const dy = amp * ch * pin;
-        ctx.drawImage(img, i * sw, 0, sw + 0.6, img.naturalHeight, i * dw, dy, dw + 0.8, ch);
+        const pin = free * free * (1.35 - 0.35 * free);
+        const amp = (Math.sin(free * 5.8 - t * 2.55) * 0.13 + Math.cos(free * 2.8 - t * 1.1) * 0.04) * (1 + gust * 0.45);
+        const dy = amp * innerH * pin;
+        ctx.drawImage(img, i * sw, 0, sw + 0.6, img.naturalHeight, i * dw, offY + dy, dw + 0.8, innerH);
       }
     };
   }
@@ -258,12 +275,12 @@
 
     const dy = Math.abs(scrollY - lastScrollY);
     lastScrollY = scrollY;
-    const boostLerp = 1 - Math.exp(-5.0 * dt);
-    scrollBoost = scrollBoost * (1 - boostLerp) + Math.min(1.45, dy * 0.03) * boostLerp;
-    const gust = Math.max(-0.35, Math.min(1.25, Math.sin(elapsed * 0.68) * 0.35 + Math.abs(windBias) * 0.34 + scrollBoost));
+    const boostLerp = 1 - Math.exp(-4.5 * dt);
+    scrollBoost = scrollBoost * (1 - boostLerp) + Math.min(0.85, dy * 0.018) * boostLerp;
+    const gust = Math.max(-0.2, Math.min(0.95, Math.sin(elapsed * 0.58) * 0.25 + Math.abs(windBias) * 0.28 + scrollBoost));
 
     if (drawFrame) drawFrame(elapsed, gust);
-    window.CrimsonSound?.setWindEnergy(Math.max(0, Math.min(1, gust * 0.65)));
+    window.CrimsonSound?.setWindEnergy(Math.max(0, Math.min(1, gust * 0.58)));
     raf = requestAnimationFrame(render);
   }
 
@@ -281,7 +298,6 @@
       showStaticFallback(true);
       return;
     }
-    // Render frame 0 synchronously before revealing canvas so scarf never flashes faint/blank
     drawFrame(elapsed, 0);
     showStaticFallback(false);
     running = true;

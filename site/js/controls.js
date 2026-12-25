@@ -38,12 +38,13 @@
   const hudLabel = $('#hud-label');
   const chapterLabels = {
     about: ['01', 'About'],
+    skills: ['01', 'Skills'],
     projects: ['02', 'Projects'],
     experience: ['03', 'Experience'],
     certifications: ['04', 'Certificates'],
     contact: ['05', 'Contact'],
   };
-  const chapters = ['about', 'projects', 'experience', 'certifications', 'contact']
+  const chapters = ['about', 'skills', 'projects', 'experience', 'certifications', 'contact']
     .map((id) => ({ id, el: document.getElementById(id), dark: id === 'projects' || id === 'certifications' }))
     .filter((c) => c.el);
   const navLinks = $$('[data-nav]');
@@ -263,6 +264,8 @@
 
   // --- Filterable Physical Certificate Gallery + Full Lightbox Viewer ---
   const rail = $('#cert-rail');
+  const certSection = $('#certifications');
+  const viewToggleBtns = $$('[data-cert-view]');
   const allCards = rail ? [...rail.children] : [];
   const filterBtns = $$('.cert-filters button');
   const viewer = $('#cert-viewer');
@@ -307,6 +310,10 @@
 
   function sync() {
     if (!rail || !visibleCards.length) return;
+    if (rail.classList.contains('is-grid')) {
+      allCards.forEach((c) => c.classList.remove('active-card'));
+      return;
+    }
     const center = rail.scrollLeft + rail.clientWidth / 2;
     let nearest = Infinity;
     const offsets = visibleCards.map((card) => {
@@ -363,6 +370,23 @@
   filterBtns.forEach((btn) =>
     btn.addEventListener('click', () => {
       applyFilter(btn.dataset.certFilter);
+      window.CrimsonSound?.clack(0.09);
+    }),
+  );
+
+  // Gallery <-> Grid view toggle for recruiter-friendly credential scanning
+  viewToggleBtns.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const gridMode = btn.dataset.certView === 'grid';
+      viewToggleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      if (rail) rail.classList.toggle('is-grid', gridMode);
+      if (certSection) certSection.classList.toggle('view-grid', gridMode);
+      if (!gridMode) {
+        requestAnimationFrame(() => {
+          show(current, true);
+          sync();
+        });
+      }
       window.CrimsonSound?.clack(0.09);
     }),
   );
